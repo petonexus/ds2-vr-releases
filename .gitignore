@@ -1,0 +1,13 @@
+*.zip
+*.7z
+*.rar
+*.exe
+*.dll
+*.pdb
+*.dmp
+*.sav
+*.bin
+*.log
+.env*
+/dist/
+/build/
