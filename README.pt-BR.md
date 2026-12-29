@@ -6,10 +6,19 @@
 
 Mod gratuito e não oficial de *Death Stranding 2: On the Beach* para Windows no Steam. Ande em primeira pessoa, pegue cargas com as mãos e abra o mapa em VR.
 
-A **R47 · Alpha 2** traz um [contador de FPS no visor](#fps-em-vr) e uma forma de [ver as escolhas em tela inteira](#como-ler-uma-escolha). O novo Player permite [remover versões reconhecidas](#remover-ou-atualizar), inclusive a Alpha 1. A primeira hora em outra versão da R47 incluiu uma entrega, combate, o mapa e um salvamento manual. Ainda falta testar a Alpha 2 no visor e completar a campanha.
+A **R47 · Alpha 2** traz um [contador de FPS no visor](#fps-em-vr) e uma forma de [ver as escolhas em tela inteira](#como-ler-uma-escolha). O novo Player permite [remover versões reconhecidas](#remover-ou-atualizar), inclusive a Alpha 1. A primeira hora em outra versão da R47 incluiu uma entrega, combate, o mapa e um salvamento manual. Fizemos dois [testes curtos da Alpha 2 no visor](#configuração-testada). Ainda falta testar a campanha completa.
 
 > [!IMPORTANT]
 > **Faça uma cópia dos seus saves antes de jogar.** Algumas cenas cortam o texto das escolhas até em Janela. Se aparecer só o direcional, [tente ver a imagem inteira](#como-ler-uma-escolha). Espere conseguir ler as opções antes de escolher.
+
+> [!WARNING]
+> **VRAM na Alpha 2** · Recomendamos **16 GB ou mais** para a melhor experiência. Mesmo com 16 GB, o jogo pode engasgar e a imagem pode piscar ou apresentar outras falhas.
+>
+> - **De 12 a menos de 16 GB** — Comece com [Ultra Performance](#ultra-performance) e gráficos no **Baixo**.
+> - **De 10 a menos de 12 GB** — Uso experimental. Se quiser testar, use os mesmos ajustes.
+> - **Abaixo de 10 GB** — Ainda não testamos e não recomendamos por enquanto.
+>
+> A VRAM por si só não garante bom desempenho. [Conte como foi o teste](#como-ajudar-no-teste), mesmo que tudo funcione. Relatos de quem usa 10 ou 12 GB ajudam muito.
 
 ## Baixar o Player
 
@@ -34,7 +43,11 @@ O executável e a DLL da alpha não têm assinatura digital. Se o valor for dife
 | Controles | Dois controles rastreados com perfil Touch |
 | Imagem | Native Framegen, quase toda a sessão em Balanced, até 1792 × 2016 por olho |
 
-Essa é a configuração de referência. **Ainda não sabemos qual é a GPU mínima nem quanta VRAM é necessária.** Faltam relatos independentes com a RTX 5070, placas com menos memória, Radeon e outras combinações de visor e runtime. O suporte à Radeon é experimental. Placas Intel ainda não têm suporte.
+**Alpha 2 a 72 Hz.** Nos dois testes curtos com a RTX 4080 SUPER de 16 GB, usamos **Ultra Performance**, resolução **Leve** e escala de **80%**. Também selecionamos manualmente o modo de imagem experimental **Performance**. O padrão na GeForce é **Balanced**.
+
+O pico de VRAM da placa inteira foi de **8,31 GiB** com os oito grupos no **Baixo** e **8,93 GiB** com quatro grupos no **Médio** (texturas e filtragem, nuvens e luz volumétrica, terreno e nível de detalhe). Os outros quatro ficaram no Baixo.
+
+**Ainda não confirmamos os requisitos mínimos de GPU e VRAM.** Precisamos testar em placas com menos memória, inclusive a RTX 5070, e em outros visores. O suporte à Radeon é experimental. Placas Intel ainda não têm suporte.
 
 ## Instalar e jogar
 

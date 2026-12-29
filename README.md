@@ -6,10 +6,19 @@
 
 A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Windows. Walk in first person, handle cargo with tracked controllers and open the map in VR.
 
-**R47 · Alpha 2** adds a [counter in the headset](#fps-in-vr) and a [full view of scene choices](#reading-a-choice). The new Player can [remove recognized earlier builds](#remove-or-update), including Alpha 1. The first hour on an earlier R47 build covered a delivery, combat, the map and a manual save. Headset testing for Alpha 2 and a full campaign run are still pending.
+**R47 · Alpha 2** adds a [counter in the headset](#fps-in-vr) and a [full view of scene choices](#reading-a-choice). The new Player can [remove recognized earlier builds](#remove-or-update), including Alpha 1. The first hour on an earlier R47 build covered a delivery, combat, the map and a manual save. We’ve run two short [Alpha 2 headset tests](#tested-setup). The full campaign remains untested.
 
 > [!IMPORTANT]
 > **Back up your regular saves before you play.** Some scenes can crop choice text, even in Window mode. If you see only the D-pad, [try the full picture](#reading-a-choice). Wait until you can read the options before choosing.
+
+> [!WARNING]
+> **VRAM in Alpha 2** · We recommend **16 GB or more** for the best experience. Even on a 16 GB card, you may see flicker, visual glitches or stuttering.
+>
+> - **12 GB to under 16 GB** — Start with [Ultra Performance](#ultra-performance) and **Low** graphics.
+> - **10 GB to under 12 GB** — Experimental only. Try the same settings.
+> - **Under 10 GB** — Untested and currently discouraged.
+>
+> VRAM alone can’t predict how well the game will run. [Share your results](#share-a-test-result) even if everything worked. Reports from 10 GB and 12 GB cards are especially helpful.
 
 ## Get the Player
 
@@ -34,7 +43,11 @@ The alpha executable and DLL are unsigned. If the hash differs or Windows blocks
 | Controllers | Two tracked controllers using the Touch profile |
 | Image | Native Framegen, mostly Balanced, up to 1792 × 2016 per eye |
 
-This is a reference setup. **No minimum GPU or VRAM has been established.** We still need independent results for the RTX 5070, cards with less memory, Radeon hardware and other headset configurations. Radeon support is experimental. Intel graphics are unsupported in this alpha.
+**Alpha 2 at 72 Hz.** In two short runs on the RTX 4080 SUPER 16 GB, we used **Ultra Performance**, **Light** output and **80%** scale. We also selected the experimental **Performance** image mode manually. The GeForce default is **Balanced**.
+
+Peak VRAM use across the entire GPU was **8.31 GiB** with all eight groups on **Low** and **8.93 GiB** with four groups on **Medium** (textures and filtering, clouds and volumetric lighting, terrain and level of detail). The other four stayed on Low.
+
+**No minimum GPU or VRAM has been established.** We still need tests on cards with less memory, including the RTX 5070, and on other headsets. Radeon support is experimental. Intel graphics are unsupported in this alpha.
 
 ## Install and play
 

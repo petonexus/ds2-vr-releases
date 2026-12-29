@@ -6,10 +6,19 @@
 
 Mod gratuito y no oficial de realidad virtual para la versión de Steam de *Death Stranding 2: On the Beach* en Windows. Camina en primera persona, manipula la carga con los mandos de movimiento y abre el mapa en VR.
 
-**R47 · Alpha 2** incluye un [contador de FPS en el visor](#fps-en-vr) y una forma de [ver la imagen completa al elegir](#leer-las-opciones). El nuevo Player puede [desinstalar versiones anteriores reconocidas](#desinstalar-o-actualizar), incluida la Alpha 1. La primera hora en otra versión de R47 incluyó una entrega, combate, el mapa y una partida guardada manualmente. Queda por probar la Alpha 2 con un visor y completar la campaña.
+**R47 · Alpha 2** incluye un [contador de FPS en el visor](#fps-en-vr) y una forma de [ver la imagen completa al elegir](#leer-las-opciones). El nuevo Player puede [desinstalar versiones anteriores reconocidas](#desinstalar-o-actualizar), incluida la Alpha 1. La primera hora en otra versión de R47 incluyó una entrega, combate, el mapa y una partida guardada manualmente. La campaña completa sigue pendiente de validación.
 
 > [!IMPORTANT]
 > **Haz una copia de tus partidas antes de jugar.** Algunas escenas recortan el texto de las opciones incluso en el modo **Window**. Si solo ves la cruceta, [prueba la vista completa](#leer-las-opciones). Espera a poder leer las opciones antes de elegir.
+
+> [!WARNING]
+> Para disfrutar de la mejor experiencia en la **Alpha 2** recomendamos **16 GB de VRAM o más**. Incluso con 16 GB puede haber fallos gráficos, parpadeos y tirones. La cantidad de VRAM por sí sola no garantiza fluidez.
+>
+> - **De 12 GB a menos de 16 GB.** Empieza con [Ultra Performance](#ultra-performance) y selecciona **Low** en **Overall quality**.
+> - **De 10 GB a menos de 12 GB.** Solo para pruebas experimentales con **Ultra Performance** en **Low**.
+> - **Menos de 10 GB.** No se ha verificado el funcionamiento y desaconsejamos jugar.
+>
+> [Comparte tus resultados](#compartir-resultados) tanto si funcionó como si tuviste problemas. Nos interesan especialmente las pruebas con 10 y 12 GB.
 
 ## Descargar Player
 
@@ -33,6 +42,10 @@ El ejecutable y la DLL de esta alfa carecen de firma digital. Si el valor no coi
 | Visor | Meta Quest 3, Virtual Desktop OpenXR (VDXR), 90 Hz |
 | Mandos | Dos mandos con seguimiento y perfil Touch |
 | Imagen | Native Framegen, principalmente Balanced, hasta 1792 × 2016 por ojo |
+
+En dos pruebas breves de la **Alpha 2** con el visor a **72 Hz** y una **RTX 4080 SUPER de 16 GB** usamos **Ultra Performance**, **Light** y una escala del **80%**. Elegimos por separado el perfil de imagen experimental **Performance**. En GeForce, el perfil predeterminado es **Balanced**.
+
+El **consumo máximo de VRAM de toda la tarjeta** fue de **8,31 GiB** con los ocho grupos en **Low** y de **8,93 GiB** al subir a **Medium** las texturas y el filtrado, las nubes y la iluminación volumétrica, el terreno y el nivel de detalle. Los otros cuatro grupos siguieron en **Low**. Estas mediciones no permiten saber cómo funcionará el juego en tarjetas con menos memoria.
 
 Este equipo sirve de referencia. **Aún no hay requisitos mínimos confirmados de GPU ni de VRAM.** Faltan pruebas independientes con la RTX 5070, tarjetas con menos memoria, Radeon y otros visores. La compatibilidad con Radeon es experimental. Esta alfa no admite gráficas Intel.
 
