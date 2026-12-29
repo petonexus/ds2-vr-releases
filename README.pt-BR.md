@@ -2,7 +2,7 @@
 
 [English](README.md) · **Português** · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-[Versões](https://github.com/petonexus/ds2-vr-releases/releases) · [Instalar](#instalar-e-jogar) · [Controles](#controles) · [FPS](#fps-em-vr) · [Problemas conhecidos](#problemas-conhecidos) · [Remover ou atualizar](#remover-ou-atualizar)
+[Versões](https://github.com/petonexus/ds2-vr-releases/releases) · [Instalar](#instalar-e-jogar) · [Ultra Performance](#ultra-performance) · [Controles](#controles) · [FPS](#fps-em-vr) · [Problemas conhecidos](#problemas-conhecidos) · [Remover ou atualizar](#remover-ou-atualizar)
 
 Mod gratuito e não oficial de *Death Stranding 2: On the Beach* para Windows no Steam. Ande em primeira pessoa, pegue cargas com as mãos e abra o mapa em VR.
 
@@ -14,7 +14,7 @@ A **R47 · Alpha 2** traz um [contador de FPS no visor](#fps-em-vr) e uma forma 
 ## Baixar o Player
 
 1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a Alpha 2. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
-2. Para a Alpha 2, em **Assets**, escolha **`DS2-VR-R47-40c0276.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
+2. Para a Alpha 2, em **Assets**, escolha **`DS2-VR-R47-c4cc89d.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
 3. Baixe `SHA256SUMS.txt` em **Assets** e compare o SHA-256 completo na linha do ZIP do Player. No PowerShell, substitua `PLAYER.zip` pelo nome exato do arquivo baixado.
 
 ```powershell
@@ -41,11 +41,38 @@ Essa é a configuração de referência. **Ainda não sabemos qual é a GPU mín
 1. **Proteja seu progresso.** Feche o jogo, confira a conta no Steam e espere a sincronização. Guarde uma cópia da pasta inteira `Documentos\DEATH STRANDING 2 - ON THE BEACH` em outro local seguro. O Player usa os saves normais. Ele também faz uma cópia local ao instalar e antes de cada **Jogar agora**. Ele não confere a conta nem a sincronização do Steam Cloud.
 2. **Extraia o ZIP fora da pasta do jogo.** Leia `LEIA-ME.txt`. Use uma pasta nova para cada versão. Em uma Radeon, abra primeiro o jogo sem o mod para criar as opções gráficas. Se outro mod já usa `version.dll`, pare antes de instalar.
 3. **Abra `DS2 VR Player.exe`.** Confira a pasta de `DS2.exe`. Se aparecer **Versão anterior**, [remova essa versão](#remover-ou-atualizar) primeiro. Clique em **Instalar** e aguarde **Instalado**. Se o backup falhar ou o progresso sumir, pare e confira a conta e os arquivos. O Player funciona sem instalar Python.
-4. **Conecte o visor.** Selecione o runtime OpenXR do visor. Comece sem geração externa de quadros, inclusive OFXR. Em GeForce, experimente **Native Framegen**, **Balanced**, escala de **80%** e cenas em **Janela**. Com menos VRAM, comece pelo tamanho **Leve** (até 1280 × 1440 por olho). Em Radeon, use os ajustes de AMD FSR indicados no Player.
-5. **Confira a frequência.** Se disponível, escolha 90 Hz no aplicativo do visor e no Player. A 90 Hz com geração 3×, a meta é de 30 pares reais de imagens por segundo. O desempenho varia. Salve os ajustes, clique uma vez em **Jogar agora** e aguarde os shaders.
+4. **Conecte o visor.** Selecione o runtime OpenXR do visor e desligue a geração externa de quadros, inclusive o OFXR. Para economizar VRAM, experimente o [Ultra Performance](#ultra-performance). Na configuração padrão, comece com **Native Framegen**, **Balanced** na GeForce ou AMD FSR na Radeon, escala de **80%** e cenas em **Janela**.
+5. **Escolha a frequência no aplicativo do visor.** Se o visor permitir, experimente 72 Hz com Ultra Performance ou 90 Hz na configuração padrão. Selecione a mesma frequência no Player. Clique em **Salvar ajustes** se o botão aparecer, depois em **Jogar agora** uma única vez e aguarde os shaders.
 6. **Comece com um teste curto.** Use **Continuar** com um save existente em área aberta. Olhe em frente e escolha **Ajustes → Centralizar** com o gatilho direito. Aguarde a confirmação e feche com B. Caminhe, vire devagar e observe os dois olhos. Pare se sentir desconforto.
 
 Se o idioma de exibição do Windows for português, o Player começa em português do Brasil. Nos demais idiomas ou se a detecção falhar, começa em inglês. Escolha **English** ou **Português (BR)** no topo do Player ou no visor em **Ajustes → Conforto → Idioma**. Se a interface estiver em inglês, procure **Settings → Comfort → Language**. A escolha salva tem prioridade.
+
+## Ultra Performance
+
+Com o jogo fechado, abra **Imagem → Ultra Performance**. O perfil está disponível em qualquer placa compatível. Se você ainda não tem um perfil salvo e o Player detecta até 12 GB de VRAM dedicada, ele seleciona o Ultra Performance automaticamente. Isso inclui o suporte experimental à Radeon. Ainda falta confirmar a jogabilidade em placas de 12 GB.
+
+O perfil começa em **Leve** (até 1280 × 1440 por olho), escala de **80%**, **Native Framegen** e **Balanced** na GeForce ou AMD FSR na Radeon. Os gráficos começam em **Baixo** no VR. O mod preserva os ajustes gráficos salvos para o jogo no monitor.
+
+### Como ajustar a imagem
+
+1. Abra **Avançado · gráficos do jogo em VR**. Use **Nível geral** para colocar os oito grupos em **Baixo**, **Médio** ou **Alto**.
+2. Experimente subir primeiro **Texturas e filtragem** para **Médio**. Você também pode ajustar nuvens e luz volumétrica, terreno, sombras, nível de detalhe, reflexos, oclusão de ambiente e translucência. Se os níveis forem diferentes, aparece **Personalizado**. O ray tracing fica desligado em todos os níveis.
+3. Clique em **Salvar ajustes**, reabra o jogo e repita o mesmo percurso. Mude um grupo por vez. **Restaurar Ultra Performance** repõe os gráficos e os ajustes de VR iniciais desse perfil. Salve de novo para manter a mudança.
+
+**Sombras** também controla a resolução das sombras e as sombras em espaço de tela. **Translucência** usa meia resolução em Baixo e Médio e resolução inteira em Alto. Ao desligar o Ultra Performance, você mantém os oito ajustes salvos para a próxima vez.
+
+### Frequência e geração de quadros
+
+Em **Imagem → Avançado · frequência e multiplicador**, a **Frequência desejada** é uma preferência. A mudança de frequência é feita no aplicativo do visor. **OpenXR agora** mostra a frequência informada durante o jogo. **Última leitura do Player** vem de uma sessão anterior. A escala de **80%** é independente dos Hz.
+
+| Frequência do OpenXR | Meta padrão | Meta do Ultra Performance |
+| --- | --- | --- |
+| 72 Hz | 36 pares/s × 2 | 24 pares/s × 3 |
+| 80 Hz | ≈26,7 pares/s × 3 | 20 pares/s × 4 |
+| 90 Hz | 30 pares/s × 3 | 30 pares/s × 3 |
+| 120 Hz | 30 pares/s × 4 | 30 pares/s × 4 |
+
+O Ultra Performance começa com preferência por 72 Hz e ativa **Economia** para 72 e 80 Hz. Só vale a opção para a frequência que o OpenXR informar. As metas do Native Framegen são estimativas. Economia é experimental e pode aumentar o atraso. Se notar demora ao virar a cabeça, desative a Economia para essa frequência, salve e reabra o jogo.
 
 ## Controles
 
@@ -76,7 +103,7 @@ Na Alpha 2, ative **Imagem → Mostrar FPS em VR** no Player ou **Ajustes → De
 | Gerados | Quadros novos do Native Framegen enviados com sucesso. Repetir um quadro não aumenta esse valor. |
 | Enviados | Quadros estéreo enviados ao OpenXR, inclusive repetições. |
 
-O valor em **Hz** indica a frequência informada pelo visor. Leia as colunas separadamente. Um quadro gerado já pode usar o original mais recente, por isso a soma das duas primeiras colunas pode superestimar a taxa. Com OFXR, **Gerados** mostra `--`. Pressione **F6** para conferir a camada externa. Anote `--` quando faltar a leitura e `0` quando o contador medir zero.
+O valor em **Hz** indica a frequência informada pelo OpenXR. Leia as colunas separadamente. Um quadro gerado já pode usar o original mais recente, por isso a soma das duas primeiras colunas pode superestimar a taxa. Com OFXR, **Gerados** mostra `--`. Pressione **F6** para conferir a camada externa. Anote `--` quando faltar a leitura e `0` quando o contador medir zero.
 
 ## Problemas conhecidos
 
@@ -93,6 +120,8 @@ O valor em **Hz** indica a frequência informada pelo visor. Leia as colunas sep
 ## Remover ou atualizar
 
 Saia pelo menu e espere o jogo e o VR fecharem. Extraia o novo ZIP fora da pasta do jogo e abra `DS2 VR Player.exe`. Confira a pasta e a versão exibidas em **Início**.
+
+A atualização preserva o perfil salvo. Para experimentar os novos ajustes depois de atualizar, ative **Imagem → Ultra Performance** e salve.
 
 | O que aparece no Player | O que fazer |
 | --- | --- |
@@ -119,6 +148,6 @@ Quando possível, use **Ajustes → Relatório → Marcar problema agora**. Salv
 
 ## Sobre
 
-[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod em 40c0276](https://github.com/petonexus/ds2-vr/commit/40c0276f5b3ea479fbc7ef7297ce3b8cea210973) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod em c4cc89d](https://github.com/petonexus/ds2-vr/commit/c4cc89d5447bdba48f97ba8eff37a2ec96e198f7) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
 
 É preciso ter o jogo. O pacote não distribui arquivos do jogo. Consulte `LICENSE.txt`, `THIRD_PARTY.md` e `NOTICES.txt` no ZIP do Player. O projeto é independente de Kojima Productions, Sony Interactive Entertainment e Nixxes.

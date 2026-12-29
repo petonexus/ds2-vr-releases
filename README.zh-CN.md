@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · **简体中文** · [日本語](README.ja.md)
 
-[版本下载](https://github.com/petonexus/ds2-vr-releases/releases) · [安装与启动](#安装与启动) · [操作指南](#操作指南) · [帧率显示](#帧率显示) · [已知问题](#已知问题) · [卸载或更新](#卸载或更新)
+[版本下载](https://github.com/petonexus/ds2-vr-releases/releases) · [安装与启动](#安装与启动) · [Ultra Performance](#ultra-performance) · [操作指南](#操作指南) · [帧率显示](#帧率显示) · [已知问题](#已知问题) · [卸载或更新](#卸载或更新)
 
 这是为 Windows 上的 Steam 版《Death Stranding 2: On the Beach》制作的免费非官方 VR 模组。你可以用第一人称视角行走，用支持动作追踪的控制器搬运货物，在 VR 中打开地图。
 
@@ -14,7 +14,7 @@
 ## 下载 Player
 
 1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 Alpha 2。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
-2. 在 Alpha 2 的 **Assets** 下选择 **`DS2-VR-R47-40c0276.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
+2. 在 Alpha 2 的 **Assets** 下选择 **`DS2-VR-R47-c4cc89d.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
 3. 从 **Assets** 下载 `SHA256SUMS.txt`，找到与 Player 压缩包同名的那一行，核对完整的 SHA-256 校验值。在 PowerShell 中，把 `PLAYER.zip` 换成实际下载的文件名。
 
 ```powershell
@@ -41,11 +41,38 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 1. **保护游戏进度。** 关闭游戏，核对 Steam 账号，等待同步完成。把“文档”中的整个 `DEATH STRANDING 2 - ON THE BEACH` 文件夹复制到安全位置。模组使用你平时的存档。Player 会在安装时以及每次通过 **Play now** 启动前备份本地存档。它无法核实 Steam 云存档（Steam Cloud）所用的账号或同步状态。
 2. **把 ZIP 解压到游戏目录之外。** 每个版本使用单独的文件夹，并阅读 `README.txt`。如果使用 Radeon，请先在不加载模组的情况下运行一次游戏，让它创建图形设置。如果其他模组已在使用 `version.dll`，请停止安装。
 3. **打开 `DS2 VR Player.exe`。** 核对 `DS2.exe` 所在的文件夹。如果出现 **Previous version**，请先[卸载旧版本](#卸载或更新)。点击 **Install**，等待状态变为 **Installed**。如果备份失败或找不到原有进度，请停下来检查账号和文件。Player 无需安装 Python。
-4. **连接头显。** 选择对应的 OpenXR 运行时。第一次测试时关闭所有外部帧生成工具，包括 OFXR。使用 GeForce 时，建议先试 **Native Framegen**、**Balanced**、**80%** 渲染比例，场景模式选 **Window**。如果显存较少，先选 **Light**（每眼最高 1280 × 1440）。使用 Radeon 时，请按 Player 中的提示设置 AMD FSR。
-5. **统一刷新率。** 如果设备支持，请在头显应用和 Player 中都选择 90 Hz。刷新率为 90 Hz、帧生成倍率为 3× 时，目标是游戏每秒渲染 30 对原始左右眼画面。实际性能因设备而异。保存设置，点击一次 **Play now**，等待着色器编译完成。
+4. **连接头显。** 选择对应的 OpenXR 运行时，关闭所有外部帧生成工具，包括 OFXR。想减少显存占用，可以试试 [Ultra Performance](#ultra-performance)。使用标准配置时，建议选择 **Native Framegen**、**80%** 渲染比例和 **Window** 场景模式。GeForce 使用 **Balanced**，Radeon 使用 AMD FSR。
+5. **在头显应用中选择刷新率。** 如果设备支持，使用 Ultra Performance 时可先试 72 Hz，标准配置可先试 90 Hz。在 Player 中选择相同的刷新率。如果出现 **Save settings**，请点击保存。然后点击一次 **Play now**，等待着色器编译完成。
 6. **先短时间试玩。** 用 **Continue** 载入一个位于开阔地带的存档。面向正前方，用右扳机选择 **Settings → Recenter**。等待确认后按 B。走几步，缓慢转头，分别检查两眼的画面。如果感到不适，请停止。
 
 界面支持 **English** 和 **Português (BR)**。首次启动时，如果 Windows 显示语言为葡萄牙语，Player 会使用巴西葡萄牙语。其他语言或检测失败时均使用英语。可在 Player 顶部或 VR 中的 **Settings → Comfort → Language** 切换语言。已保存的选择优先。本指南中的按钮名称与英文界面一致。
+
+## Ultra Performance
+
+关闭游戏后，打开 **Picture → Ultra Performance**。所有受支持的显卡都可以手动选择此配置。如果没有已保存的配置，并且 Player 检测到专用显存容量不超过 12 GB，就会自动选中 Ultra Performance。此规则也适用于仍处于实验性支持阶段的 Radeon 显卡。12 GB 显卡的实际游戏体验仍需验证。
+
+初始设置为 **Light**（每眼最高 1280 × 1440）、**80%** 渲染比例和 **Native Framegen**。GeForce 使用 **Balanced**，Radeon 使用 AMD FSR。VR 游戏画质初始为 **Low**。模组会保留普通显示器模式下保存的画质设置。
+
+### 微调画质
+
+1. 打开 **Advanced · in-game VR graphics**。在 **Overall quality** 中选择 **Low**、**Medium** 或 **High**，可一次设置全部八组画质选项。
+2. 可以先将 **Textures and filtering**（纹理和过滤）调至 **Medium**。还可以分别调整云和体积光、地形、阴影、细节层次、反射、环境光遮蔽以及半透明效果。如果各组设置不同，总体画质会显示 **Custom**。所有档位均关闭光线追踪。
+3. 点击 **Save settings**，重新启动游戏，沿同一路线测试。每次只改一组设置。**Restore Ultra Performance** 会把画质和 VR 设置恢复为此配置的初始值。再次保存即可保留更改。
+
+**Shadows** 还控制阴影分辨率和屏幕空间阴影。**Translucency** 在 Low 和 Medium 档使用一半分辨率，在 High 档使用完整分辨率。关闭 Ultra Performance 后，这八组设置仍会保留，供下次使用。
+
+### 刷新率和帧生成
+
+在 **Picture → Advanced · refresh rate and multiplier** 中，**Desired rate** 表示偏好的刷新率。实际刷新率需要在头显应用中更改。**OpenXR now** 表示游戏运行时 OpenXR 报告的当前刷新率。**Last Player reading** 来自之前的游戏会话。**80%** 是渲染比例，与刷新率（Hz）无关。
+
+| OpenXR 刷新率 | 标准目标 | Ultra Performance 目标 |
+| --- | --- | --- |
+| 72 Hz | 36 对/秒 × 2 | 24 对/秒 × 3 |
+| 80 Hz | 约 26.7 对/秒 × 3 | 20 对/秒 × 4 |
+| 90 Hz | 30 对/秒 × 3 | 30 对/秒 × 3 |
+| 120 Hz | 30 对/秒 × 4 | 30 对/秒 × 4 |
+
+Ultra Performance 初始偏好为 72 Hz，同时为 72 Hz 和 80 Hz 开启 **Economy**。只有与 OpenXR 当前刷新率对应的设置会生效。表中的 Native Framegen 目标为估算值，每对画面包含左右眼各一幅图像。Economy 属于实验性功能，可能增加延迟。如果转头时感到画面滞后，请关闭对应刷新率的 Economy，保存后重新启动游戏。
 
 ## 操作指南
 
@@ -76,7 +103,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 | Generated | 由 Native Framegen 新生成并成功提交的帧数。重复提交同一帧不会增加这个数值。 |
 | Submitted | 提交给 OpenXR 的立体帧数，包括重复提交的帧。 |
 
-**Hz** 表示头显报告的刷新率。请分别读取三列数值。生成帧可能已经使用了最新的原始帧，直接相加前两列可能高估帧率。使用 OFXR 时，**Generated** 显示 `--`。按 **F6** 查看外部帧生成的数据。无法获取读数时请记为 `--`，实测为零时记为 `0`。
+**Hz** 表示 OpenXR 报告的刷新率。请分别读取三列数值。生成帧可能已经使用了最新的原始帧，直接相加前两列可能高估帧率。使用 OFXR 时，**Generated** 显示 `--`。按 **F6** 查看外部帧生成的数据。无法获取读数时请记为 `--`，实测为零时记为 `0`。
 
 ## 已知问题
 
@@ -93,6 +120,8 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 ## 卸载或更新
 
 从游戏菜单退出，等待游戏和 VR 都关闭。把新 ZIP 解压到游戏目录之外，打开 `DS2 VR Player.exe`。核对 **Home** 页显示的文件夹和版本。
+
+更新时会保留已有配置。更新后要试用新设置，请启用 **Picture → Ultra Performance** 并保存。
 
 | Player 显示的状态 | 操作 |
 | --- | --- |
@@ -119,6 +148,6 @@ Player 只会删除经过验证的 `version.dll`。确认卸载时，它会再�
 
 ## 关于项目
 
-[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 40c0276](https://github.com/petonexus/ds2-vr/commit/40c0276f5b3ea479fbc7ef7297ce3b8cea210973) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 c4cc89d](https://github.com/petonexus/ds2-vr/commit/c4cc89d5447bdba48f97ba8eff37a2ec96e198f7) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
 
 你需要拥有游戏本体。安装包不包含游戏文件。请查看 Player ZIP 内的 `LICENSE.txt`、`THIRD_PARTY.md` 和 `NOTICES.txt`。这是独立的玩家项目，与 Kojima Productions、Sony Interactive Entertainment 或 Nixxes 没有关联。

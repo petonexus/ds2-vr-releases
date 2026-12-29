@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md) · **日本語**
 
-[リリース](https://github.com/petonexus/ds2-vr-releases/releases) · [インストール](#インストールと起動) · [操作方法](#操作方法) · [FPS](#vr-での-fps-表示) · [既知の問題](#既知の問題) · [削除と更新](#削除と更新)
+[リリース](https://github.com/petonexus/ds2-vr-releases/releases) · [インストール](#インストールと起動) · [Ultra Performance](#ultra-performance) · [操作方法](#操作方法) · [FPS](#vr-での-fps-表示) · [既知の問題](#既知の問題) · [削除と更新](#削除と更新)
 
 Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無料の非公式 MOD です。一人称視点で歩き、モーションコントローラーで荷物を扱ったり、VR 内でマップを開いたりできます。
 
@@ -14,7 +14,7 @@ Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無
 ## Player のダウンロード
 
 1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは Alpha 2 用です。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
-2. Alpha 2 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R47-40c0276.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
+2. Alpha 2 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R47-c4cc89d.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
 3. **Assets** から `SHA256SUMS.txt` をダウンロードし、Player の ZIP に対応する行と SHA-256 がすべて一致するか確認します。PowerShell では `PLAYER.zip` を実際のファイル名に置き換えてください。
 
 ```powershell
@@ -41,11 +41,38 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 1. **セーブデータを保護します。** ゲームを終了し、Steam アカウントを確認して同期が終わるまで待ちます。「ドキュメント」内の `DEATH STRANDING 2 - ON THE BEACH` フォルダーを丸ごと安全な場所にコピーしてください。MOD は通常のセーブデータを使います。Player はインストール時と **Play now** から起動するたびにローカルのセーブデータをバックアップします。Steam Cloud のアカウントと同期状況は確認できません。
 2. **ゲームフォルダーの外に ZIP を展開します。** バージョンごとに新しいフォルダーを使い、`README.txt` を読んでください。Radeon の場合は、先に MOD なしでゲームを起動してグラフィック設定を作成します。ほかの MOD が `version.dll` を使っている場合は作業を中止してください。
 3. **`DS2 VR Player.exe` を開きます。** `DS2.exe` があるフォルダーを確認します。**Previous version** と表示されたら、先に[旧バージョンを削除](#削除と更新)します。**Install** を押し、**Installed** と表示されるまで待ちます。バックアップに失敗したりセーブデータが見当たらなかったりする場合は、作業を止めてアカウントとファイルを確認してください。Python は不要です。
-4. **ヘッドセットを接続します。** 使用する OpenXR ランタイムを選びます。最初は OFXR を含む外部のフレーム生成機能を無効にしてください。GeForce では **Native Framegen**、**Balanced**、描画スケール **80%**、シーン表示 **Window** から試します。VRAM が少ない場合は **Light**（片目あたり最大 1280 × 1440）を選びます。Radeon では Player に表示される AMD FSR の設定を使ってください。
-5. **リフレッシュレートを合わせます。** 可能ならヘッドセットのアプリと Player の両方で 90 Hz を選びます。90 Hz、フレーム生成 3× の場合、ゲーム側の目標は左右の映像を 1 組として毎秒 30 組です。実際の性能は環境によって変わります。設定を保存し、**Play now** を 1 回だけ押してシェーダーの準備が終わるまで待ちます。
+4. **ヘッドセットを接続します。** 使用する OpenXR ランタイムを選び、OFXR を含む外部のフレーム生成機能を無効にします。VRAM の使用量を抑えたい場合は [Ultra Performance](#ultra-performance) を試してください。標準設定では **Native Framegen**、描画スケール **80%**、シーン表示 **Window** を選びます。GeForce では **Balanced**、Radeon では AMD FSR を使います。
+5. **ヘッドセットのアプリでリフレッシュレートを選びます。** 対応していれば、Ultra Performance では 72 Hz、標準設定では 90 Hz から試してください。Player でも同じ値を選びます。**Save settings** が表示されたら押し、**Play now** を 1 回だけ押してシェーダーの準備が終わるまで待ちます。
 6. **短時間のプレイから始めます。** 見通しのよい場所で保存したデータを **Continue** で読み込みます。正面を向き、右トリガーで **Settings → Recenter** を選びます。完了を確認して B を押します。歩いたりゆっくり振り向いたりして両目の映像を確認してください。気分が悪くなったら中止してください。
 
 表示言語は **English** と **Português (BR)** です。初回は Windows の表示言語がポルトガル語ならブラジルポルトガル語、それ以外の言語や判定できない場合は英語で起動します。Player 上部または VR 内の **Settings → Comfort → Language** で変更できます。保存した設定が優先されます。このガイドでは英語表示のボタン名を使います。
+
+## Ultra Performance
+
+ゲームを閉じた状態で **Picture → Ultra Performance** を開きます。対応 GPU であれば VRAM の容量にかかわらず選べます。保存済みのプロファイルがなく、Player が検出した専用 VRAM が 12 GB 以下の場合は、自動で選択されます。実験的に対応している Radeon も対象です。12 GB の GPU で快適に遊べるかは未確認です。
+
+初期設定は **Light**（片目あたり最大 1280 × 1440）、描画スケール **80%**、**Native Framegen** です。GeForce では **Balanced**、Radeon では AMD FSR を使います。VR セッションの画質は **Low** から始まります。モニターで遊ぶときの保存済み画質設定は維持されます。
+
+### 画質を調整する
+
+1. **Advanced · in-game VR graphics** を開きます。**Overall quality** で **Low**、**Medium**、**High** のいずれかを選ぶと、8 グループをまとめて設定できます。
+2. まずは **Textures and filtering**（テクスチャとフィルタリング）を **Medium** に上げてみてください。ほかに雲とボリュームライティング、地形、影、詳細度、反射、アンビエントオクルージョン、半透明表現を調整できます。グループごとに異なる設定にすると **Custom** と表示されます。どの画質でもレイトレーシングは無効です。
+3. **Save settings** を押してゲームを再起動し、同じ道を歩いて比べます。変更は 1 グループずつ行ってください。**Restore Ultra Performance** で画質と VR 設定をこのプロファイルの初期値に戻せます。変更を残すにはもう一度保存します。
+
+**Shadows** では影の解像度とスクリーンスペースシャドウも調整します。**Translucency** の解像度は Low と Medium で半分、High でフルになります。Ultra Performance をオフにしても、保存した 8 グループの設定は残ります。
+
+### リフレッシュレートとフレーム生成
+
+**Picture → Advanced · refresh rate and multiplier** の **Desired rate** は希望する値です。実際のリフレッシュレートはヘッドセットのアプリで変更してください。**OpenXR now** はプレイ中に OpenXR が報告する現在の値、**Last Player reading** は前回の測定値です。描画スケールの **80%** はリフレッシュレート（Hz）とは別の設定です。
+
+| OpenXR のリフレッシュレート | 標準の目標 | Ultra Performance の目標 |
+| --- | --- | --- |
+| 72 Hz | 毎秒 36 組 × 2 | 毎秒 24 組 × 3 |
+| 80 Hz | 毎秒約 26.7 組 × 3 | 毎秒 20 組 × 4 |
+| 90 Hz | 毎秒 30 組 × 3 | 毎秒 30 組 × 3 |
+| 120 Hz | 毎秒 30 組 × 4 | 毎秒 30 組 × 4 |
+
+Ultra Performance は初期状態で 72 Hz を希望値とし、72 Hz と 80 Hz の両方で **Economy** を有効にします。OpenXR が報告した周波数に対応する設定だけが適用されます。表は左右の映像を 1 組とした Native Framegen の目標値です。Economy は実験的な機能で、遅延が増える場合があります。振り向いたときに遅れを感じたら、その周波数の Economy を無効にし、保存してゲームを再起動してください。
 
 ## 操作方法
 
@@ -76,7 +103,7 @@ Alpha 2 では、Player の **Picture → Show FPS in VR** またはヘッドセ
 | Generated | Native Framegen が新たに生成し、送信に成功したフレーム数。同じフレームの再送は含みません。 |
 | Submitted | OpenXR に送信したステレオフレーム数。再送も含みます。 |
 
-**Hz** はヘッドセットが報告したリフレッシュレートです。各列は別々に読み取ってください。生成フレームが最新の元映像をすでに使っている場合があり、最初の 2 列を足すと実際より高い値になることがあります。OFXR を使うと **Generated** は `--` になります。外部レイヤーの値は **F6** で確認してください。値を取得できない場合は `--`、測定値がゼロの場合は `0` と記録します。
+**Hz** は OpenXR が報告したリフレッシュレートです。各列は別々に読み取ってください。生成フレームが最新の元映像をすでに使っている場合があり、最初の 2 列を足すと実際より高い値になることがあります。OFXR を使うと **Generated** は `--` になります。外部レイヤーの値は **F6** で確認してください。値を取得できない場合は `--`、測定値がゼロの場合は `0` と記録します。
 
 ## 既知の問題
 
@@ -93,6 +120,8 @@ Alpha 2 では、Player の **Picture → Show FPS in VR** またはヘッドセ
 ## 削除と更新
 
 ゲームのメニューから終了し、ゲームと VR の両方が閉じるまで待ちます。新しい ZIP をゲームフォルダーの外に展開し、`DS2 VR Player.exe` を開きます。**Home** に表示されたフォルダーとバージョンを確認してください。
+
+更新後も保存済みのプロファイルは維持されます。新しい設定を試すには、**Picture → Ultra Performance** を有効にして保存してください。
 
 | Player の表示 | 手順 |
 | --- | --- |
@@ -119,6 +148,6 @@ GPU のテストは 15 分ほどでできます。出力解像度の上限だけ
 
 ## このプロジェクトについて
 
-[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード 40c0276](https://github.com/petonexus/ds2-vr/commit/40c0276f5b3ea479fbc7ef7297ce3b8cea210973) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード c4cc89d](https://github.com/petonexus/ds2-vr/commit/c4cc89d5447bdba48f97ba8eff37a2ec96e198f7) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
 
 プレイにはゲーム本体が別途必要です。パッケージにゲームのファイルは含まれていません。Player の ZIP にある `LICENSE.txt`、`THIRD_PARTY.md`、`NOTICES.txt` をご覧ください。Kojima Productions、Sony Interactive Entertainment、Nixxes とは関係のない、独立したファンプロジェクトです。
