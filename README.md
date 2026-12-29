@@ -4,7 +4,7 @@
 
 A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Windows. Walk in first person, handle cargo with tracked controllers and open the map in VR.
 
-**R47 · Alpha 2** adds a [counter in the headset](#fps-in-vr) and a [full view of scene choices](#reading-a-choice). The earlier hour of play used a different build. We still need headset tests on this one.
+**R47 · Alpha 2** adds a [counter in the headset](#fps-in-vr) and a [full view of scene choices](#reading-a-choice). The new Player can [remove a recognized earlier version](#remove-or-update), including Alpha 1. The earlier hour of play used a different build. We still need headset tests on this one.
 
 > [!IMPORTANT]
 > **Back up your regular saves before you play.** Some scenes can crop choice text, even in Window mode. If you see just the D-pad, [try the full picture](#reading-a-choice). Wait until you can read the options before choosing.
@@ -12,7 +12,7 @@ A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Win
 ## Get the Player
 
 1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Check the **Pre-release** notes for your game version. If no Player ZIP is listed, there is no build available for you to download yet.
-2. Under **Assets**, choose **`DS2-VR-R47-28fa465.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
+2. Under **Assets**, choose **`DS2-VR-R47-60adcf0.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
 3. Compare the complete SHA-256 with the value in the release notes. In PowerShell, replace `PLAYER.zip` with the exact name of the downloaded file.
 
 ```powershell
@@ -37,8 +37,8 @@ This is a reference setup. **No minimum GPU or VRAM has been established.** We s
 ## Install and play
 
 1. **Protect your progress.** Close the game. Check the Steam account and wait for sync. Copy the entire `Documents\DEATH STRANDING 2 - ON THE BEACH` folder to a safe location. The Player uses your normal saves. It also backs up local saves on install and before each launch through **Play now**. It cannot verify your Steam Cloud account or sync status.
-2. **Extract outside the game folder.** Read `README.txt`. Keep the extracted folder for later removal. If you use a Radeon, first run the regular game without the mod to create its graphics settings. If you already use a mod that provides `version.dll`, stop before installing.
-3. **Open `DS2 VR Player.exe`.** Check the folder containing `DS2.exe`. Click **Install** and wait for **Installed**. If a backup fails or saved progress is missing, stop and check your account and files. The Player needs no Python installation.
+2. **Extract outside the game folder.** Read `README.txt`. Use a fresh folder for each build. If you use a Radeon, first run the regular game without the mod to create its graphics settings. If another mod provides `version.dll`, stop before installing.
+3. **Open `DS2 VR Player.exe`.** Check the folder containing `DS2.exe`. If **Previous version** appears, [remove that build](#remove-or-update) first. Click **Install** and wait for **Installed**. If a backup fails or saved progress is missing, stop and check your account and files. The Player needs no Python installation.
 4. **Connect the headset.** Select its OpenXR runtime. Start with external frame generation off, including OFXR. On GeForce, try **Native Framegen**, **Balanced**, **80%** scale and **Window** for scenes. With less VRAM, start at **Light** (up to 1280 × 1440 per eye). On Radeon, use the AMD FSR settings shown in the Player.
 5. **Match refresh rates.** Choose 90 Hz in the headset app and Player if available. At 90 Hz with 3× generation, the target is 30 real stereo pairs/s. Actual performance varies. Save your settings, click **Play now** once and wait for shaders.
 6. **Start with a short test.** Use **Continue** with an existing save in an open area. Face forward and select **Settings → Recenter** with the right trigger. Wait for confirmation, then press B. Walk, turn slowly and check both eyes. Stop if you feel uncomfortable.
@@ -90,9 +90,18 @@ The **Hz** label is the reported refresh rate. Read the three columns separately
 
 ## Remove or update
 
-Exit through the game menu. Wait for the game and VR to close. Click **Remove** in the same Player used to install. Verify the regular game and your progress through Steam. Keep `%LOCALAPPDATA%\ds2vr` with your backups and settings. Removing the mod does not roll back saves.
+Exit through the game menu. Wait for the game and VR to close. Extract the new ZIP outside the game and open `DS2 VR Player.exe`. Check the folder and the build shown on **Home**.
 
-If you already have the mod, remove it with the Player that installed it. Keep that Player and extract Alpha 2 to a separate folder. For manual installs, use the DLL hash and removal steps in that exact release. Never replace or remove an unidentified DLL. Manual installs and direct Steam launches require your own save backups.
+| Player status | What to do |
+| --- | --- |
+| **Previous version** | Click **Remove** and confirm the folder and build. To update, click **Install** after removal. You can do both in the new Player without the old launcher. |
+| **Installed** | This package already matches. Click **Remove** and confirm if you want to uninstall it. |
+| **Another DLL** | Stop. Leave the file in place and check which mod installed it. An unlisted build may require its original Player. |
+| **Not installed** | Click **Install** for a new installation. If you just removed the mod, you can stop here. |
+
+The Player removes only a verified `version.dll`. It checks the size and SHA-256 of earlier builds again at confirmation, including manual installs. If the file changes or removal is pending, click **Check again**. Never overwrite an unidentified DLL.
+
+After uninstalling, check the regular game and your progress through Steam. Keep `%LOCALAPPDATA%\ds2vr` with your backups and settings. Removing the mod does not roll back saves. Back up saves yourself before manual installs or direct Steam launches.
 
 ## Share a test result
 
@@ -108,6 +117,6 @@ When available, choose **Settings → Report → Mark problem now**. Save the re
 
 ## About
 
-By Marco ([petonexus](https://github.com/petonexus)). [Mod source at 28fa465](https://github.com/petonexus/ds2-vr/commit/28fa465ad31dc7b1241f2d991e6db5ddb25f1b49) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
+By Marco ([petonexus](https://github.com/petonexus)). [Mod source at 60adcf0](https://github.com/petonexus/ds2-vr/commit/60adcf0eef01740805c57ee5f128992ff4d24d04) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
 
 You need your own copy of the game. No game files are included. See `LICENSE.txt`, `THIRD_PARTY.md` and `NOTICES.txt` in the Player ZIP. This independent fan project has no affiliation with Kojima Productions, Sony Interactive Entertainment or Nixxes.

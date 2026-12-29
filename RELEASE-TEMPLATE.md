@@ -28,4 +28,4 @@
 
 ## Removal
 
-[Name the files installed, give the SHA-256 of the manual DLL, explain how to remove only this package and verify the regular game and saves.]
+[Name the files installed, give the SHA-256 of the manual DLL, describe recognized previous versions and the confirmation step, explain when to stop for an unknown DLL and verify the regular game and saves.]

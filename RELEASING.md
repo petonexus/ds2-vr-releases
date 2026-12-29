@@ -13,6 +13,12 @@ This repository hosts the Player guide and release assets. The mod is built from
 5. Check installation, startup, loading a save, exit, removal and the regular game after removal. Separate synthetic checks from simulator results and physical headset sessions. Record any remaining checks and their effect on readiness.
 6. Compute SHA-256 for both final archives. Generate `SHA256SUMS.txt` using the exact filenames. If either archive changes, repeat the affected checks and update every hash.
 
+## Check the upgrade path
+
+Before building a successor, follow [Recognizing an earlier Player](https://github.com/petonexus/ds2-vr/blob/60adcf0eef01740805c57ee5f128992ff4d24d04/docs/BUILD.md#recognizing-an-earlier-player) in the source repository. Verify the prior download and record its manual DLL size, SHA-256 and build label. A rebuild of the same commit can produce different bytes.
+
+Test a copy of each supported previous DLL in an isolated game folder. Confirm that the new Player identifies it, cancels safely and offers **Remove** before **Install**. Replace the file between display and confirmation and confirm it stays in place. Repeat with an unknown DLL of the same size. Check that the backups, saves and profile survive removal and that the current package still installs and uninstalls.
+
 ## Stage without publishing
 
 1. Review the English and Portuguese guides, release template and support links. Keep the repository free of binary commits.
