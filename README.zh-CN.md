@@ -12,7 +12,9 @@
 
 **传统游戏手柄**的专门支持需要社区成员来实现。如果你愿意参与开发，欢迎先[提出操作方案](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md)，再[通过拉取请求提交代码供审核](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support)。
 
-**Alpha 2** 新增了[头显内的帧率显示](#帧率显示)，还可以在选项文字被裁切时[查看完整画面](#查看选项)。新版 Player 能[卸载可识别的旧版本](#卸载或更新)，包括 Alpha 1。我们用较早的 R47 版本试玩了约一小时，测试了配送、战斗、地图和手动存档。完整的主线流程仍待验证。
+**Alpha 2.2** 新增[装备轮盘互动教程](#装备轮盘与武器切换)。看向左手腕，跟着提示学习选择物品和切换武器。
+
+**Alpha 2** 加入了[头显内的帧率显示](#帧率显示)，还可以在选项文字被裁切时[查看完整画面](#查看选项)。Player 能[卸载可识别的旧版本](#卸载或更新)，包括 Alpha 1。我们用较早的 R47 版本试玩了约一小时，测试了配送、战斗、地图和手动存档。完整的主线流程仍待验证。
 
 > [!IMPORTANT]
 > **游玩前请备份平时使用的存档。** 即使使用 **Window** 模式，某些场景也可能裁掉部分选项文字。如果只能看到方向键图标，请尝试[显示完整画面](#查看选项)。看清选项后再确认。
@@ -32,8 +34,8 @@
 
 ## 下载 Player
 
-1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 **Alpha 2.1**。Player 界面仍显示 **Alpha 2**。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
-2. 在 Alpha 2.1 的 **Assets** 下选择 **`DS2-VR-R47-cc4c1e4.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
+1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 **Alpha 2.2**。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
+2. 在 Alpha 2.2 的 **Assets** 下选择 **`DS2-VR-R47-28da782.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
 3. 从 **Assets** 下载 `SHA256SUMS.txt`，找到与 Player 压缩包同名的那一行，核对完整的 SHA-256 校验值。在 PowerShell 中，把 `PLAYER.zip` 换成实际下载的文件名。
 
 ```powershell
@@ -68,7 +70,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 
 ## 安装与启动
 
-> **正在使用 Alpha 2（`dbcf53d`）？** 安装 Alpha 2.1 前，请先[用原来的 Player 卸载旧版](#卸载或更新)。
+> **正在使用 Alpha 2 或 2.1？** 请先用 Alpha 2.2 的 Player [卸载旧版](#卸载或更新)，再安装新版。
 
 1. **保护游戏进度。** 关闭游戏，核对 Steam 账号，等待同步完成。把“文档”中的整个 `DEATH STRANDING 2 - ON THE BEACH` 文件夹复制到安全位置。模组使用你平时的存档。Player 会在安装时以及每次通过 **Play now** 启动前备份本地存档。它无法核实 Steam 云存档（Steam Cloud）所用的账号或同步状态。
 2. **把 ZIP 解压到游戏目录之外。** 每个版本使用单独的文件夹，并阅读 `README.txt`。如果使用 Radeon，请先在不加载模组的情况下运行一次游戏，让它创建图形设置。如果其他模组已在使用 `version.dll`，请停止安装。
@@ -112,7 +114,7 @@ Ultra Performance 初始偏好为 72 Hz，同时为 72 Hz 和 80 Hz 开启 **Eco
 
 ## 操作指南
 
-> **Alpha 2.1 主菜单**中，如果 VR 的 **Guide** 面板还开着，先按 **B** 关闭。左手自然放下，上下拨动左摇杆选择选项，按右手控制器上的 **A** 确认。
+> 在**主菜单**中，如果 VR 的 **Guide** 面板还开着，先按 **B** 关闭。左手自然放下，上下拨动左摇杆选择选项，按右手控制器上的 **A** 确认。
 
 > **如果菜单对摇杆没反应**，先松开左摇杆让它回中。把左手放在左耳旁，无需按住 Grip。再次拨动同一个摇杆即可模拟方向键（D-pad，↑ ↓ ← →）。在菜单中，也可以把右手放在右耳旁使用右摇杆。放下手之前，先让摇杆回中。
 
@@ -124,6 +126,17 @@ Ultra Performance 初始偏好为 72 Hz，同时为 72 Hz 和 80 Hz 开启 **Eco
 | 平移交互式地图 | 拨动左摇杆。需要用方向键选择时，把手放到耳旁。 |
 | 用摇杆爬绳或爬梯 | 在 **Settings → Comfort** 中关闭 **Ropes and ladders by hand**。**Two hands on ledges** 只影响抓住边缘翻上高处的动作。 |
 | 查找手势 | 在 Player 中打开 **How to play**，按按键名称或动作搜索。 |
+
+### 装备轮盘与武器切换
+
+步行时，如果 VR 的 **Guide** 面板还开着，先按 **B** 关闭。教程会在周围平静时开始。把手放到耳旁会启用方向键。要打开轮盘，请看向**左手腕**。
+
+1. 松开两侧的 Grip 和扳机键，像看手表一样看向左手腕。
+2. 先让**右摇杆**回到中间，再向上拨打开 **Weapons**，向下拨打开 **Tools**，向右拨打开 **Actions**。如果右箭头旁显示 **Page**，请先打开 **Weapons**，让摇杆回中，再按 **A** 切换标签页。
+3. 让摇杆回中，继续看着手腕。用右手指向物品，或朝物品的方向拨动右摇杆。物品高亮后，按下**右手 Grip** 或轻按 **Y** 确认。放下手腕即可取消。
+4. 关闭轮盘后，按住**左手 Grip** 并轻按 **Y** 切换武器。单独轻按 **Y** 可以拔出或收起武器。
+
+轻按左手控制器上的 **Menu**，打开 **Guide → Wheel tutorial**，选择 **Skip** 跳过或 **Replay** 重看教程。如果教程已关闭，请选择 **Settings → Comfort → Tutorial → Until learned**。也可以在 Player 的 **How to play** 中搜索 `wheel`。
 
 ### 查看选项
 
@@ -157,9 +170,9 @@ Ultra Performance 初始偏好为 72 Hz，同时为 72 Hz 和 80 Hz 开启 **Eco
 
 ## 卸载或更新
 
-> **从 [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2) 升级时**，请先退出游戏和 VR，打开当初安装该版本时使用的 Alpha 2 Player，点击 **Remove** 并确认卸载。等状态变为 **Not installed** 后，再打开 Alpha 2.1 Player（`cc4c1e4`），点击 **Install**。
-
 从游戏菜单退出，等待游戏和 VR 都关闭。把新 ZIP 解压到游戏目录之外，打开 `DS2 VR Player.exe`。核对 **Home** 页显示的文件夹和版本。
+
+> Alpha 2.2 的 Player 可以识别 [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2) 和 [Alpha 2.1（`cc4c1e4`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1)。看到 **Previous version** 时，点击 **Remove** 并确认。等状态变为 **Not installed** 后，点击 **Install**。
 
 更新时会保留已有配置。更新后要试用新设置，请启用 **Picture → Ultra Performance** 并保存。
 
@@ -188,6 +201,6 @@ Player 只会删除经过验证的 `version.dll`。确认卸载时，它会再�
 
 ## 关于项目
 
-[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 cc4c1e4](https://github.com/petonexus/ds2-vr/commit/cc4c1e41990872fcef9eb9ed908b196f559e7cda) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 28da782](https://github.com/petonexus/ds2-vr/commit/28da782a7fadac1329cb5ed59a4bd477ecac5119) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
 
 你需要拥有游戏本体。安装包不包含游戏文件。请查看 Player ZIP 内的 `LICENSE.txt`、`THIRD_PARTY.md` 和 `NOTICES.txt`。这是独立的玩家项目，与 Kojima Productions、Sony Interactive Entertainment 或 Nixxes 没有关联。

@@ -12,7 +12,9 @@ Mod gratuito e não oficial de *Death Stranding 2: On the Beach* para Windows no
 
 O suporte dedicado a **gamepad** depende de uma contribuição da comunidade. Quem quiser implementá-lo pode [propor um esquema de controles](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) e [enviar um pull request para avaliação](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).
 
-A **Alpha 2** traz um [contador de FPS no visor](#fps-em-vr) e uma forma de [ver as escolhas em tela inteira](#como-ler-uma-escolha). O novo Player permite [remover versões reconhecidas](#remover-ou-atualizar), inclusive a Alpha 1. A primeira hora em outra versão da R47 incluiu uma entrega, combate, o mapa e um salvamento manual. Fizemos dois [testes curtos da Alpha 2 no visor](#configuração-testada). Ainda falta testar a campanha completa.
+A **Alpha 2.2** traz um [tutorial interativo da roda de equipamentos](#roda-de-equipamentos-e-troca-de-armas). Olhe para o pulso esquerdo para aprender a selecionar itens e trocar de arma.
+
+A **Alpha 2** trouxe um [contador de FPS no visor](#fps-em-vr) e uma forma de [ver as escolhas em tela inteira](#como-ler-uma-escolha). O Player permite [remover versões reconhecidas](#remover-ou-atualizar), inclusive a Alpha 1. A primeira hora em outra versão da R47 incluiu uma entrega, combate, o mapa e um salvamento manual. Fizemos dois [testes curtos da Alpha 2 no visor](#configuração-testada). Ainda falta testar a campanha completa.
 
 > [!IMPORTANT]
 > **Faça uma cópia dos seus saves antes de jogar.** Algumas cenas cortam o texto das escolhas até em Janela. Se aparecer só o direcional, [tente ver a imagem inteira](#como-ler-uma-escolha). Espere conseguir ler as opções antes de escolher.
@@ -30,8 +32,8 @@ A **Alpha 2** traz um [contador de FPS no visor](#fps-em-vr) e uma forma de [ver
 
 ## Baixar o Player
 
-1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a **Alpha 2.1**. O Player ainda exibe **Alpha 2**. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
-2. Para a Alpha 2.1, em **Assets**, escolha **`DS2-VR-R47-cc4c1e4.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
+1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a **Alpha 2.2**. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
+2. Para a Alpha 2.2, em **Assets**, escolha **`DS2-VR-R47-28da782.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
 3. Baixe `SHA256SUMS.txt` em **Assets** e compare o SHA-256 completo na linha do ZIP do Player. No PowerShell, substitua `PLAYER.zip` pelo nome exato do arquivo baixado.
 
 ```powershell
@@ -66,7 +68,7 @@ No segundo teste, subimos para **Médio** apenas texturas e filtragem, nuvens e 
 
 ## Instalar e jogar
 
-> **Vai atualizar a Alpha 2 (`dbcf53d`)?** [Remova a versão anterior pelo Player original](#remover-ou-atualizar) antes de instalar a Alpha 2.1.
+> **Vai atualizar da Alpha 2 ou 2.1?** No Player da Alpha 2.2, [remova a versão anterior](#remover-ou-atualizar) antes de instalar a nova.
 
 1. **Proteja seu progresso.** Feche o jogo, confira a conta no Steam e espere a sincronização. Guarde uma cópia da pasta inteira `Documentos\DEATH STRANDING 2 - ON THE BEACH` em outro local seguro. O Player usa os saves normais. Ele também faz uma cópia local ao instalar e antes de cada **Jogar agora**. Ele não confere a conta nem a sincronização do Steam Cloud.
 2. **Extraia o ZIP fora da pasta do jogo.** Leia `LEIA-ME.txt`. Use uma pasta nova para cada versão. Em uma Radeon, abra primeiro o jogo sem o mod para criar as opções gráficas. Se outro mod já usa `version.dll`, pare antes de instalar.
@@ -108,7 +110,7 @@ O Ultra Performance começa com preferência por 72 Hz e ativa **Economia** para
 
 ## Controles
 
-> **Menu principal na Alpha 2.1** · Se o Guia do VR estiver aberto, feche com **B**. Com a mão esquerda abaixada, mova o analógico esquerdo para cima ou para baixo e confirme com **A** no controle direito.
+> **Menu principal** · Se o Guia do VR estiver aberto, feche com **B**. Com a mão esquerda abaixada, mova o analógico esquerdo para cima ou para baixo e confirme com **A** no controle direito.
 
 > **Se o menu ignorar o analógico**, solte o analógico esquerdo para ele voltar ao centro. Mantenha a mão esquerda junto à orelha esquerda, sem apertar o Grip. Mova o mesmo analógico como direcional (D-pad, ↑ ↓ ← →). Nos menus, o analógico direito também funciona junto à orelha direita. Solte o analógico antes de baixar a mão.
 
@@ -120,6 +122,17 @@ O Ultra Performance começa com preferência por 72 Hz e ativa **Economia** para
 | Mover o mapa interativo | Use o analógico esquerdo. Leve a mão à orelha para usar o direcional. |
 | Subir em cordas e escadas com o analógico | Em **Ajustes → Conforto**, desative **Cordas e escadas com as mãos**. **Duas mãos nas bordas** só afeta a subida pela borda de um obstáculo. |
 | Procurar um gesto | No Player, abra **Como jogar** e busque pelo controle ou pela ação. |
+
+### Roda de equipamentos e troca de armas
+
+A pé, feche o Guia do VR com **B** se ainda estiver aberto. O tutorial começa em um momento tranquilo. Levar a mão à orelha ativa o direcional. Para abrir a roda, use o **pulso esquerdo**.
+
+1. Solte os dois Grips e os gatilhos. Olhe para o pulso esquerdo como se fosse ver as horas.
+2. Centralize o **analógico direito**. Mova para cima (**Armas**), para baixo (**Ferramentas**) ou para a direita (**Ações**). Se a seta da direita indicar **Página**, abra **Armas**, centralize o analógico e toque em **A** para alternar entre as abas.
+3. Deixe o analógico voltar ao centro. Continue olhando para o pulso. Aponte com a mão direita ou mova o analógico direito até um item. Quando ele ficar destacado, aperte o **Grip direito** ou toque em **Y** para confirmar. Abaixe o pulso para cancelar.
+4. Com a roda fechada, segure o **Grip esquerdo** e toque em **Y** para trocar de arma. Toque só em **Y** para sacar ou guardar.
+
+Para pular ou repetir o tutorial, toque em **Menu** no controle esquerdo e abra **Guia → Tutorial da roda**. Escolha **Pular** ou **Repetir**. Se estiver desligado, selecione **Ajustes → Conforto → Tutorial → Até aprender**. No Player, busque `roda` em **Como jogar**.
 
 ### Como ler uma escolha
 
@@ -153,9 +166,9 @@ O valor em **Hz** indica a frequência informada pelo OpenXR. Leia as colunas se
 
 ## Remover ou atualizar
 
-> **Se você usa a [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)** · Feche o jogo e o VR. Abra o Player original da Alpha 2, clique em **Remover** e confirme. Quando aparecer **Não instalado**, abra o Player da Alpha 2.1 (`cc4c1e4`) e clique em **Instalar**.
-
 Saia pelo menu e espere o jogo e o VR fecharem. Extraia o novo ZIP fora da pasta do jogo e abra `DS2 VR Player.exe`. Confira a pasta e a versão exibidas em **Início**.
+
+> O Player da Alpha 2.2 reconhece a [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2) e a [Alpha 2.1 (`cc4c1e4`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1). Quando aparecer **Versão anterior**, clique em **Remover** e confirme. Espere aparecer **Não instalado** e clique em **Instalar**.
 
 A atualização preserva o perfil salvo. Para experimentar os novos ajustes depois de atualizar, ative **Imagem → Ultra Performance** e salve.
 
@@ -184,6 +197,6 @@ Quando possível, use **Ajustes → Relatório → Marcar problema agora**. Salv
 
 ## Sobre
 
-[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod em cc4c1e4](https://github.com/petonexus/ds2-vr/commit/cc4c1e41990872fcef9eb9ed908b196f559e7cda) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod em 28da782](https://github.com/petonexus/ds2-vr/commit/28da782a7fadac1329cb5ed59a4bd477ecac5119) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
 
 É preciso ter o jogo. O pacote não distribui arquivos do jogo. Consulte `LICENSE.txt`, `THIRD_PARTY.md` e `NOTICES.txt` no ZIP do Player. O projeto é independente de Kojima Productions, Sony Interactive Entertainment e Nixxes.

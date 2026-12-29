@@ -12,7 +12,9 @@ Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無
 
 **ゲームパッド**向けの操作を追加するには、コミュニティの方による実装が必要です。実装に興味がある方は、[操作方法を提案](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md)し、[プルリクエストでコードをレビューに出してください](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support)。
 
-**Alpha 2** では、[ヘッドセット内の FPS 表示](#vr-での-fps-表示)と、[選択肢が見切れたときに画面全体を表示する機能](#選択肢を読む)を追加しました。新しい Player から、Alpha 1 などの[認識できる旧バージョンを削除](#削除と更新)できます。以前の R47 ビルドで約 1 時間プレイし、配達、戦闘、マップ操作、手動セーブを確認しました。キャンペーン全編の通しプレイはまだ行っていません。
+**Alpha 2.2** では、[装備ホイールのチュートリアル](#装備ホイールと武器の切り替え)を追加しました。左手首に目を向け、案内に沿ってアイテムの選び方や武器の切り替え方を試せます。
+
+**Alpha 2** では、[ヘッドセット内の FPS 表示](#vr-での-fps-表示)と、[選択肢が見切れたときに画面全体を表示する機能](#選択肢を読む)を追加しました。Player から、Alpha 1 などの[認識できる旧バージョンを削除](#削除と更新)できます。以前の R47 ビルドで約 1 時間プレイし、配達、戦闘、マップ操作、手動セーブを確認しました。キャンペーン全編の通しプレイはまだ行っていません。
 
 > [!IMPORTANT]
 > **プレイ前に通常のセーブデータをバックアップしてください。** シーンによっては **Window** モードでも選択肢の文字が見切れます。方向パッドしか見えないときは[画面全体の表示](#選択肢を読む)を試し、文字が読めるまで決定しないでください。
@@ -32,8 +34,8 @@ Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無
 
 ## Player のダウンロード
 
-1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは **Alpha 2.1** 用です。Player の画面には引き続き **Alpha 2** と表示されます。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
-2. Alpha 2.1 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R47-cc4c1e4.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
+1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは **Alpha 2.2** 用です。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
+2. Alpha 2.2 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R47-28da782.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
 3. **Assets** から `SHA256SUMS.txt` をダウンロードし、Player の ZIP に対応する行と SHA-256 がすべて一致するか確認します。PowerShell では `PLAYER.zip` を実際のファイル名に置き換えてください。
 
 ```powershell
@@ -68,7 +70,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 
 ## インストールと起動
 
-> **Alpha 2（`dbcf53d`）をお使いの場合**は、Alpha 2.1 をインストールする前に[元の Player で削除](#削除と更新)してください。
+> **Alpha 2 または 2.1 から更新する場合**は、Alpha 2.2 の Player で[旧バージョンを削除](#削除と更新)してからインストールしてください。
 
 1. **セーブデータを保護します。** ゲームを終了し、Steam アカウントを確認して同期が終わるまで待ちます。「ドキュメント」内の `DEATH STRANDING 2 - ON THE BEACH` フォルダーを丸ごと安全な場所にコピーしてください。MOD は通常のセーブデータを使います。Player はインストール時と **Play now** から起動するたびにローカルのセーブデータをバックアップします。Steam Cloud のアカウントと同期状況は確認できません。
 2. **ゲームフォルダーの外に ZIP を展開します。** バージョンごとに新しいフォルダーを使い、`README.txt` を読んでください。Radeon の場合は、先に MOD なしでゲームを起動してグラフィック設定を作成します。ほかの MOD が `version.dll` を使っている場合は作業を中止してください。
@@ -112,7 +114,7 @@ Ultra Performance は初期状態で 72 Hz を希望値とし、72 Hz と 80 Hz 
 
 ## 操作方法
 
-> **Alpha 2.1 のメインメニュー**で VR の **Guide** が開いていたら、**B** で閉じます。左手を下げたまま左スティックを上下に倒して項目を選び、右コントローラーの **A** で決定します。
+> **メインメニュー**で VR の **Guide** が開いていたら、**B** で閉じます。左手を下げたまま左スティックを上下に倒して項目を選び、右コントローラーの **A** で決定します。
 
 > **メニューでスティックが反応しないとき**は、左スティックをいったん中央に戻します。Grip を押さずに左手を左耳の横に置き、同じスティックを倒すと方向パッド（D-pad、↑ ↓ ← →）として使えます。メニューでは右手を右耳に近づけて右スティックを使うこともできます。手を下ろす前にスティックを中央に戻してください。
 
@@ -124,6 +126,17 @@ Ultra Performance は初期状態で 72 Hz を希望値とし、72 Hz と 80 Hz 
 | マップの表示範囲を移動する | 左スティックを倒します。方向キーで項目を選ぶ場合は手を耳に近づけます。 |
 | スティックでロープやはしごを登る | **Settings → Comfort** で **Ropes and ladders by hand** をオフにします。**Two hands on ledges** は段差の縁につかまって体を引き上げる動作だけに影響します。 |
 | ジェスチャーを調べる | Player の **How to play** を開き、ボタン名や動作で検索します。 |
+
+### 装備ホイールと武器の切り替え
+
+徒歩で移動中に VR の **Guide** が開いていたら、**B** で閉じます。周囲が落ち着くとチュートリアルが始まります。耳に手を近づけると方向パッドの操作になります。ホイールを開くには**左手首**を見てください。
+
+1. 左右の Grip とトリガーを離し、腕時計を見るように左手首に目を向けます。
+2. **右スティック**を中央に戻してから、上に倒すと **Weapons**、下で **Tools**、右で **Actions** が開きます。右矢印に **Page** と表示されたら、**Weapons** を開き、スティックを中央に戻して **A** でタブを切り替えます。
+3. スティックを中央に戻します。手首を見たまま、右手でアイテムを指すか、右スティックをアイテムの方向に倒します。アイテムが光ったら、**右の Grip** を握るか **Y** を短く押して決定します。手首を下ろすとキャンセルできます。
+4. ホイールを閉じた状態で、**左の Grip** を握りながら **Y** を短く押すと武器が切り替わります。**Y** だけを短く押すと武器を取り出したり、しまったりできます。
+
+左コントローラーの **Menu** を短く押し、**Guide → Wheel tutorial** を開きます。**Skip** でチュートリアルを飛ばし、**Replay** でもう一度試せます。オフになっている場合は **Settings → Comfort → Tutorial → Until learned** を選びます。Player の **How to play** で `wheel` を検索することもできます。
 
 ### 選択肢を読む
 
@@ -157,9 +170,9 @@ Alpha 2 では、Player の **Picture → Show FPS in VR** またはヘッドセ
 
 ## 削除と更新
 
-> **[Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)から更新する場合**は、ゲームと VR を終了し、インストール時に使った Alpha 2 の Player で **Remove** を押して削除を確定します。**Not installed** と表示されてから、Alpha 2.1 の Player（`cc4c1e4`）を開いて **Install** を押してください。
-
 ゲームのメニューから終了し、ゲームと VR の両方が閉じるまで待ちます。新しい ZIP をゲームフォルダーの外に展開し、`DS2 VR Player.exe` を開きます。**Home** に表示されたフォルダーとバージョンを確認してください。
+
+> Alpha 2.2 の Player は [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2) と [Alpha 2.1（`cc4c1e4`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1) を認識します。**Previous version** と表示されたら **Remove** を押して削除を確定します。**Not installed** と表示されてから **Install** を押します。
 
 更新後も保存済みのプロファイルは維持されます。新しい設定を試すには、**Picture → Ultra Performance** を有効にして保存してください。
 
@@ -188,6 +201,6 @@ GPU のテストは 15 分ほどでできます。出力解像度の上限だけ
 
 ## このプロジェクトについて
 
-[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード cc4c1e4](https://github.com/petonexus/ds2-vr/commit/cc4c1e41990872fcef9eb9ed908b196f559e7cda) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード 28da782](https://github.com/petonexus/ds2-vr/commit/28da782a7fadac1329cb5ed59a4bd477ecac5119) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
 
 プレイにはゲーム本体が別途必要です。パッケージにゲームのファイルは含まれていません。Player の ZIP にある `LICENSE.txt`、`THIRD_PARTY.md`、`NOTICES.txt` をご覧ください。Kojima Productions、Sony Interactive Entertainment、Nixxes とは関係のない、独立したファンプロジェクトです。
