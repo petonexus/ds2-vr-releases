@@ -1,0 +1,124 @@
+# Death Stranding 2 VR · Player
+
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · **简体中文** · [日本語](README.ja.md)
+
+[版本下载](https://github.com/petonexus/ds2-vr-releases/releases) · [安装与启动](#安装与启动) · [操作指南](#操作指南) · [帧率显示](#帧率显示) · [已知问题](#已知问题) · [卸载或更新](#卸载或更新)
+
+这是为 Windows 上的 Steam 版《Death Stranding 2: On the Beach》制作的免费非官方 VR 模组。你可以用第一人称视角行走，用支持动作追踪的控制器搬运货物，在 VR 中打开地图。
+
+**R47 · Alpha 2** 新增了[头显内的帧率显示](#帧率显示)，还可以在选项文字被裁切时[查看完整画面](#查看选项)。新版 Player 能[卸载可识别的旧版本](#卸载或更新)，包括 Alpha 1。我们用较早的 R47 版本试玩了约一小时，测试了配送、战斗、地图和手动存档。Alpha 2 的头显实测和完整流程通关测试尚未进行。
+
+> [!IMPORTANT]
+> **游玩前请备份平时使用的存档。** 即使使用 **Window** 模式，某些场景也可能裁掉部分选项文字。如果只能看到方向键图标，请尝试[显示完整画面](#查看选项)。看清选项后再确认。
+
+## 下载 Player
+
+1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 Alpha 2。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
+2. 在 Alpha 2 的 **Assets** 下选择 **`DS2-VR-R47-c9efc51.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
+3. 从 **Assets** 下载 `SHA256SUMS.txt`，找到与 Player 压缩包同名的那一行，核对完整的 SHA-256 校验值。在 PowerShell 中，把 `PLAYER.zip` 换成实际下载的文件名。
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
+```
+
+这个 Alpha 版本的可执行文件和 DLL 均未进行数字签名。如果校验值不一致，或者 Windows 拦截了文件，请停止操作并反馈警告内容。请保持系统防护功能开启。
+
+## 测试环境
+
+| 项目 | 首次头显实测 · R47 `aa9eb66` |
+| --- | --- |
+| 游戏 | Windows 上的 Steam 版，`1.10.89.0`，Direct3D 12 |
+| 电脑 | Windows 11 Pro、Core i5-13400F、64 GB 内存 |
+| 显卡 | GeForce RTX 4080 SUPER，16 GB 显存（VRAM） |
+| 头显 | Meta Quest 3、Virtual Desktop OpenXR (VDXR)、90 Hz |
+| 控制器 | 两个支持动作追踪的控制器，使用 Touch 配置 |
+| 画面 | Native Framegen，主要使用 Balanced，每眼最高 1792 × 2016 |
+
+以上配置仅供参考。**最低显卡和显存要求尚未确定。** 我们还需要其他玩家提供 RTX 5070、显存更少的显卡、Radeon 和其他头显的测试结果。Radeon 支持仍在实验阶段。本次 Alpha 版本不支持 Intel 显卡。
+
+## 安装与启动
+
+1. **保护游戏进度。** 关闭游戏，核对 Steam 账号，等待同步完成。把“文档”中的整个 `DEATH STRANDING 2 - ON THE BEACH` 文件夹复制到安全位置。模组使用你平时的存档。Player 会在安装时以及每次通过 **Play now** 启动前备份本地存档。它无法核实 Steam 云存档（Steam Cloud）所用的账号或同步状态。
+2. **把 ZIP 解压到游戏目录之外。** 每个版本使用单独的文件夹，并阅读 `README.txt`。如果使用 Radeon，请先在不加载模组的情况下运行一次游戏，让它创建图形设置。如果其他模组已在使用 `version.dll`，请停止安装。
+3. **打开 `DS2 VR Player.exe`。** 核对 `DS2.exe` 所在的文件夹。如果出现 **Previous version**，请先[卸载旧版本](#卸载或更新)。点击 **Install**，等待状态变为 **Installed**。如果备份失败或找不到原有进度，请停下来检查账号和文件。Player 无需安装 Python。
+4. **连接头显。** 选择对应的 OpenXR 运行时。第一次测试时关闭所有外部帧生成工具，包括 OFXR。使用 GeForce 时，建议先试 **Native Framegen**、**Balanced**、**80%** 渲染比例，场景模式选 **Window**。如果显存较少，先选 **Light**（每眼最高 1280 × 1440）。使用 Radeon 时，请按 Player 中的提示设置 AMD FSR。
+5. **统一刷新率。** 如果设备支持，请在头显应用和 Player 中都选择 90 Hz。刷新率为 90 Hz、帧生成倍率为 3× 时，目标是游戏每秒渲染 30 对原始左右眼画面。实际性能因设备而异。保存设置，点击一次 **Play now**，等待着色器编译完成。
+6. **先短时间试玩。** 用 **Continue** 载入一个位于开阔地带的存档。面向正前方，用右扳机选择 **Settings → Recenter**。等待确认后按 B。走几步，缓慢转头，分别检查两眼的画面。如果感到不适，请停止。
+
+界面支持 **English** 和 **Português (BR)**。首次启动时，如果 Windows 显示语言为葡萄牙语，Player 会使用巴西葡萄牙语。其他语言或检测失败时均使用英语。可在 Player 顶部或 VR 中的 **Settings → Comfort → Language** 切换语言。已保存的选择优先。本指南中的按钮名称与英文界面一致。
+
+## 操作指南
+
+> **如果菜单对摇杆没反应**，先松开左摇杆让它回中。把左手放在左耳旁，无需按住 Grip。再次拨动同一个摇杆即可模拟方向键（D-pad，↑ ↓ ← →）。在菜单中，也可以把右手放在右耳旁使用右摇杆。放下手之前，先让摇杆回中。
+
+| 操作 | 方法 |
+| --- | --- |
+| 步行时打开 VR 面板 | 短按左控制器的 Menu 键。长按则打开游戏菜单。 |
+| 从游戏菜单打开 VR 面板 | 按住 Menu 键一秒。过场动画期间由游戏处理 Menu 键，部分场景无法暂停。 |
+| 操作终端 | 左手保持放下，使用左摇杆。地图预览会保持静止。 |
+| 平移交互式地图 | 拨动左摇杆。需要用方向键选择时，把手放到耳旁。 |
+| 用摇杆爬绳或爬梯 | 在 **Settings → Comfort** 中关闭 **Ropes and ladders by hand**。**Two hands on ledges** 只影响抓住边缘翻上高处的动作。 |
+| 查找手势 | 在 Player 中打开 **How to play**，按按键名称或动作搜索。 |
+
+### 查看选项
+
+在实时渲染的场景中，如果 Alpha 2 检测到选项被裁切，可能会自动切换到完整的平面画面。如果只看到方向键图标，请面向正前方，让摇杆保持居中。把任意一只手放在同侧耳旁，不要按 Grip，稍等片刻。仅抬手不会发送方向指令。
+
+看清文字后再拨动同侧摇杆。松开摇杆让它回中，然后放下手。选项消失几秒后，画面应恢复到之前的模式。如果仍然看不到文字，请勿确认。反馈时请说明场景模式、哪只眼睛的画面受影响，以及转头是否有帮助。请避免剧透。
+
+## 帧率显示
+
+在 Alpha 2 中，打开 Player 的 **Picture → Show FPS in VR**，或在头显中启用 **Settings → Frame stats → Show FPS in VR**。此功能默认关闭。关闭面板并等待约一秒。在第一人称视角下，计数器会跟随头部移动，保持在视野右上角。进入菜单后它会隐藏，返回游戏时重新计数。
+
+| 指标 | 每秒统计的内容 |
+| --- | --- |
+| Original | 游戏新渲染的左右眼画面。左右眼各一幅合计为一对。 |
+| Generated | 由 Native Framegen 新生成并成功提交的帧数。重复提交同一帧不会增加这个数值。 |
+| Submitted | 提交给 OpenXR 的立体帧数，包括重复提交的帧。 |
+
+**Hz** 表示头显报告的刷新率。请分别读取三列数值。生成帧可能已经使用了最新的原始帧，直接相加前两列可能高估帧率。使用 OFXR 时，**Generated** 显示 `--`。按 **F6** 查看外部帧生成的数据。无法获取读数时请记为 `--`，实测为零时记为 `0`。
+
+## 已知问题
+
+| 现象 | 建议尝试或反馈的内容 |
+| --- | --- |
+| 看不到选项文字 | Alpha 2 可尝试[显示完整画面](#查看选项)。在 Alpha 1 中，该手势只能模拟方向键。部分文字可能仍然不可见。 |
+| 场景边缘被裁切、制作人员名单重复播放、光源跟随头部移动或镜头短暂钻入地面 | 记录场景模式和当时面向的方向。在场景之间尝试切换到 **Window**。 |
+| 腿的位置不对 | 重新居中，在 **Settings → Comfort → Camera height** 里先试 0 cm。 |
+| 卡顿、雨景出现画面异常或双手闪烁 | 尝试 **Balanced**。**Performance** 是实验性画质配置。**Light** 可单独降低输出分辨率。 |
+| 一只眼睛看到的水面颜色更暗 | 记录是哪只眼睛，以及附近地面是否也有差异。使用 **Balanced** 时也可能出现。 |
+| 难以收纳或拾取货物 | 说明用了哪只手、屏幕提示及需要把手伸多远。如果动作让你不舒服，请停止。 |
+| 退出后游戏或 VR 仍在运行 | 记录哪一个仍在运行，以及等了多久。两者都关闭后再卸载或更新。额外的模拟器测试中有两次退出较慢，尚待在实际游戏中确认。 |
+
+## 卸载或更新
+
+从游戏菜单退出，等待游戏和 VR 都关闭。把新 ZIP 解压到游戏目录之外，打开 `DS2 VR Player.exe`。核对 **Home** 页显示的文件夹和版本。
+
+| Player 显示的状态 | 操作 |
+| --- | --- |
+| **Previous version** | 点击 **Remove**，确认文件夹和版本。若要更新，卸载后再点 **Install**。这两步都可以在新版 Player 中完成。 |
+| **Installed** | 已安装的版本与当前安装包一致。如需卸载，点击 **Remove** 并确认。 |
+| **Another DLL** | 请停止操作，保留原文件，查明是哪个模组安装了它。未列入识别列表的版本可能需要用当时使用的 Player 卸载。 |
+| **Not installed** | 首次安装请点击 **Install**。如果你只想卸载，到这里就完成了。 |
+
+Player 只会删除经过验证的 `version.dll`。确认卸载时，它会再次检查旧版文件的大小和 SHA-256，手动安装的版本也一样。如果文件有变动或删除尚未完成，请点击 **Check again**。请勿覆盖来源不明的 DLL。
+
+卸载后，从 Steam 启动原版游戏并确认进度。请保留存放备份和设置的 `%LOCALAPPDATA%\ds2vr` 文件夹。卸载模组不会回滚存档。手动安装或直接从 Steam 启动前，请自行备份存档。
+
+## 分享测试结果
+
+即使一切正常，也欢迎[反馈兼容性测试结果](https://github.com/petonexus/ds2-vr/issues/new?template=compatibility.md)。如果遇到具体问题，请[提交错误报告](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)。请用英语在 GitHub 上反馈。如果无法访问代码仓库，可以在收到测试邀请的会话里回复。
+
+显卡测试约需 15 分钟。沿同一条路线分别试用 **Light** 和 **Medium**，只改变输出分辨率上限。如果第一次感到不适，请跳过第二次。
+
+- 说明 Player 和游戏版本、台式机或笔记本、显卡型号、显存、驱动、头显、连接方式、OpenXR 运行时和实际刷新率（Hz）。
+- 在 **Settings → Frame stats** 中查看当前模式、画质配置和渲染比例。关闭面板，记录每次的 [Original、Generated 和 Submitted](#帧率显示)，并描述转头时的感受。使用 OFXR 时，请分别记录 **F6** 显示的输入和输出数据。
+- 说明安装、读取存档、游玩、退出和卸载是否顺利。遇到问题时，请提供最简短的复现步骤。
+
+如果可以，请使用 **Settings → Report → Mark problem now**。再次启动游戏前保存报告，并在本地检查内容。详细记录功能可选，可能包含手部运动数据。请勿公开发布剧透、个人路径、账号、存档、截图或录像、日志以及支持用的 ZIP 文件。参阅[隐私和敏感问题报告指南](SECURITY.md#简体中文)。
+
+## 关于项目
+
+作者为 Marco（[petonexus](https://github.com/petonexus)）。[项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 c9efc51](https://github.com/petonexus/ds2-vr/commit/c9efc5118cd32af2513774ae2776270e43d152a7) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
+
+你需要拥有游戏本体。安装包不包含游戏文件。请查看 Player ZIP 内的 `LICENSE.txt`、`THIRD_PARTY.md` 和 `NOTICES.txt`。这是独立的玩家项目，与 Kojima Productions、Sony Interactive Entertainment 或 Nixxes 没有关联。

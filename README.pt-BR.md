@@ -1,18 +1,20 @@
 # Death Stranding 2 VR · Player
 
-[English](README.md) · [Versões](https://github.com/petonexus/ds2-vr-releases/releases) · [Controles](#controles) · [FPS](#fps-em-vr) · [Problemas conhecidos](#problemas-conhecidos) · [Remover ou atualizar](#remover-ou-atualizar)
+[English](README.md) · **Português** · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
+[Versões](https://github.com/petonexus/ds2-vr-releases/releases) · [Instalar](#instalar-e-jogar) · [Controles](#controles) · [FPS](#fps-em-vr) · [Problemas conhecidos](#problemas-conhecidos) · [Remover ou atualizar](#remover-ou-atualizar)
 
 Mod gratuito e não oficial de *Death Stranding 2: On the Beach* para Windows no Steam. Ande em primeira pessoa, pegue cargas com as mãos e abra o mapa em VR.
 
-A **R47 · Alpha 2** traz um [contador de FPS no visor](#fps-em-vr) e uma forma de [ver as escolhas em tela inteira](#como-ler-uma-escolha). O novo Player permite [remover versões reconhecidas](#remover-ou-atualizar), inclusive a Alpha 1. A primeira hora de jogo foi em outra versão. Ainda precisamos testar esta no visor.
+A **R47 · Alpha 2** traz um [contador de FPS no visor](#fps-em-vr) e uma forma de [ver as escolhas em tela inteira](#como-ler-uma-escolha). O novo Player permite [remover versões reconhecidas](#remover-ou-atualizar), inclusive a Alpha 1. A primeira hora em outra versão da R47 incluiu uma entrega, combate, o mapa e um salvamento manual. Ainda falta testar a Alpha 2 no visor e completar a campanha.
 
 > [!IMPORTANT]
 > **Faça uma cópia dos seus saves antes de jogar.** Algumas cenas cortam o texto das escolhas até em Janela. Se aparecer só o direcional, [tente ver a imagem inteira](#como-ler-uma-escolha). Espere conseguir ler as opções antes de escolher.
 
 ## Baixar o Player
 
-1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Nas notas da **Pre-release**, confira a versão do jogo. Se não aparecer um ZIP do Player, ainda não há pacote disponível para você baixar.
-2. Em **Assets**, escolha **`DS2-VR-R47-60adcf0.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
+1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a Alpha 2. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
+2. Para a Alpha 2, em **Assets**, escolha **`DS2-VR-R47-c9efc51.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
 3. Baixe `SHA256SUMS.txt` em **Assets** e compare o SHA-256 completo na linha do ZIP do Player. No PowerShell, substitua `PLAYER.zip` pelo nome exato do arquivo baixado.
 
 ```powershell
@@ -36,14 +38,14 @@ Essa é a configuração de referência. **Ainda não sabemos qual é a GPU mín
 
 ## Instalar e jogar
 
-1. **Proteja seu progresso.** Feche o jogo, confira a conta no Steam e espere a sincronização. Guarde uma cópia da pasta inteira `Documentos\DEATH STRANDING 2 - ON THE BEACH` em outro local seguro. O Player usa os saves normais. Ele também faz uma cópia local ao instalar e antes de cada **Jogar agora**. Ele não confere a conta nem a sincronização na nuvem.
+1. **Proteja seu progresso.** Feche o jogo, confira a conta no Steam e espere a sincronização. Guarde uma cópia da pasta inteira `Documentos\DEATH STRANDING 2 - ON THE BEACH` em outro local seguro. O Player usa os saves normais. Ele também faz uma cópia local ao instalar e antes de cada **Jogar agora**. Ele não confere a conta nem a sincronização do Steam Cloud.
 2. **Extraia o ZIP fora da pasta do jogo.** Leia `LEIA-ME.txt`. Use uma pasta nova para cada versão. Em uma Radeon, abra primeiro o jogo sem o mod para criar as opções gráficas. Se outro mod já usa `version.dll`, pare antes de instalar.
 3. **Abra `DS2 VR Player.exe`.** Confira a pasta de `DS2.exe`. Se aparecer **Versão anterior**, [remova essa versão](#remover-ou-atualizar) primeiro. Clique em **Instalar** e aguarde **Instalado**. Se o backup falhar ou o progresso sumir, pare e confira a conta e os arquivos. O Player funciona sem instalar Python.
-4. **Conecte o visor.** Escolha o OpenXR dele. Comece sem geração externa de quadros, inclusive OFXR. Em GeForce, experimente **Native Framegen**, **Balanced**, escala de **80%** e cenas em **Janela**. Com menos VRAM, comece pelo tamanho **Leve** (até 1280 × 1440 por olho). Em Radeon, use os ajustes de AMD FSR indicados no Player.
+4. **Conecte o visor.** Selecione o runtime OpenXR do visor. Comece sem geração externa de quadros, inclusive OFXR. Em GeForce, experimente **Native Framegen**, **Balanced**, escala de **80%** e cenas em **Janela**. Com menos VRAM, comece pelo tamanho **Leve** (até 1280 × 1440 por olho). Em Radeon, use os ajustes de AMD FSR indicados no Player.
 5. **Confira a frequência.** Se disponível, escolha 90 Hz no aplicativo do visor e no Player. A 90 Hz com geração 3×, a meta é de 30 pares reais de imagens por segundo. O desempenho varia. Salve os ajustes, clique uma vez em **Jogar agora** e aguarde os shaders.
 6. **Comece com um teste curto.** Use **Continuar** com um save existente em área aberta. Olhe em frente e escolha **Ajustes → Centralizar** com o gatilho direito. Aguarde a confirmação e feche com B. Caminhe, vire devagar e observe os dois olhos. Pare se sentir desconforto.
 
-Se o idioma de exibição do Windows for português, o Player começa em português do Brasil. Nos demais idiomas ou se a detecção falhar, começa em inglês. Troque no topo do Player ou no visor em **Ajustes → Conforto → Idioma**. Se a interface estiver em inglês, procure **Settings → Comfort → Language**. Sua escolha fica salva.
+Se o idioma de exibição do Windows for português, o Player começa em português do Brasil. Nos demais idiomas ou se a detecção falhar, começa em inglês. Escolha **English** ou **Português (BR)** no topo do Player ou no visor em **Ajustes → Conforto → Idioma**. Se a interface estiver em inglês, procure **Settings → Comfort → Language**. A escolha salva tem prioridade.
 
 ## Controles
 
@@ -113,10 +115,10 @@ Para testar a placa em 15 minutos, compare **Leve** e **Média** no mesmo trecho
 - Confira o modo ativo, o perfil e a escala em **Ajustes → Desempenho**. Feche o painel e anote [Originais, Gerados e Enviados](#fps-em-vr) em cada passagem. Conte como foi virar a cabeça. Com OFXR, anote à parte a entrada e a saída exibidas por **F6**.
 - Diga se conseguiu instalar, carregar o save, jogar, sair e remover. Se algo falhou, descreva os passos para repetir a falha.
 
-Quando possível, use **Ajustes → Relatório → Marcar problema agora**. Salve o relatório antes de abrir o jogo novamente e revise o conteúdo localmente. A gravação detalhada é opcional e pode incluir movimentos das mãos. Evite publicar spoilers, caminhos pessoais, contas, saves, capturas, logs ou ZIPs de suporte. Consulte as [orientações de privacidade](SECURITY.md).
+Quando possível, use **Ajustes → Relatório → Marcar problema agora**. Salve o relatório antes de abrir o jogo novamente e revise o conteúdo localmente. A gravação detalhada é opcional e pode incluir movimentos das mãos. Evite publicar spoilers, caminhos pessoais, contas, saves, capturas, logs ou ZIPs de suporte. Consulte as [orientações de privacidade](SECURITY.md#em-português).
 
 ## Sobre
 
-Por Marco ([petonexus](https://github.com/petonexus)). [Código do mod em 60adcf0](https://github.com/petonexus/ds2-vr/commit/60adcf0eef01740805c57ee5f128992ff4d24d04) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
+Por Marco ([petonexus](https://github.com/petonexus)). [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod em c9efc51](https://github.com/petonexus/ds2-vr/commit/c9efc5118cd32af2513774ae2776270e43d152a7) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
 
 É preciso ter o jogo. O pacote não distribui arquivos do jogo. Consulte `LICENSE.txt`, `THIRD_PARTY.md` e `NOTICES.txt` no ZIP do Player. O projeto é independente de Kojima Productions, Sony Interactive Entertainment e Nixxes.

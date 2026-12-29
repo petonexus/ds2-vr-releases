@@ -1,18 +1,20 @@
 # Death Stranding 2 VR · Player
 
-[Português do Brasil](README.pt-BR.md) · [Releases](https://github.com/petonexus/ds2-vr-releases/releases) · [Controls](#controls) · [FPS](#fps-in-vr) · [Known issues](#known-issues) · [Remove or update](#remove-or-update)
+**English** · [Português](README.pt-BR.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
+[Releases](https://github.com/petonexus/ds2-vr-releases/releases) · [Install](#install-and-play) · [Controls](#controls) · [FPS](#fps-in-vr) · [Known issues](#known-issues) · [Remove or update](#remove-or-update)
 
 A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Windows. Walk in first person, handle cargo with tracked controllers and open the map in VR.
 
-**R47 · Alpha 2** adds a [counter in the headset](#fps-in-vr) and a [full view of scene choices](#reading-a-choice). The new Player can [remove a recognized earlier version](#remove-or-update), including Alpha 1. The earlier hour of play used a different build. We still need headset tests on this one.
+**R47 · Alpha 2** adds a [counter in the headset](#fps-in-vr) and a [full view of scene choices](#reading-a-choice). The new Player can [remove recognized earlier builds](#remove-or-update), including Alpha 1. The first hour on an earlier R47 build covered a delivery, combat, the map and a manual save. Headset testing for Alpha 2 and a full campaign run are still pending.
 
 > [!IMPORTANT]
-> **Back up your regular saves before you play.** Some scenes can crop choice text, even in Window mode. If you see just the D-pad, [try the full picture](#reading-a-choice). Wait until you can read the options before choosing.
+> **Back up your regular saves before you play.** Some scenes can crop choice text, even in Window mode. If you see only the D-pad, [try the full picture](#reading-a-choice). Wait until you can read the options before choosing.
 
 ## Get the Player
 
-1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Check the **Pre-release** notes for your game version. If no Player ZIP is listed, there is no build available for you to download yet.
-2. Under **Assets**, choose **`DS2-VR-R47-60adcf0.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
+1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Check the **Pre-release** notes for your game version. This guide covers Alpha 2. If you have Alpha 1, follow its `README.txt`. Only download a build when its Player ZIP is listed.
+2. For Alpha 2, under **Assets**, choose **`DS2-VR-R47-c9efc51.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
 3. Download `SHA256SUMS.txt` under **Assets** and compare the full SHA-256 on the line for your Player ZIP. In PowerShell, replace `PLAYER.zip` with the exact name of the downloaded file.
 
 ```powershell
@@ -38,7 +40,7 @@ This is a reference setup. **No minimum GPU or VRAM has been established.** We s
 
 1. **Protect your progress.** Close the game. Check the Steam account and wait for sync. Copy the entire `Documents\DEATH STRANDING 2 - ON THE BEACH` folder to a safe location. The Player uses your normal saves. It also backs up local saves on install and before each launch through **Play now**. It cannot verify your Steam Cloud account or sync status.
 2. **Extract outside the game folder.** Read `README.txt`. Use a fresh folder for each build. If you use a Radeon, first run the regular game without the mod to create its graphics settings. If another mod provides `version.dll`, stop before installing.
-3. **Open `DS2 VR Player.exe`.** Check the folder containing `DS2.exe`. If **Previous version** appears, [remove that build](#remove-or-update) first. Click **Install** and wait for **Installed**. If a backup fails or saved progress is missing, stop and check your account and files. The Player needs no Python installation.
+3. **Open `DS2 VR Player.exe`.** Check the folder containing `DS2.exe`. If **Previous version** appears, [remove that build](#remove-or-update) first. Click **Install** and wait for **Installed**. If a backup fails or saved progress is missing, stop and check your account and files. The Player runs without Python.
 4. **Connect the headset.** Select its OpenXR runtime. Start with external frame generation off, including OFXR. On GeForce, try **Native Framegen**, **Balanced**, **80%** scale and **Window** for scenes. With less VRAM, start at **Light** (up to 1280 × 1440 per eye). On Radeon, use the AMD FSR settings shown in the Player.
 5. **Match refresh rates.** Choose 90 Hz in the headset app and Player if available. At 90 Hz with 3× generation, the target is 30 real stereo pairs/s. Actual performance varies. Save your settings, click **Play now** once and wait for shaders.
 6. **Start with a short test.** Use **Continue** with an existing save in an open area. Face forward and select **Settings → Recenter** with the right trigger. Wait for confirmation, then press B. Walk, turn slowly and check both eyes. Stop if you feel uncomfortable.
@@ -117,6 +119,6 @@ When available, choose **Settings → Report → Mark problem now**. Save the re
 
 ## About
 
-By Marco ([petonexus](https://github.com/petonexus)). [Mod source at 60adcf0](https://github.com/petonexus/ds2-vr/commit/60adcf0eef01740805c57ee5f128992ff4d24d04) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
+By Marco ([petonexus](https://github.com/petonexus)). [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source at c9efc51](https://github.com/petonexus/ds2-vr/commit/c9efc5118cd32af2513774ae2776270e43d152a7) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
 
 You need your own copy of the game. No game files are included. See `LICENSE.txt`, `THIRD_PARTY.md` and `NOTICES.txt` in the Player ZIP. This independent fan project has no affiliation with Kojima Productions, Sony Interactive Entertainment or Nixxes.

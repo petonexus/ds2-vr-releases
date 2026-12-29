@@ -15,7 +15,7 @@ This repository hosts the Player guide and release assets. The mod is built from
 
 ## Check the upgrade path
 
-Before building a successor, follow [Recognizing an earlier Player](https://github.com/petonexus/ds2-vr/blob/60adcf0eef01740805c57ee5f128992ff4d24d04/docs/BUILD.md#recognizing-an-earlier-player) in the source repository. Verify the prior download and record its manual DLL size, SHA-256 and build label. A rebuild of the same commit can produce different bytes.
+Before building a successor, follow [Recognizing an earlier Player](https://github.com/petonexus/ds2-vr/blob/c9efc5118cd32af2513774ae2776270e43d152a7/docs/BUILD.md#recognizing-an-earlier-player) in the source repository. Verify the prior download and record its manual DLL size, SHA-256 and build label. A rebuild of the same commit can produce different bytes.
 
 Test a copy of each supported previous DLL in an isolated game folder. Confirm that the new Player identifies it, cancels safely and offers **Remove** before **Install**. Replace the file between display and confirmation and confirm it stays in place. Repeat with an unknown DLL of the same size. Check that the backups, saves and profile survive removal and that the current package still installs and uninstalls.
 
@@ -27,7 +27,7 @@ Keep the introduction, setup, removal instructions, troubleshooting and translat
 
 ## Stage without publishing
 
-1. Review the English and Portuguese guides, release template and support links. Keep the repository free of binary commits.
+1. Review all five Player guides, the language links, the release template and support links. Check the interface labels against the packaged English and Portuguese instructions. Keep the repository free of binary commits.
 2. Confirm the destination and visibility. Create a **draft** marked **Pre-release** for an alpha. Fill in the [notes](RELEASE-TEMPLATE.md) using the actual build. Do not create a public release while testing.
 3. Attach the Player ZIP, matching source ZIP and checksum file. Download the draft assets through an authenticated session, compare all bytes and recheck both hashes. Confirm the release remains a draft.
 4. Record what passed, what was tested on an earlier build and what remains unverified. Do not reuse a previous build’s results as evidence of the new one.
