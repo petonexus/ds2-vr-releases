@@ -27,7 +27,7 @@ Mod gratuito y no oficial de realidad virtual para la versión de Steam de *Deat
 ## Descargar Player
 
 1. Abre [Releases](https://github.com/petonexus/ds2-vr-releases/releases) y comprueba en las notas de la **Pre-release** que tu versión del juego sea compatible. Esta guía corresponde a la Alpha 2. Para la Alpha 1, sigue el `README.txt` de ese paquete. Descarga la versión solo cuando aparezca el ZIP de Player.
-2. Para la Alpha 2, busca **`DS2-VR-R47-7a393ae.zip`** en **Assets**. Contiene `DS2 VR Player.exe`. El ZIP que termina en `-Source.zip` incluye el código del mod. Los archivos **Source code** que GitHub genera aquí solo contienen la documentación de las versiones.
+2. Para la Alpha 2, busca **`DS2-VR-R47-dbcf53d.zip`** en **Assets**. Contiene `DS2 VR Player.exe`. El ZIP que termina en `-Source.zip` incluye el código del mod. Los archivos **Source code** que GitHub genera aquí solo contienen la documentación de las versiones.
 3. Descarga `SHA256SUMS.txt` de **Assets**. Compara el SHA-256 completo con la línea correspondiente al ZIP de Player. En PowerShell, sustituye `PLAYER.zip` por el nombre exacto del archivo descargado.
 
 ```powershell
@@ -176,6 +176,6 @@ Si está disponible, usa **Settings → Report → Mark problem now**. Guarda el
 
 ## Acerca del proyecto
 
-[**Petonexus**](https://github.com/petonexus) · [Descripción del proyecto](https://github.com/petonexus/ds2-vr/blob/main/README.es.md) · [Código del mod en 7a393ae](https://github.com/petonexus/ds2-vr/commit/7a393aeed7666b9fb33c997125560461273e78cb) · [Licencia del juego](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Descripción del proyecto](https://github.com/petonexus/ds2-vr/blob/main/README.es.md) · [Código del mod en dbcf53d](https://github.com/petonexus/ds2-vr/commit/dbcf53d23dbefcfe7d4d5efd0013b7932943d31c) · [Licencia del juego](https://store.steampowered.com/eula/3280350_eula_0)
 
 Necesitas tu propia copia del juego. El paquete no incluye archivos del juego. Consulta `LICENSE.txt`, `THIRD_PARTY.md` y `NOTICES.txt` en el ZIP de Player. Es un proyecto independiente de aficionados sin afiliación con Kojima Productions, Sony Interactive Entertainment ni Nixxes.
