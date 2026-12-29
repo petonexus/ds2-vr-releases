@@ -43,7 +43,7 @@ This is a reference setup. **No minimum GPU or VRAM has been established.** We s
 5. **Match refresh rates.** Choose 90 Hz in the headset app and Player if available. At 90 Hz with 3× generation, the target is 30 real stereo pairs/s. Actual performance varies. Save your settings, click **Play now** once and wait for shaders.
 6. **Start with a short test.** Use **Continue** with an existing save in an open area. Face forward and select **Settings → Recenter** with the right trigger. Wait for confirmation, then press B. Walk, turn slowly and check both eyes. Stop if you feel uncomfortable.
 
-Portuguese Windows installations start in Brazilian Portuguese. All other languages default to English. Choose **English** or **Português (BR)** at the top of the Player or in **Settings → Comfort → Language** in VR. Your saved preference takes priority.
+On first launch, the Player uses Brazilian Portuguese if the Windows display language is Portuguese. It uses English for all other languages and if detection fails. Choose **English** or **Português (BR)** at the top of the Player or in **Settings → Comfort → Language** in VR. Your saved preference takes priority.
 
 ## Controls
 
@@ -76,7 +76,9 @@ For an update, remove the previous build first and extract the new one to a sepa
 
 ## Share a test result
 
-[Report a problem in English](https://github.com/petonexus/ds2-vr/issues) or reply in the test invitation thread. If the code repository is private, use the invitation thread. For a 15-minute GPU test, compare **Light** and **Medium** on the same route, changing only the output limit. Skip the second pass if the first is uncomfortable.
+[Share a compatibility result](https://github.com/petonexus/ds2-vr/issues/new?template=compatibility.md) even if the test went well. For a specific issue, [report a bug](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md). Write GitHub reports in English. If you cannot access the code repository, reply in the test invitation thread.
+
+For a 15-minute GPU test, compare **Light** and **Medium** on the same route, changing only the output limit. Skip the second pass if the first is uncomfortable.
 
 - Include the Player version, game build, desktop or laptop GPU, VRAM, driver, headset, connection, runtime and actual Hz.
 - In **Settings → Frame stats**, check the active mode, profile, scale and real pairs/s. Describe how turning felt with the panel closed.

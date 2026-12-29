@@ -43,7 +43,7 @@ Essa é a configuração de referência. **Ainda não sabemos qual é a GPU mín
 5. **Confira a frequência.** Se disponível, escolha 90 Hz no aplicativo do visor e no Player. A 90 Hz com geração 3×, a meta é de 30 pares reais de imagens por segundo. O desempenho varia. Salve os ajustes, clique uma vez em **Jogar agora** e aguarde os shaders.
 6. **Comece com um teste curto.** Use **Continuar** com um save existente em área aberta. Olhe em frente e escolha **Ajustes → Centralizar** com o gatilho direito. Aguarde a confirmação e feche com B. Caminhe, vire devagar e observe os dois olhos. Pare se sentir desconforto.
 
-Em Windows em português, a primeira abertura usa português do Brasil. Nos demais idiomas, o padrão é inglês. Troque no topo do Player ou no visor em **Ajustes → Conforto → Idioma**. Se a interface estiver em inglês, procure **Settings → Comfort → Language**. Sua escolha fica salva.
+Se o idioma de exibição do Windows for português, o Player começa em português do Brasil. Nos demais idiomas ou se a detecção falhar, começa em inglês. Troque no topo do Player ou no visor em **Ajustes → Conforto → Idioma**. Se a interface estiver em inglês, procure **Settings → Comfort → Language**. Sua escolha fica salva.
 
 ## Controles
 
@@ -76,7 +76,9 @@ Para atualizar, remova a versão anterior e extraia a nova em outra pasta. Se in
 
 ## Como ajudar no teste
 
-[Relate um problema em inglês](https://github.com/petonexus/ds2-vr/issues) ou responda na conversa do convite. Se o repositório de código estiver privado, use essa conversa. Para testar a placa em 15 minutos, compare **Leve** e **Média** no mesmo trecho, mudando apenas o limite por olho. Pule a segunda passagem se a primeira causar desconforto.
+[Conte como foi o teste de compatibilidade](https://github.com/petonexus/ds2-vr/issues/new?template=compatibility.md) mesmo se tudo funcionou. Para uma falha específica, [abra um relato de problema](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md). Escreva em inglês no GitHub. Se não tiver acesso ao repositório de código, responda na conversa do convite.
+
+Para testar a placa em 15 minutos, compare **Leve** e **Média** no mesmo trecho, mudando apenas o limite por olho. Pule a segunda passagem se a primeira causar desconforto.
 
 - Informe a versão do Player e do jogo, GPU de desktop ou notebook, VRAM, driver, visor, conexão, runtime e Hz reais.
 - Em **Ajustes → Desempenho**, confira o modo ativo, o perfil, a escala e os pares reais/s. Conte como foi virar a cabeça com o painel fechado.
