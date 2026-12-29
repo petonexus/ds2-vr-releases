@@ -30,8 +30,8 @@ A **Alpha 2** traz um [contador de FPS no visor](#fps-em-vr) e uma forma de [ver
 
 ## Baixar o Player
 
-1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a Alpha 2. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
-2. Para a Alpha 2, em **Assets**, escolha **`DS2-VR-R47-dbcf53d.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
+1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a **Alpha 2.1**. O Player ainda exibe **Alpha 2**. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
+2. Para a Alpha 2.1, em **Assets**, escolha **`DS2-VR-R47-cc4c1e4.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
 3. Baixe `SHA256SUMS.txt` em **Assets** e compare o SHA-256 completo na linha do ZIP do Player. No PowerShell, substitua `PLAYER.zip` pelo nome exato do arquivo baixado.
 
 ```powershell
@@ -65,6 +65,8 @@ No segundo teste, subimos para **Médio** apenas texturas e filtragem, nuvens e 
 **Ainda não confirmamos os requisitos mínimos de GPU e VRAM.** Precisamos testar em placas com menos memória, inclusive a RTX 5070, e em outros visores. O suporte à Radeon é experimental. Placas Intel ainda não têm suporte.
 
 ## Instalar e jogar
+
+> **Vai atualizar a Alpha 2 (`dbcf53d`)?** [Remova a versão anterior pelo Player original](#remover-ou-atualizar) antes de instalar a Alpha 2.1.
 
 1. **Proteja seu progresso.** Feche o jogo, confira a conta no Steam e espere a sincronização. Guarde uma cópia da pasta inteira `Documentos\DEATH STRANDING 2 - ON THE BEACH` em outro local seguro. O Player usa os saves normais. Ele também faz uma cópia local ao instalar e antes de cada **Jogar agora**. Ele não confere a conta nem a sincronização do Steam Cloud.
 2. **Extraia o ZIP fora da pasta do jogo.** Leia `LEIA-ME.txt`. Use uma pasta nova para cada versão. Em uma Radeon, abra primeiro o jogo sem o mod para criar as opções gráficas. Se outro mod já usa `version.dll`, pare antes de instalar.
@@ -105,6 +107,8 @@ Em **Imagem → Avançado · frequência e multiplicador**, a **Frequência dese
 O Ultra Performance começa com preferência por 72 Hz e ativa **Economia** para 72 e 80 Hz. Só vale a opção para a frequência que o OpenXR informar. As metas do Native Framegen são estimativas. Economia é experimental e pode aumentar o atraso. Se notar demora ao virar a cabeça, desative a Economia para essa frequência, salve e reabra o jogo.
 
 ## Controles
+
+> **Menu principal na Alpha 2.1** · Se o Guia do VR estiver aberto, feche com **B**. Com a mão esquerda abaixada, mova o analógico esquerdo para cima ou para baixo e confirme com **A** no controle direito.
 
 > **Se o menu ignorar o analógico**, solte o analógico esquerdo para ele voltar ao centro. Mantenha a mão esquerda junto à orelha esquerda, sem apertar o Grip. Mova o mesmo analógico como direcional (D-pad, ↑ ↓ ← →). Nos menus, o analógico direito também funciona junto à orelha direita. Solte o analógico antes de baixar a mão.
 
@@ -149,6 +153,8 @@ O valor em **Hz** indica a frequência informada pelo OpenXR. Leia as colunas se
 
 ## Remover ou atualizar
 
+> **Se você usa a [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)** · Feche o jogo e o VR. Abra o Player original da Alpha 2, clique em **Remover** e confirme. Quando aparecer **Não instalado**, abra o Player da Alpha 2.1 (`cc4c1e4`) e clique em **Instalar**.
+
 Saia pelo menu e espere o jogo e o VR fecharem. Extraia o novo ZIP fora da pasta do jogo e abra `DS2 VR Player.exe`. Confira a pasta e a versão exibidas em **Início**.
 
 A atualização preserva o perfil salvo. Para experimentar os novos ajustes depois de atualizar, ative **Imagem → Ultra Performance** e salve.
@@ -178,6 +184,6 @@ Quando possível, use **Ajustes → Relatório → Marcar problema agora**. Salv
 
 ## Sobre
 
-[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod em dbcf53d](https://github.com/petonexus/ds2-vr/commit/dbcf53d23dbefcfe7d4d5efd0013b7932943d31c) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod em cc4c1e4](https://github.com/petonexus/ds2-vr/commit/cc4c1e41990872fcef9eb9ed908b196f559e7cda) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
 
 É preciso ter o jogo. O pacote não distribui arquivos do jogo. Consulte `LICENSE.txt`, `THIRD_PARTY.md` e `NOTICES.txt` no ZIP do Player. O projeto é independente de Kojima Productions, Sony Interactive Entertainment e Nixxes.

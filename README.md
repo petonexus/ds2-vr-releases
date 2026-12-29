@@ -30,8 +30,8 @@ Dedicated **gamepad** support would need to come from the community. To contribu
 
 ## Get the Player
 
-1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Check the **Pre-release** notes for your game version. This guide covers Alpha 2. If you have Alpha 1, follow its `README.txt`. Only download a build when its Player ZIP is listed.
-2. For Alpha 2, under **Assets**, choose **`DS2-VR-R47-dbcf53d.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
+1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Check the **Pre-release** notes for your game version. This guide covers **Alpha 2.1**. The Player still displays **Alpha 2**. If you have Alpha 1, follow its `README.txt`. Only download a build when its Player ZIP is listed.
+2. For Alpha 2.1, under **Assets**, choose **`DS2-VR-R47-cc4c1e4.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
 3. Download `SHA256SUMS.txt` under **Assets** and compare the full SHA-256 on the line for your Player ZIP. In PowerShell, replace `PLAYER.zip` with the exact name of the downloaded file.
 
 ```powershell
@@ -65,6 +65,8 @@ In the second run, we raised only textures and filtering, clouds and volumetric 
 **No minimum GPU or VRAM has been established.** We still need tests on cards with less memory, including the RTX 5070, and on other headsets. Radeon support is experimental. Intel graphics are unsupported in this alpha.
 
 ## Install and play
+
+> **Updating from Alpha 2 (`dbcf53d`)?** [Remove it with the original Player](#remove-or-update) before installing Alpha 2.1.
 
 1. **Protect your progress.** Close the game. Check the Steam account and wait for sync. Copy the entire `Documents\DEATH STRANDING 2 - ON THE BEACH` folder to a safe location. The Player uses your normal saves. It also backs up local saves on install and before each launch through **Play now**. It cannot verify your Steam Cloud account or sync status.
 2. **Extract outside the game folder.** Read `README.txt`. Use a fresh folder for each build. If you use a Radeon, first run the regular game without the mod to create its graphics settings. If another mod provides `version.dll`, stop before installing.
@@ -105,6 +107,8 @@ In **Picture → Advanced · refresh rate and multiplier**, **Desired rate** is 
 Ultra Performance starts with a 72 Hz preference and enables **Economy** for both 72 and 80 Hz. Only the setting for the actual OpenXR rate applies. These Native Framegen targets are estimates. Economy is experimental and can increase latency. If turning feels delayed, turn it off for that rate, save and reopen the game.
 
 ## Controls
+
+> **Main menu in Alpha 2.1** · If the VR Guide is open, press **B** to close it. Keep your left hand down, move the left stick up or down and press **A** on the right controller to confirm.
 
 > **If a menu ignores the stick**, let the left stick return to center. Hold your left hand beside your left ear without squeezing Grip. Move the same stick like a D-pad (↑ ↓ ← →). In menus the right stick works beside your right ear too. Center the stick before lowering your hand.
 
@@ -149,6 +153,8 @@ The **Hz** label shows the refresh rate reported by OpenXR. Read the three colum
 
 ## Remove or update
 
+> **From [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)** · Close the game and VR. Open the original Alpha 2 Player, click **Remove** and confirm. Once it shows **Not installed**, open the Alpha 2.1 Player (`cc4c1e4`) and click **Install**.
+
 Exit through the game menu. Wait for the game and VR to close. Extract the new ZIP outside the game and open `DS2 VR Player.exe`. Check the folder and the build shown on **Home**.
 
 Updating preserves your saved profile. To try the new settings after an update, turn on **Picture → Ultra Performance** and save.
@@ -178,6 +184,6 @@ When available, choose **Settings → Report → Mark problem now**. Save the re
 
 ## About
 
-[**Petonexus**](https://github.com/petonexus) · [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source at dbcf53d](https://github.com/petonexus/ds2-vr/commit/dbcf53d23dbefcfe7d4d5efd0013b7932943d31c) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source at cc4c1e4](https://github.com/petonexus/ds2-vr/commit/cc4c1e41990872fcef9eb9ed908b196f559e7cda) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
 
 You need your own copy of the game. No game files are included. See `LICENSE.txt`, `THIRD_PARTY.md` and `NOTICES.txt` in the Player ZIP. This independent fan project has no affiliation with Kojima Productions, Sony Interactive Entertainment or Nixxes.

@@ -32,8 +32,8 @@ Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無
 
 ## Player のダウンロード
 
-1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは Alpha 2 用です。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
-2. Alpha 2 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R47-dbcf53d.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
+1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは **Alpha 2.1** 用です。Player の画面には引き続き **Alpha 2** と表示されます。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
+2. Alpha 2.1 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R47-cc4c1e4.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
 3. **Assets** から `SHA256SUMS.txt` をダウンロードし、Player の ZIP に対応する行と SHA-256 がすべて一致するか確認します。PowerShell では `PLAYER.zip` を実際のファイル名に置き換えてください。
 
 ```powershell
@@ -67,6 +67,8 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 これは参考環境です。**最低限必要な GPU と VRAM 容量はまだ確定していません。** RTX 5070、VRAM の少ない GPU、Radeon、ほかのヘッドセットでのテスト結果を募集しています。Radeon 対応は実験段階です。このアルファ版は Intel の GPU に対応していません。
 
 ## インストールと起動
+
+> **Alpha 2（`dbcf53d`）をお使いの場合**は、Alpha 2.1 をインストールする前に[元の Player で削除](#削除と更新)してください。
 
 1. **セーブデータを保護します。** ゲームを終了し、Steam アカウントを確認して同期が終わるまで待ちます。「ドキュメント」内の `DEATH STRANDING 2 - ON THE BEACH` フォルダーを丸ごと安全な場所にコピーしてください。MOD は通常のセーブデータを使います。Player はインストール時と **Play now** から起動するたびにローカルのセーブデータをバックアップします。Steam Cloud のアカウントと同期状況は確認できません。
 2. **ゲームフォルダーの外に ZIP を展開します。** バージョンごとに新しいフォルダーを使い、`README.txt` を読んでください。Radeon の場合は、先に MOD なしでゲームを起動してグラフィック設定を作成します。ほかの MOD が `version.dll` を使っている場合は作業を中止してください。
@@ -109,6 +111,8 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 Ultra Performance は初期状態で 72 Hz を希望値とし、72 Hz と 80 Hz の両方で **Economy** を有効にします。OpenXR が報告した周波数に対応する設定だけが適用されます。表は左右の映像を 1 組とした Native Framegen の目標値です。Economy は実験的な機能で、遅延が増える場合があります。振り向いたときに遅れを感じたら、その周波数の Economy を無効にし、保存してゲームを再起動してください。
 
 ## 操作方法
+
+> **Alpha 2.1 のメインメニュー**で VR の **Guide** が開いていたら、**B** で閉じます。左手を下げたまま左スティックを上下に倒して項目を選び、右コントローラーの **A** で決定します。
 
 > **メニューでスティックが反応しないとき**は、左スティックをいったん中央に戻します。Grip を押さずに左手を左耳の横に置き、同じスティックを倒すと方向パッド（D-pad、↑ ↓ ← →）として使えます。メニューでは右手を右耳に近づけて右スティックを使うこともできます。手を下ろす前にスティックを中央に戻してください。
 
@@ -153,6 +157,8 @@ Alpha 2 では、Player の **Picture → Show FPS in VR** またはヘッドセ
 
 ## 削除と更新
 
+> **[Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)から更新する場合**は、ゲームと VR を終了し、インストール時に使った Alpha 2 の Player で **Remove** を押して削除を確定します。**Not installed** と表示されてから、Alpha 2.1 の Player（`cc4c1e4`）を開いて **Install** を押してください。
+
 ゲームのメニューから終了し、ゲームと VR の両方が閉じるまで待ちます。新しい ZIP をゲームフォルダーの外に展開し、`DS2 VR Player.exe` を開きます。**Home** に表示されたフォルダーとバージョンを確認してください。
 
 更新後も保存済みのプロファイルは維持されます。新しい設定を試すには、**Picture → Ultra Performance** を有効にして保存してください。
@@ -182,6 +188,6 @@ GPU のテストは 15 分ほどでできます。出力解像度の上限だけ
 
 ## このプロジェクトについて
 
-[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード dbcf53d](https://github.com/petonexus/ds2-vr/commit/dbcf53d23dbefcfe7d4d5efd0013b7932943d31c) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード cc4c1e4](https://github.com/petonexus/ds2-vr/commit/cc4c1e41990872fcef9eb9ed908b196f559e7cda) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
 
 プレイにはゲーム本体が別途必要です。パッケージにゲームのファイルは含まれていません。Player の ZIP にある `LICENSE.txt`、`THIRD_PARTY.md`、`NOTICES.txt` をご覧ください。Kojima Productions、Sony Interactive Entertainment、Nixxes とは関係のない、独立したファンプロジェクトです。

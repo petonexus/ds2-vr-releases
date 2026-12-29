@@ -32,8 +32,8 @@
 
 ## 下载 Player
 
-1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 Alpha 2。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
-2. 在 Alpha 2 的 **Assets** 下选择 **`DS2-VR-R47-dbcf53d.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
+1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 **Alpha 2.1**。Player 界面仍显示 **Alpha 2**。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
+2. 在 Alpha 2.1 的 **Assets** 下选择 **`DS2-VR-R47-cc4c1e4.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
 3. 从 **Assets** 下载 `SHA256SUMS.txt`，找到与 Player 压缩包同名的那一行，核对完整的 SHA-256 校验值。在 PowerShell 中，把 `PLAYER.zip` 换成实际下载的文件名。
 
 ```powershell
@@ -67,6 +67,8 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 以上配置仅供参考。**最低显卡和显存要求尚未确定。** 我们还需要其他玩家提供 RTX 5070、显存更少的显卡、Radeon 和其他头显的测试结果。Radeon 支持仍在实验阶段。本次 Alpha 版本不支持 Intel 显卡。
 
 ## 安装与启动
+
+> **正在使用 Alpha 2（`dbcf53d`）？** 安装 Alpha 2.1 前，请先[用原来的 Player 卸载旧版](#卸载或更新)。
 
 1. **保护游戏进度。** 关闭游戏，核对 Steam 账号，等待同步完成。把“文档”中的整个 `DEATH STRANDING 2 - ON THE BEACH` 文件夹复制到安全位置。模组使用你平时的存档。Player 会在安装时以及每次通过 **Play now** 启动前备份本地存档。它无法核实 Steam 云存档（Steam Cloud）所用的账号或同步状态。
 2. **把 ZIP 解压到游戏目录之外。** 每个版本使用单独的文件夹，并阅读 `README.txt`。如果使用 Radeon，请先在不加载模组的情况下运行一次游戏，让它创建图形设置。如果其他模组已在使用 `version.dll`，请停止安装。
@@ -109,6 +111,8 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 Ultra Performance 初始偏好为 72 Hz，同时为 72 Hz 和 80 Hz 开启 **Economy**。只有与 OpenXR 当前刷新率对应的设置会生效。表中的 Native Framegen 目标为估算值，每对画面包含左右眼各一幅图像。Economy 属于实验性功能，可能增加延迟。如果转头时感到画面滞后，请关闭对应刷新率的 Economy，保存后重新启动游戏。
 
 ## 操作指南
+
+> **Alpha 2.1 主菜单**中，如果 VR 的 **Guide** 面板还开着，先按 **B** 关闭。左手自然放下，上下拨动左摇杆选择选项，按右手控制器上的 **A** 确认。
 
 > **如果菜单对摇杆没反应**，先松开左摇杆让它回中。把左手放在左耳旁，无需按住 Grip。再次拨动同一个摇杆即可模拟方向键（D-pad，↑ ↓ ← →）。在菜单中，也可以把右手放在右耳旁使用右摇杆。放下手之前，先让摇杆回中。
 
@@ -153,6 +157,8 @@ Ultra Performance 初始偏好为 72 Hz，同时为 72 Hz 和 80 Hz 开启 **Eco
 
 ## 卸载或更新
 
+> **从 [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2) 升级时**，请先退出游戏和 VR，打开当初安装该版本时使用的 Alpha 2 Player，点击 **Remove** 并确认卸载。等状态变为 **Not installed** 后，再打开 Alpha 2.1 Player（`cc4c1e4`），点击 **Install**。
+
 从游戏菜单退出，等待游戏和 VR 都关闭。把新 ZIP 解压到游戏目录之外，打开 `DS2 VR Player.exe`。核对 **Home** 页显示的文件夹和版本。
 
 更新时会保留已有配置。更新后要试用新设置，请启用 **Picture → Ultra Performance** 并保存。
@@ -182,6 +188,6 @@ Player 只会删除经过验证的 `version.dll`。确认卸载时，它会再�
 
 ## 关于项目
 
-[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 dbcf53d](https://github.com/petonexus/ds2-vr/commit/dbcf53d23dbefcfe7d4d5efd0013b7932943d31c) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 cc4c1e4](https://github.com/petonexus/ds2-vr/commit/cc4c1e41990872fcef9eb9ed908b196f559e7cda) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
 
 你需要拥有游戏本体。安装包不包含游戏文件。请查看 Player ZIP 内的 `LICENSE.txt`、`THIRD_PARTY.md` 和 `NOTICES.txt`。这是独立的玩家项目，与 Kojima Productions、Sony Interactive Entertainment 或 Nixxes 没有关联。
