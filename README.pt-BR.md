@@ -6,6 +6,8 @@
 
 Mod gratuito e não oficial de *Death Stranding 2: On the Beach* para Windows no Steam. Ande em primeira pessoa, pegue cargas com as mãos e abra o mapa em VR.
 
+**[▶ Assista ao trailer do mod em VR no YouTube](https://youtu.be/k7Zs30qusLo)**
+
 **Nosso foco é uma experiência imersiva em VR.** A [meta para a versão 1.0](https://github.com/petonexus/ds2-vr/blob/main/docs/ROADMAP.pt-BR.md) é que você consiga terminar a campanha com conforto usando apenas os dois controles de VR, combinando gestos, botões e analógicos.
 
 O suporte dedicado a **gamepad** depende de uma contribuição da comunidade. Quem quiser implementá-lo pode [propor um esquema de controles](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) e [enviar um pull request para avaliação](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).

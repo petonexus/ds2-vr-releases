@@ -6,6 +6,8 @@
 
 这是为 Windows 上的 Steam 版《Death Stranding 2: On the Beach》制作的免费非官方 VR 模组。你可以用第一人称视角行走，用支持动作追踪的控制器搬运货物，在 VR 中打开地图。
 
+**[▶ 在 YouTube 上观看 VR 模组预告片](https://youtu.be/k7Zs30qusLo)**
+
 **我们优先考虑第一人称 VR 的沉浸感。** [1.0 版的目标](https://github.com/petonexus/ds2-vr/blob/main/docs/ROADMAP.zh-CN.md)是让你只用左右两个 VR 控制器，配合手势、按键和摇杆，就能舒适地完成全部主线剧情。
 
 **传统游戏手柄**的专门支持需要社区成员来实现。如果你愿意参与开发，欢迎先[提出操作方案](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md)，再[通过拉取请求提交代码供审核](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support)。
