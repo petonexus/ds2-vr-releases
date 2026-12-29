@@ -11,7 +11,7 @@ This repository contains player-facing guides, release templates and download re
 
 ## Preparing a release
 
-Follow [RELEASING.md](RELEASING.md) and [the release template](RELEASE-TEMPLATE.md). Record the exact source commit separately from this repository’s release target. Verify the Player and corresponding source archives, notices and checksums. Keep binaries in release assets only.
+Follow [RELEASING.md](RELEASING.md) and [the release template](RELEASE-TEMPLATE.md). Keep the release body short and English-only. Keep both languages in the guides. Record the exact source commit separately from this repository’s release target. Verify the Player and corresponding source archives, notices and checksums. Keep binaries in release assets only.
 
 Prepare requested alpha releases as draft pre-releases. Verify the draft status and downloaded bytes. Report the private review link, what passed and what still needs a headset. Publishing, changing visibility and sending announcements each require explicit approval.
 

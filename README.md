@@ -13,7 +13,7 @@ A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Win
 
 1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Check the **Pre-release** notes for your game version. If no Player ZIP is listed, there is no build available for you to download yet.
 2. Under **Assets**, choose **`DS2-VR-R47-60adcf0.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
-3. Compare the complete SHA-256 with the value in the release notes. In PowerShell, replace `PLAYER.zip` with the exact name of the downloaded file.
+3. Download `SHA256SUMS.txt` under **Assets** and compare the full SHA-256 on the line for your Player ZIP. In PowerShell, replace `PLAYER.zip` with the exact name of the downloaded file.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
@@ -32,7 +32,7 @@ The alpha executable and DLL are unsigned. If the hash differs or Windows blocks
 | Controllers | Two tracked controllers using the Touch profile |
 | Image | Native Framegen, mostly Balanced, up to 1792 × 2016 per eye |
 
-This is a reference setup. **No minimum GPU or VRAM has been established.** We still need independent results for the RTX 5070, cards with less memory, Radeon hardware and other headset configurations. Radeon support is experimental. Intel graphics are unsupported in this alpha. See each release for the checks performed on that exact build.
+This is a reference setup. **No minimum GPU or VRAM has been established.** We still need independent results for the RTX 5070, cards with less memory, Radeon hardware and other headset configurations. Radeon support is experimental. Intel graphics are unsupported in this alpha.
 
 ## Install and play
 

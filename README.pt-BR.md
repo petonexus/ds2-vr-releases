@@ -13,7 +13,7 @@ A **R47 · Alpha 2** traz um [contador de FPS no visor](#fps-em-vr) e uma forma 
 
 1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Nas notas da **Pre-release**, confira a versão do jogo. Se não aparecer um ZIP do Player, ainda não há pacote disponível para você baixar.
 2. Em **Assets**, escolha **`DS2-VR-R47-60adcf0.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
-3. Compare o SHA-256 completo com o valor nas notas da versão. No PowerShell, substitua `PLAYER.zip` pelo nome exato do arquivo baixado.
+3. Baixe `SHA256SUMS.txt` em **Assets** e compare o SHA-256 completo na linha do ZIP do Player. No PowerShell, substitua `PLAYER.zip` pelo nome exato do arquivo baixado.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
@@ -32,7 +32,7 @@ O executável e a DLL da alpha não têm assinatura digital. Se o valor for dife
 | Controles | Dois controles rastreados com perfil Touch |
 | Imagem | Native Framegen, quase toda a sessão em Balanced, até 1792 × 2016 por olho |
 
-Essa é a configuração de referência. **Ainda não sabemos qual é a GPU mínima nem quanta VRAM é necessária.** Faltam relatos independentes com a RTX 5070, placas com menos memória, Radeon e outras combinações de visor e runtime. O suporte à Radeon é experimental. Placas Intel ainda não têm suporte. Confira nas notas os testes feitos em cada versão.
+Essa é a configuração de referência. **Ainda não sabemos qual é a GPU mínima nem quanta VRAM é necessária.** Faltam relatos independentes com a RTX 5070, placas com menos memória, Radeon e outras combinações de visor e runtime. O suporte à Radeon é experimental. Placas Intel ainda não têm suporte.
 
 ## Instalar e jogar
 

@@ -19,6 +19,12 @@ Before building a successor, follow [Recognizing an earlier Player](https://gith
 
 Test a copy of each supported previous DLL in an isolated game folder. Confirm that the new Player identifies it, cancels safely and offers **Remove** before **Install**. Replace the file between display and confirmation and confirm it stays in place. Repeat with an unknown DLL of the same size. Check that the backups, saves and profile survive removal and that the current package still installs and uninstalls.
 
+## Write short release notes
+
+Use English only. Start with the Player ZIP and supported game build. List up to three changes players will notice. Link to the English guide at the distribution commit and the matching source commit. The release title already identifies the version.
+
+Keep the introduction, setup, removal instructions, troubleshooting and translations in the guides. Keep hash values in `SHA256SUMS.txt` and detailed test results in the review record.
+
 ## Stage without publishing
 
 1. Review the English and Portuguese guides, release template and support links. Keep the repository free of binary commits.
