@@ -15,7 +15,7 @@ This repository hosts the Player guide and release assets. The mod is built from
 
 ## Check the upgrade path
 
-Before building a successor, follow [Recognizing an earlier Player](https://github.com/petonexus/ds2-vr/blob/c4cc89d5447bdba48f97ba8eff37a2ec96e198f7/docs/BUILD.md#recognizing-an-earlier-player) in the source repository. Verify the prior download and record its manual DLL size, SHA-256 and build label. A rebuild of the same commit can produce different bytes.
+Before building a successor, follow [Recognizing an earlier Player](https://github.com/petonexus/ds2-vr/blob/7a393aeed7666b9fb33c997125560461273e78cb/docs/BUILD.md#recognizing-an-earlier-player) in the source repository. Verify the prior download and record its manual DLL size, SHA-256 and build label. A rebuild of the same commit can produce different bytes.
 
 Test a copy of each supported previous DLL in an isolated game folder. Confirm that the new Player identifies it, cancels safely and offers **Remove** before **Install**. Replace the file between display and confirmation and confirm it stays in place. Repeat with an unknown DLL of the same size. Check that the backups, saves and profile survive removal and that the current package still installs and uninstalls.
 
