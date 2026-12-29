@@ -1,18 +1,18 @@
 # Death Stranding 2 VR · Player
 
-[English](README.md) · [Versões](https://github.com/petonexus/ds2-vr-releases/releases) · [Controles](#controles) · [Problemas conhecidos](#problemas-conhecidos) · [Remover ou atualizar](#remover-ou-atualizar)
+[English](README.md) · [Versões](https://github.com/petonexus/ds2-vr-releases/releases) · [Controles](#controles) · [FPS](#fps-em-vr) · [Problemas conhecidos](#problemas-conhecidos) · [Remover ou atualizar](#remover-ou-atualizar)
 
 Mod gratuito e não oficial de *Death Stranding 2: On the Beach* para Windows no Steam. Ande em primeira pessoa, pegue cargas com as mãos e abra o mapa em VR.
 
-**Alpha de compatibilidade.** A primeira hora no visor incluiu uma entrega, combate, o mapa e um salvamento manual. Ainda falta validar a campanha completa e descobrir os requisitos mínimos de vídeo.
+A **R47 · Alpha 2** traz um [contador de FPS no visor](#fps-em-vr) e uma forma de [ver as escolhas em tela inteira](#como-ler-uma-escolha). A primeira hora de jogo foi em outra versão. Ainda precisamos testar esta no visor.
 
 > [!IMPORTANT]
-> **Faça uma cópia dos seus saves antes de jogar.** Em algumas cenas, aparece só o direcional e o texto das escolhas fica cortado, inclusive em Janela. Evite confirmar uma opção que você não consegue ler.
+> **Faça uma cópia dos seus saves antes de jogar.** Algumas cenas cortam o texto das escolhas até em Janela. Se aparecer só o direcional, [tente ver a imagem inteira](#como-ler-uma-escolha). Espere conseguir ler as opções antes de escolher.
 
 ## Baixar o Player
 
 1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Nas notas da **Pre-release**, confira a versão do jogo. Se não aparecer um ZIP do Player, ainda não há pacote disponível para você baixar.
-2. Em **Assets**, escolha o **ZIP do Player** que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
+2. Em **Assets**, escolha **`DS2-VR-R47-28fa465.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
 3. Compare o SHA-256 completo com o valor nas notas da versão. No PowerShell, substitua `PLAYER.zip` pelo nome exato do arquivo baixado.
 
 ```powershell
@@ -47,7 +47,7 @@ Se o idioma de exibição do Windows for português, o Player começa em portugu
 
 ## Controles
 
-> **O menu não responde ao analógico?** Solte o analógico esquerdo para ele voltar ao centro. Mantenha a mão esquerda junto à orelha esquerda e mova o mesmo analógico. Ele vira o direcional (D-pad, ↑ ↓ ← →). Não precisa apertar o Grip. Nos menus, também funciona com o analógico direito junto à orelha direita. Solte o analógico antes de baixar a mão.
+> **Se o menu ignorar o analógico**, solte o analógico esquerdo para ele voltar ao centro. Mantenha a mão esquerda junto à orelha esquerda, sem apertar o Grip. Mova o mesmo analógico como direcional (D-pad, ↑ ↓ ← →). Nos menus, o analógico direito também funciona junto à orelha direita. Solte o analógico antes de baixar a mão.
 
 | Ação | Como fazer |
 | --- | --- |
@@ -55,24 +55,44 @@ Se o idioma de exibição do Windows for português, o Player começa em portugu
 | Abrir o painel VR nos menus do jogo | Segure Menu por um segundo. Durante cenas, o jogo recebe Menu. Algumas sequências não permitem pausa. |
 | Navegar no terminal | Mantenha a mão esquerda baixa e use o analógico esquerdo. A prévia do mapa fica parada. |
 | Mover o mapa interativo | Use o analógico esquerdo. Leve a mão à orelha para usar o direcional. |
+| Subir em cordas e escadas com o analógico | Em **Ajustes → Conforto**, desative **Cordas e escadas com as mãos**. **Duas mãos nas bordas** só afeta a subida pela borda de um obstáculo. |
 | Procurar um gesto | No Player, abra **Como jogar** e busque pelo controle ou pela ação. |
+
+### Como ler uma escolha
+
+Na Alpha 2, o mod pode mostrar a imagem plana inteira ao detectar opções cortadas em cenas em tempo real. Se aparecer só o direcional, olhe para a frente e mantenha o analógico centralizado. Leve uma das mãos à orelha do mesmo lado, sem apertar o Grip. Aguarde um instante pela imagem inteira. Levantar a mão por si só não envia uma direção.
+
+Quando conseguir ler o texto, mova o analógico dessa mão. Solte o analógico e abaixe a mão. O modo de cena anterior deve voltar alguns segundos depois que as opções sumirem. Se o texto continuar oculto, evite confirmar. Informe o modo da cena, o olho afetado e se virar a cabeça ajudou. Evite spoilers.
+
+## FPS em VR
+
+Na Alpha 2, ative **Imagem → Mostrar FPS em VR** no Player ou **Ajustes → Desempenho → Mostrar FPS em VR** no visor. O contador começa desligado. Feche o painel e aguarde cerca de um segundo. Ao jogar em primeira pessoa, ele acompanha a cabeça no canto superior direito. Ele fica oculto nos menus e começa uma nova medição quando você volta.
+
+| Leitura | O que conta a cada segundo |
+| --- | --- |
+| Originais | Pares de imagens que vêm do jogo. Os dois olhos juntos contam como um par. |
+| Gerados | Quadros novos do Native Framegen enviados com sucesso. Repetir um quadro não aumenta esse valor. |
+| Enviados | Quadros estéreo enviados ao OpenXR, inclusive repetições. |
+
+O valor em **Hz** indica a frequência informada pelo visor. Leia as colunas separadamente. Um quadro gerado já pode usar o original mais recente, por isso a soma das duas primeiras colunas pode superestimar a taxa. Com OFXR, **Gerados** mostra `--`. Pressione **F6** para conferir a camada externa. Anote `--` quando faltar a leitura e `0` quando o contador medir zero.
 
 ## Problemas conhecidos
 
 | Sintoma | O que tentar ou relatar |
 | --- | --- |
-| Falta o texto de uma escolha | O gesto do direcional envia o comando, mas não recupera o texto. Informe se o corte muda ao olhar para a frente. Ainda não há solução confirmada. |
+| Falta o texto de uma escolha | Tente ver a [imagem inteira](#como-ler-uma-escolha) na Alpha 2. Na Alpha 1, o gesto só envia direções. Alguns textos ainda podem ficar ocultos. |
 | Bordas cortadas, créditos repetidos, luz acompanhando a cabeça ou câmera abaixo da cena por instantes | Anote o modo da cena e para onde estava olhando. Experimente Janela entre as cenas. |
 | Uma perna parece fora do lugar | Centralize de novo. Confira **Ajustes → Conforto → Altura da câmera** e comece em 0 cm. |
 | Engasgos, artefatos na chuva ou mãos tremendo | Experimente Balanced. **Performance** é um perfil experimental de imagem. O tamanho **Leve** reduz a resolução independentemente do perfil. |
 | Água mais escura em um olho | Anote qual olho e se o chão ao lado também muda. Pode acontecer em Balanced. |
 | Dificuldade para guardar ou pegar carga | Descreva a mão, a indicação na tela e até onde precisou esticar o braço. Pare se o movimento causar desconforto. |
+| O jogo ou o VR continua aberto ao sair | Anote qual ficou aberto e por quanto tempo. Espere os dois fecharem antes de remover ou atualizar o mod. Houve demora na saída em dois testes extras no simulador. Ainda falta conferir no jogo real. |
 
 ## Remover ou atualizar
 
-Saia pelo menu do jogo e espere ele fechar. Clique em **Remover** no mesmo Player que usou para instalar. Confira o jogo normal e seu progresso pelo Steam. Guarde `%LOCALAPPDATA%\ds2vr` com as cópias e os ajustes. Remover o mod não restaura um save anterior.
+Saia pelo menu e espere o jogo e o VR fecharem. Clique em **Remover** no mesmo Player que usou para instalar. Confira o jogo normal e seu progresso pelo Steam. Guarde `%LOCALAPPDATA%\ds2vr` com as cópias e os ajustes. Remover o mod não restaura um save anterior.
 
-Para atualizar, remova a versão anterior e extraia a nova em outra pasta. Se instalou manualmente, confira o hash da DLL e siga as instruções de remoção daquela versão. Nunca substitua ou remova uma DLL desconhecida. A instalação manual e a abertura direta pelo Steam exigem cópias dos saves feitas por você.
+Se já usa o mod, remova a versão instalada com o Player que fez a instalação. Guarde esse Player e extraia a Alpha 2 em outra pasta. Se instalou manualmente, confira o hash da DLL e siga as instruções de remoção daquela versão. Nunca substitua ou remova uma DLL desconhecida. A instalação manual e a abertura direta pelo Steam exigem cópias dos saves feitas por você.
 
 ## Como ajudar no teste
 
@@ -81,13 +101,13 @@ Para atualizar, remova a versão anterior e extraia a nova em outra pasta. Se in
 Para testar a placa em 15 minutos, compare **Leve** e **Média** no mesmo trecho, mudando apenas o limite por olho. Pule a segunda passagem se a primeira causar desconforto.
 
 - Informe a versão do Player e do jogo, GPU de desktop ou notebook, VRAM, driver, visor, conexão, runtime e Hz reais.
-- Em **Ajustes → Desempenho**, confira o modo ativo, o perfil, a escala e os pares reais/s. Conte como foi virar a cabeça com o painel fechado.
+- Confira o modo ativo, o perfil e a escala em **Ajustes → Desempenho**. Feche o painel e anote [Originais, Gerados e Enviados](#fps-em-vr) em cada passagem. Conte como foi virar a cabeça. Com OFXR, anote à parte a entrada e a saída exibidas por **F6**.
 - Diga se conseguiu instalar, carregar o save, jogar, sair e remover. Se algo falhou, descreva os passos para repetir a falha.
 
 Quando possível, use **Ajustes → Relatório → Marcar problema agora**. Salve o relatório antes de abrir o jogo novamente e revise o conteúdo localmente. A gravação detalhada é opcional e pode incluir movimentos das mãos. Evite publicar spoilers, caminhos pessoais, contas, saves, capturas, logs ou ZIPs de suporte. Consulte as [orientações de privacidade](SECURITY.md).
 
 ## Sobre
 
-Por Marco ([petonexus](https://github.com/petonexus)). [Código do mod](https://github.com/petonexus/ds2-vr) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
+Por Marco ([petonexus](https://github.com/petonexus)). [Código do mod em 28fa465](https://github.com/petonexus/ds2-vr/commit/28fa465ad31dc7b1241f2d991e6db5ddb25f1b49) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
 
 É preciso ter o jogo. O pacote não distribui arquivos do jogo. Consulte `LICENSE.txt`, `THIRD_PARTY.md` e `NOTICES.txt` no ZIP do Player. O projeto é independente de Kojima Productions, Sony Interactive Entertainment e Nixxes.

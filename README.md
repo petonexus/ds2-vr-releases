@@ -1,18 +1,18 @@
 # Death Stranding 2 VR · Player
 
-[Português do Brasil](README.pt-BR.md) · [Releases](https://github.com/petonexus/ds2-vr-releases/releases) · [Controls](#controls) · [Known issues](#known-issues) · [Remove or update](#remove-or-update)
+[Português do Brasil](README.pt-BR.md) · [Releases](https://github.com/petonexus/ds2-vr-releases/releases) · [Controls](#controls) · [FPS](#fps-in-vr) · [Known issues](#known-issues) · [Remove or update](#remove-or-update)
 
 A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Windows. Walk in first person, handle cargo with tracked controllers and open the map in VR.
 
-**Compatibility alpha.** A first headset session covered roughly an hour, including a delivery, combat, the map and a manual save. The full campaign and the minimum GPU requirements are still unverified.
+**R47 · Alpha 2** adds a [counter in the headset](#fps-in-vr) and a [full view of scene choices](#reading-a-choice). The earlier hour of play used a different build. We still need headset tests on this one.
 
 > [!IMPORTANT]
-> **Back up your regular saves before you play.** Some scenes can show just a directional icon with the choice text cut off, even in Window mode. Avoid confirming an option you cannot read.
+> **Back up your regular saves before you play.** Some scenes can crop choice text, even in Window mode. If you see just the D-pad, [try the full picture](#reading-a-choice). Wait until you can read the options before choosing.
 
 ## Get the Player
 
 1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Check the **Pre-release** notes for your game version. If no Player ZIP is listed, there is no build available for you to download yet.
-2. Under **Assets**, choose the named **Player ZIP** containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
+2. Under **Assets**, choose **`DS2-VR-R47-28fa465.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
 3. Compare the complete SHA-256 with the value in the release notes. In PowerShell, replace `PLAYER.zip` with the exact name of the downloaded file.
 
 ```powershell
@@ -47,7 +47,7 @@ On first launch, the Player uses Brazilian Portuguese if the Windows display lan
 
 ## Controls
 
-> **Menu not responding to the stick?** Let the left stick return to center. Hold your left hand beside your left ear and move the same stick. It now acts as the D-pad (↑ ↓ ← →). No Grip needed. In menus you can also use the right stick beside your right ear. Center the stick before lowering your hand.
+> **If a menu ignores the stick**, let the left stick return to center. Hold your left hand beside your left ear without squeezing Grip. Move the same stick like a D-pad (↑ ↓ ← →). In menus the right stick works beside your right ear too. Center the stick before lowering your hand.
 
 | Action | How |
 | --- | --- |
@@ -55,24 +55,44 @@ On first launch, the Player uses Brazilian Portuguese if the Windows display lan
 | Open the VR panel from a game menu | Hold Menu for one second. During a cutscene the game handles Menu. Some sequences cannot pause. |
 | Navigate a terminal | Keep the left hand down and use the left stick. The map preview stays still. |
 | Pan the interactive map | Move the left stick. Raise your hand to your ear for directional options. |
+| Climb a rope or ladder with the stick | Under **Settings → Comfort**, turn off **Ropes and ladders by hand**. **Two hands on ledges** only affects pulling yourself up over an edge. |
 | Find a gesture | Open **How to play** in the Player and search by control or action. |
+
+### Reading a choice
+
+In Alpha 2, a live scene can switch to the full, flat picture when the mod detects cropped options. If only the directional icon is visible, face forward and keep the stick centered. Hold either hand beside the ear on that side without Grip. Wait a moment for the whole picture. Raising the hand alone sends no direction.
+
+Once the text is readable, move the stick on that side. Let it return to center, then lower your hand. The previous view should return a few seconds after the labels disappear. If the text stays hidden, leave the choice unconfirmed and report the scene mode, which eye was affected and whether turning your head helped. Avoid spoilers.
+
+## FPS in VR
+
+In Alpha 2, enable **Picture → Show FPS in VR** in Player or **Settings → Frame stats → Show FPS in VR** in the headset. It starts off. Close the panel and wait about a second. The counter follows your head at the top right during first-person play. It hides in menus and starts a new reading when you return.
+
+| Reading | What it measures each second |
+| --- | --- |
+| Original | New stereo pairs from the game. Both eyes together count as one pair. |
+| Generated | New frames made by Native Framegen and submitted successfully. A repeated frame adds nothing here. |
+| Submitted | Stereo frames sent to OpenXR, including repeats. |
+
+The **Hz** label is the reported refresh rate. Read the three columns separately. A generated frame can already use the latest original, so adding the first two counts can overstate the rate. With OFXR, **Generated** shows `--`. Press **F6** to check the external layer. Record an unavailable reading as `--` and a measured zero as `0`.
 
 ## Known issues
 
 | Symptom | What to try or report |
 | --- | --- |
-| Missing choice text | The D-pad gesture sends directions. It cannot reveal hidden text. Tell us if looking straight ahead changes the crop. No reliable workaround yet. |
+| Missing choice text | Try the [full picture](#reading-a-choice) in Alpha 2. In Alpha 1, the gesture only sends directions. Some labels may remain hidden. |
 | Scene edges clip, credits repeat, light moves with your head or the camera briefly dips below the set | Record the scene mode and direction of view. Try Window between scenes. |
 | A leg looks misplaced | Recenter. Check **Settings → Comfort → Camera height** and start at 0 cm. |
 | Stutter, rain artifacts or flickering hands | Try Balanced. **Performance** is an experimental image profile. **Light** lowers the output resolution independently. |
 | Water looks darker in one eye | Note which eye and whether nearby ground also differs. This can happen in Balanced. |
 | Hard to stow cargo or pick something up | Describe the hand, the prompt and how far you had to reach. Stop if that movement is uncomfortable. |
+| The game or VR stays open after exit | Note which stayed open and how long you waited. Wait for both to close before removing or updating the mod. Two extra simulator runs had a delayed exit. This still needs a check in the real game. |
 
 ## Remove or update
 
-Exit through the game menu and wait for the game to close. Click **Remove** in the same Player used to install. Verify the regular game and your progress through Steam. Keep `%LOCALAPPDATA%\ds2vr` with your backups and settings. Removing the mod does not roll back saves.
+Exit through the game menu. Wait for the game and VR to close. Click **Remove** in the same Player used to install. Verify the regular game and your progress through Steam. Keep `%LOCALAPPDATA%\ds2vr` with your backups and settings. Removing the mod does not roll back saves.
 
-For an update, remove the previous build first and extract the new one to a separate folder. For manual installs, use the DLL hash and removal steps in that exact release. Never replace or remove an unidentified DLL. Manual installs and direct Steam launches require your own save backups.
+If you already have the mod, remove it with the Player that installed it. Keep that Player and extract Alpha 2 to a separate folder. For manual installs, use the DLL hash and removal steps in that exact release. Never replace or remove an unidentified DLL. Manual installs and direct Steam launches require your own save backups.
 
 ## Share a test result
 
@@ -81,13 +101,13 @@ For an update, remove the previous build first and extract the new one to a sepa
 For a 15-minute GPU test, compare **Light** and **Medium** on the same route, changing only the output limit. Skip the second pass if the first is uncomfortable.
 
 - Include the Player version, game build, desktop or laptop GPU, VRAM, driver, headset, connection, runtime and actual Hz.
-- In **Settings → Frame stats**, check the active mode, profile, scale and real pairs/s. Describe how turning felt with the panel closed.
+- Check the active mode, profile and scale in **Settings → Frame stats**. Close the panel and note [Original, Generated and Submitted](#fps-in-vr) on each pass. Include how turning felt. For OFXR, report the **F6** input and output separately.
 - Tell us whether installation, loading a save, playing, exiting and removal worked. For a problem, include the smallest sequence that reproduces it.
 
 When available, choose **Settings → Report → Mark problem now**. Save the report before launching again. Review it locally. Detailed recording is optional and can include hand motion. Keep spoilers, personal paths, accounts, saves, captures, logs and support ZIPs out of public posts. See [privacy and sensitive reports](SECURITY.md).
 
 ## About
 
-By Marco ([petonexus](https://github.com/petonexus)). [Mod source](https://github.com/petonexus/ds2-vr) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
+By Marco ([petonexus](https://github.com/petonexus)). [Mod source at 28fa465](https://github.com/petonexus/ds2-vr/commit/28fa465ad31dc7b1241f2d991e6db5ddb25f1b49) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
 
 You need your own copy of the game. No game files are included. See `LICENSE.txt`, `THIRD_PARTY.md` and `NOTICES.txt` in the Player ZIP. This independent fan project has no affiliation with Kojima Productions, Sony Interactive Entertainment or Nixxes.
