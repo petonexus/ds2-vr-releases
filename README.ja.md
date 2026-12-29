@@ -12,6 +12,8 @@ Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無
 
 **ゲームパッド**向けの操作を追加するには、コミュニティの方による実装が必要です。実装に興味がある方は、[操作方法を提案](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md)し、[プルリクエストでコードをレビューに出してください](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support)。
 
+**Alpha 2.3** では、[VR Controller Compatibility](#操作方法) を追加しました。VR コントローラーが振動してもメインメニューを操作できないときにお試しください。初期設定はオフです。
+
 **Alpha 2.2** では、[装備ホイールのチュートリアル](#装備ホイールと武器の切り替え)を追加しました。左手首に目を向け、案内に沿ってアイテムの選び方や武器の切り替え方を試せます。
 
 **Alpha 2** では、[ヘッドセット内の FPS 表示](#vr-での-fps-表示)と、[選択肢が見切れたときに画面全体を表示する機能](#選択肢を読む)を追加しました。Player から、Alpha 1 などの[認識できる旧バージョンを削除](#削除と更新)できます。以前の R47 ビルドで約 1 時間プレイし、配達、戦闘、マップ操作、手動セーブを確認しました。キャンペーン全編の通しプレイはまだ行っていません。
@@ -34,8 +36,8 @@ Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無
 
 ## Player のダウンロード
 
-1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは **Alpha 2.2** 用です。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
-2. Alpha 2.2 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R47-28da782.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
+1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは **Alpha 2.3** 用です。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
+2. Alpha 2.3 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R47-ee74ae8.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
 3. **Assets** から `SHA256SUMS.txt` をダウンロードし、Player の ZIP に対応する行と SHA-256 がすべて一致するか確認します。PowerShell では `PLAYER.zip` を実際のファイル名に置き換えてください。
 
 ```powershell
@@ -70,7 +72,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 
 ## インストールと起動
 
-> **Alpha 2 または 2.1 から更新する場合**は、Alpha 2.2 の Player で[旧バージョンを削除](#削除と更新)してからインストールしてください。
+> **Alpha 2、2.1、2.2 から更新する場合**は、Alpha 2.3 の Player で[旧バージョンを削除](#削除と更新)してからインストールしてください。
 
 1. **セーブデータを保護します。** ゲームを終了し、Steam アカウントを確認して同期が終わるまで待ちます。「ドキュメント」内の `DEATH STRANDING 2 - ON THE BEACH` フォルダーを丸ごと安全な場所にコピーしてください。MOD は通常のセーブデータを使います。Player はインストール時と **Play now** から起動するたびにローカルのセーブデータをバックアップします。Steam Cloud のアカウントと同期状況は確認できません。
 2. **ゲームフォルダーの外に ZIP を展開します。** バージョンごとに新しいフォルダーを使い、`README.txt` を読んでください。Radeon の場合は、先に MOD なしでゲームを起動してグラフィック設定を作成します。ほかの MOD が `version.dll` を使っている場合は作業を中止してください。
@@ -116,7 +118,11 @@ Ultra Performance は初期状態で 72 Hz を希望値とし、72 Hz と 80 Hz 
 
 > **メインメニュー**で VR の **Guide** が開いていたら、**B** で閉じます。左手を下げたまま左スティックを上下に倒して項目を選び、右コントローラーの **A** で決定します。
 
-> **メニューでスティックが反応しないとき**は、左スティックをいったん中央に戻します。Grip を押さずに左手を左耳の横に置き、同じスティックを倒すと方向パッド（D-pad、↑ ↓ ← →）として使えます。メニューでは右手を右耳に近づけて右スティックを使うこともできます。手を下ろす前にスティックを中央に戻してください。
+> **Guide を閉じてもメニューが反応しない場合**は、ゲームを終了します。Player の **Home → Headset and controllers** で **VR Controller Compatibility** をオンにし、**Save settings**、**Play now** の順に押します。
+>
+> Xbox コントローラーは引き続き使えますが、ゲームパッドだけで遊べるモードはありません。ほかの周辺機器が反応しなくなったら、ゲームを終了し、この設定をオフにして保存してからゲームを再起動してください。
+
+> **メニューで方向パッドが必要なとき**は、左スティックをいったん中央に戻します。Grip を押さずに左手を左耳の横に置き、同じスティックを倒すと方向パッド（D-pad、↑ ↓ ← →）として使えます。メニューでは右手を右耳に近づけて右スティックを使うこともできます。手を下ろす前にスティックを中央に戻してください。
 
 | 操作 | 手順 |
 | --- | --- |
@@ -172,7 +178,7 @@ Alpha 2 では、Player の **Picture → Show FPS in VR** またはヘッドセ
 
 ゲームのメニューから終了し、ゲームと VR の両方が閉じるまで待ちます。新しい ZIP をゲームフォルダーの外に展開し、`DS2 VR Player.exe` を開きます。**Home** に表示されたフォルダーとバージョンを確認してください。
 
-> Alpha 2.2 の Player は [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2) と [Alpha 2.1（`cc4c1e4`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1) を認識します。**Previous version** と表示されたら **Remove** を押して削除を確定します。**Not installed** と表示されてから **Install** を押します。
+> Alpha 2.3 の Player は [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)、[Alpha 2.1（`cc4c1e4`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1)、[Alpha 2.2（`28da782`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2) を認識します。**Previous version** と表示されたら **Remove** を押して削除を確定します。**Not installed** と表示されてから **Install** を押します。
 
 更新後も保存済みのプロファイルは維持されます。新しい設定を試すには、**Picture → Ultra Performance** を有効にして保存してください。
 
@@ -201,6 +207,6 @@ GPU のテストは 15 分ほどでできます。出力解像度の上限だけ
 
 ## このプロジェクトについて
 
-[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード 28da782](https://github.com/petonexus/ds2-vr/commit/28da782a7fadac1329cb5ed59a4bd477ecac5119) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード ee74ae8](https://github.com/petonexus/ds2-vr/commit/ee74ae82969d7eba35d8bb3b863730734564a957) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
 
 プレイにはゲーム本体が別途必要です。パッケージにゲームのファイルは含まれていません。Player の ZIP にある `LICENSE.txt`、`THIRD_PARTY.md`、`NOTICES.txt` をご覧ください。Kojima Productions、Sony Interactive Entertainment、Nixxes とは関係のない、独立したファンプロジェクトです。

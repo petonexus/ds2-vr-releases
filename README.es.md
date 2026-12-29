@@ -12,7 +12,9 @@ Mod gratuito y no oficial de realidad virtual para la versión de Steam de *Deat
 
 El soporte específico para **mandos convencionales (gamepads)** depende de que alguien de la comunidad lo implemente. Si te interesa, puedes [proponer un esquema de control](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) y [enviar el código en un pull request para su revisión](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).
 
-La **Alpha 2.2** incluye un [tutorial interactivo de la rueda de equipo](#rueda-de-equipo-y-cambio-de-arma). Mira la muñeca izquierda para aprender a seleccionar objetos y cambiar de arma.
+La **Alpha 2.3** añade la opción [VR Controller Compatibility](#controles). Pruébala si los mandos de VR vibran pero el menú principal no responde. Está desactivada de forma predeterminada.
+
+La **Alpha 2.2** introdujo un [tutorial interactivo de la rueda de equipo](#rueda-de-equipo-y-cambio-de-arma). Mira la muñeca izquierda para aprender a seleccionar objetos y cambiar de arma.
 
 **Alpha 2** incorporó un [contador de FPS en el visor](#fps-en-vr) y una forma de [ver la imagen completa al elegir](#leer-las-opciones). Player puede [desinstalar versiones anteriores reconocidas](#desinstalar-o-actualizar), incluida la Alpha 1. La primera hora en otra versión de R47 incluyó una entrega, combate, el mapa y una partida guardada manualmente. La campaña completa sigue pendiente de validación.
 
@@ -34,8 +36,8 @@ La **Alpha 2.2** incluye un [tutorial interactivo de la rueda de equipo](#rueda-
 
 ## Descargar Player
 
-1. Abre [Releases](https://github.com/petonexus/ds2-vr-releases/releases) y comprueba en las notas de la **Pre-release** que tu versión del juego sea compatible. Esta guía corresponde a la **Alpha 2.2**. Para la Alpha 1, sigue el `README.txt` de ese paquete. Descarga la versión solo cuando aparezca el ZIP de Player.
-2. Para la Alpha 2.2, busca **`DS2-VR-R47-28da782.zip`** en **Assets**. Contiene `DS2 VR Player.exe`. El ZIP que termina en `-Source.zip` incluye el código del mod. Los archivos **Source code** que GitHub genera aquí solo contienen la documentación de las versiones.
+1. Abre [Releases](https://github.com/petonexus/ds2-vr-releases/releases) y comprueba en las notas de la **Pre-release** que tu versión del juego sea compatible. Esta guía corresponde a la **Alpha 2.3**. Para la Alpha 1, sigue el `README.txt` de ese paquete. Descarga la versión solo cuando aparezca el ZIP de Player.
+2. Para la Alpha 2.3, busca **`DS2-VR-R47-ee74ae8.zip`** en **Assets**. Contiene `DS2 VR Player.exe`. El ZIP que termina en `-Source.zip` incluye el código del mod. Los archivos **Source code** que GitHub genera aquí solo contienen la documentación de las versiones.
 3. Descarga `SHA256SUMS.txt` de **Assets**. Compara el SHA-256 completo con la línea correspondiente al ZIP de Player. En PowerShell, sustituye `PLAYER.zip` por el nombre exacto del archivo descargado.
 
 ```powershell
@@ -70,7 +72,7 @@ Este equipo sirve de referencia. **Aún no hay requisitos mínimos confirmados d
 
 ## Instalar y jugar
 
-> **¿Actualizas desde la Alpha 2 o la 2.1?** Usa el Player de la Alpha 2.2 para [desinstalar la versión anterior](#desinstalar-o-actualizar) antes de instalar la nueva.
+> **¿Actualizas desde la Alpha 2, la 2.1 o la 2.2?** Usa el Player de la Alpha 2.3 para [desinstalar la versión anterior](#desinstalar-o-actualizar) antes de instalar la nueva.
 
 1. **Protege tus partidas.** Cierra el juego, comprueba tu cuenta de Steam y espera a que termine la sincronización. Copia toda la carpeta `DEATH STRANDING 2 - ON THE BEACH` de Documentos en un lugar seguro. Player usa las partidas habituales y hace una copia local al instalar y antes de cada inicio con **Play now**. No puede comprobar la cuenta ni el estado de sincronización de Steam Cloud.
 2. **Extrae el ZIP fuera de la carpeta del juego.** Usa una carpeta nueva para cada versión y lee `README.txt`. Si usas Radeon, inicia primero el juego sin el mod para que cree la configuración gráfica. Si otro mod ya usa `version.dll`, detente.
@@ -116,7 +118,11 @@ Ultra Performance empieza con una preferencia de 72 Hz y activa **Economy** para
 
 > **Menú principal** · Si el panel **Guide** está abierto, pulsa **B** para cerrarlo. Con la mano izquierda abajo, mueve la palanca izquierda hacia arriba o hacia abajo y confirma con **A** en el mando derecho.
 
-> **Si un menú no responde a la palanca**, deja que la izquierda vuelva al centro. Mantén la mano izquierda junto a la oreja izquierda sin pulsar Grip. Mueve la misma palanca para usarla como cruceta (D-pad, ↑ ↓ ← →). En los menús también puedes usar la palanca derecha junto a la oreja derecha. Suelta la palanca antes de bajar la mano.
+> **¿El menú sigue sin responder después de cerrar Guide?** Sal del juego. En Player, abre **Home → Headset and controllers** y activa **VR Controller Compatibility**. Pulsa **Save settings** y luego **Play now**.
+>
+> Puedes seguir usando un mando de Xbox, pero el mod no incluye un modo para jugar solo con un mando convencional. Si otro periférico deja de responder, sal del juego, desactiva la opción, guarda los ajustes y vuelve a iniciar el juego.
+
+> **Si un menú pide la cruceta**, deja que la palanca izquierda vuelva al centro. Mantén la mano izquierda junto a la oreja izquierda sin pulsar Grip. Mueve la misma palanca para usarla como cruceta (D-pad, ↑ ↓ ← →). En los menús también puedes usar la palanca derecha junto a la oreja derecha. Suelta la palanca antes de bajar la mano.
 
 | Acción | Cómo hacerlo |
 | --- | --- |
@@ -172,7 +178,7 @@ En la Alpha 2, activa **Picture → Show FPS in VR** en Player o **Settings → 
 
 Sal desde el menú y espera a que se cierren el juego y la sesión de VR. Extrae el nuevo ZIP fuera de la carpeta del juego y abre `DS2 VR Player.exe`. Comprueba la carpeta y la versión en **Home**.
 
-> El Player de la Alpha 2.2 reconoce la [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2) y la [Alpha 2.1 (`cc4c1e4`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1). Cuando aparezca **Previous version**, pulsa **Remove** y confirma. Espera a que aparezca **Not installed** y pulsa **Install**.
+> El Player de la Alpha 2.3 reconoce la [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2), la [Alpha 2.1 (`cc4c1e4`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1) y la [Alpha 2.2 (`28da782`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2). Cuando aparezca **Previous version**, pulsa **Remove** y confirma. Espera a que aparezca **Not installed** y pulsa **Install**.
 
 La actualización conserva el perfil guardado. Para probar los nuevos ajustes después de actualizar, activa **Picture → Ultra Performance** y guarda los cambios.
 
@@ -201,6 +207,6 @@ Si está disponible, usa **Settings → Report → Mark problem now**. Guarda el
 
 ## Acerca del proyecto
 
-[**Petonexus**](https://github.com/petonexus) · [Descripción del proyecto](https://github.com/petonexus/ds2-vr/blob/main/README.es.md) · [Código del mod en 28da782](https://github.com/petonexus/ds2-vr/commit/28da782a7fadac1329cb5ed59a4bd477ecac5119) · [Licencia del juego](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Descripción del proyecto](https://github.com/petonexus/ds2-vr/blob/main/README.es.md) · [Código del mod en ee74ae8](https://github.com/petonexus/ds2-vr/commit/ee74ae82969d7eba35d8bb3b863730734564a957) · [Licencia del juego](https://store.steampowered.com/eula/3280350_eula_0)
 
 Necesitas tu propia copia del juego. El paquete no incluye archivos del juego. Consulta `LICENSE.txt`, `THIRD_PARTY.md` y `NOTICES.txt` en el ZIP de Player. Es un proyecto independiente de aficionados sin afiliación con Kojima Productions, Sony Interactive Entertainment ni Nixxes.
