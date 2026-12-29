@@ -6,7 +6,11 @@
 
 Mod gratuito y no oficial de realidad virtual para la versión de Steam de *Death Stranding 2: On the Beach* en Windows. Camina en primera persona, manipula la carga con los mandos de movimiento y abre el mapa en VR.
 
-**R47 · Alpha 2** incluye un [contador de FPS en el visor](#fps-en-vr) y una forma de [ver la imagen completa al elegir](#leer-las-opciones). El nuevo Player puede [desinstalar versiones anteriores reconocidas](#desinstalar-o-actualizar), incluida la Alpha 1. La primera hora en otra versión de R47 incluyó una entrega, combate, el mapa y una partida guardada manualmente. La campaña completa sigue pendiente de validación.
+**Nuestra prioridad es la inmersión en primera persona.** El [objetivo para la versión 1.0](https://github.com/petonexus/ds2-vr/blob/main/docs/ROADMAP.es.md) es que puedas completar la campaña con comodidad usando solo los dos mandos de VR, combinando gestos, botones y palancas.
+
+El soporte específico para **mandos convencionales (gamepads)** depende de que alguien de la comunidad lo implemente. Si te interesa, puedes [proponer un esquema de control](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) y [enviar el código en un pull request para su revisión](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).
+
+**Alpha 2** incluye un [contador de FPS en el visor](#fps-en-vr) y una forma de [ver la imagen completa al elegir](#leer-las-opciones). El nuevo Player puede [desinstalar versiones anteriores reconocidas](#desinstalar-o-actualizar), incluida la Alpha 1. La primera hora en otra versión de R47 incluyó una entrega, combate, el mapa y una partida guardada manualmente. La campaña completa sigue pendiente de validación.
 
 > [!IMPORTANT]
 > **Haz una copia de tus partidas antes de jugar.** Algunas escenas recortan el texto de las opciones incluso en el modo **Window**. Si solo ves la cruceta, [prueba la vista completa](#leer-las-opciones). Espera a poder leer las opciones antes de elegir.

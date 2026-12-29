@@ -6,7 +6,11 @@
 
 这是为 Windows 上的 Steam 版《Death Stranding 2: On the Beach》制作的免费非官方 VR 模组。你可以用第一人称视角行走，用支持动作追踪的控制器搬运货物，在 VR 中打开地图。
 
-**R47 · Alpha 2** 新增了[头显内的帧率显示](#帧率显示)，还可以在选项文字被裁切时[查看完整画面](#查看选项)。新版 Player 能[卸载可识别的旧版本](#卸载或更新)，包括 Alpha 1。我们用较早的 R47 版本试玩了约一小时，测试了配送、战斗、地图和手动存档。完整的主线流程仍待验证。
+**我们优先考虑第一人称 VR 的沉浸感。** [1.0 版的目标](https://github.com/petonexus/ds2-vr/blob/main/docs/ROADMAP.zh-CN.md)是让你只用左右两个 VR 控制器，配合手势、按键和摇杆，就能舒适地完成全部主线剧情。
+
+**传统游戏手柄**的专门支持需要社区成员来实现。如果你愿意参与开发，欢迎先[提出操作方案](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md)，再[通过拉取请求提交代码供审核](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support)。
+
+**Alpha 2** 新增了[头显内的帧率显示](#帧率显示)，还可以在选项文字被裁切时[查看完整画面](#查看选项)。新版 Player 能[卸载可识别的旧版本](#卸载或更新)，包括 Alpha 1。我们用较早的 R47 版本试玩了约一小时，测试了配送、战斗、地图和手动存档。完整的主线流程仍待验证。
 
 > [!IMPORTANT]
 > **游玩前请备份平时使用的存档。** 即使使用 **Window** 模式，某些场景也可能裁掉部分选项文字。如果只能看到方向键图标，请尝试[显示完整画面](#查看选项)。看清选项后再确认。

@@ -6,7 +6,11 @@
 
 A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Windows. Walk in first person, handle cargo with tracked controllers and open the map in VR.
 
-**R47 · Alpha 2** adds a [counter in the headset](#fps-in-vr) and a [full view of scene choices](#reading-a-choice). The new Player can [remove recognized earlier builds](#remove-or-update), including Alpha 1. The first hour on an earlier R47 build covered a delivery, combat, the map and a manual save. We’ve run two short [Alpha 2 headset tests](#tested-setup). The full campaign remains untested.
+**Our focus is immersive first-person VR.** Our [goal for 1.0](https://github.com/petonexus/ds2-vr/blob/main/docs/ROADMAP.md) is for you to play the entire campaign comfortably with just two VR controllers, using gestures, buttons and thumbsticks.
+
+Dedicated **gamepad** support would need to come from the community. To contribute, [propose a control scheme](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) and [submit a pull request for review](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).
+
+**Alpha 2** adds a [counter in the headset](#fps-in-vr) and a [full view of scene choices](#reading-a-choice). The new Player can [remove recognized earlier builds](#remove-or-update), including Alpha 1. The first hour on an earlier R47 build covered a delivery, combat, the map and a manual save. We’ve run two short [Alpha 2 headset tests](#tested-setup). The full campaign remains untested.
 
 > [!IMPORTANT]
 > **Back up your regular saves before you play.** Some scenes can crop choice text, even in Window mode. If you see only the D-pad, [try the full picture](#reading-a-choice). Wait until you can read the options before choosing.
