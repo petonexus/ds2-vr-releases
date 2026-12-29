@@ -1,5 +1,7 @@
 # Preparing a Player release
 
+Read the [distribution instructions](AGENTS.md) before preparing an update. For source changes, follow the [development workflow](https://github.com/petonexus/ds2-vr/blob/main/docs/DEVELOPMENT.md).
+
 This repository hosts the Player guide and release assets. The mod is built from [ds2-vr](https://github.com/petonexus/ds2-vr). A tag here identifies the distribution documentation. The full source revision in the notes identifies the code used to build the binaries.
 
 ## Build and review

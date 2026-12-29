@@ -11,3 +11,7 @@
 .env*
 /dist/
 /build/
+/.agents/
+/.codex/
+/.claude/
+/local.toml
