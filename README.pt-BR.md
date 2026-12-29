@@ -18,7 +18,9 @@ A **R47 · Alpha 2** traz um [contador de FPS no visor](#fps-em-vr) e uma forma 
 > - **De 10 a menos de 12 GB** — Uso experimental. Se quiser testar, use os mesmos ajustes.
 > - **Abaixo de 10 GB** — Ainda não testamos e não recomendamos por enquanto.
 >
-> A VRAM por si só não garante bom desempenho. [Conte como foi o teste](#como-ajudar-no-teste), mesmo que tudo funcione. Relatos de quem usa 10 ou 12 GB ajudam muito.
+> Com **tudo no Baixo** a 72 Hz, a RTX 4080 SUPER de 16 GB usou **8,07 GiB de VRAM em média**, com **pico de 8,31 GiB** na placa inteira. Isso não garante que o jogo rode em uma placa de 8 GB. Se estiver fluido, [aumente um ajuste por vez](#como-ajustar-a-imagem).
+>
+> [Conte como foi o teste](#como-ajudar-no-teste), mesmo que tudo funcione. Relatos de quem usa 10 ou 12 GB ajudam muito.
 
 ## Baixar o Player
 
@@ -45,7 +47,14 @@ O executável e a DLL da alpha não têm assinatura digital. Se o valor for dife
 
 **Alpha 2 a 72 Hz.** Nos dois testes curtos com a RTX 4080 SUPER de 16 GB, usamos **Ultra Performance**, resolução **Leve** e escala de **80%**. Também selecionamos manualmente o modo de imagem experimental **Performance**. O padrão na GeForce é **Balanced**.
 
-O pico de VRAM da placa inteira foi de **8,31 GiB** com os oito grupos no **Baixo** e **8,93 GiB** com quatro grupos no **Médio** (texturas e filtragem, nuvens e luz volumétrica, terreno e nível de detalhe). Os outros quatro ficaram no Baixo.
+As medições incluem o uso de VRAM da **placa inteira** em todas as amostras coletadas durante o jogo em VR.
+
+| Gráficos em VR | VRAM média | Pico de VRAM |
+| --- | ---: | ---: |
+| Oito grupos no Baixo | 8,07 GiB | 8,31 GiB |
+| Quatro no Médio e quatro no Baixo | 8,71 GiB | 8,93 GiB |
+
+No segundo teste, subimos para **Médio** apenas texturas e filtragem, nuvens e luz volumétrica, terreno e nível de detalhe. Trechos mais exigentes podem consumir mais VRAM.
 
 **Ainda não confirmamos os requisitos mínimos de GPU e VRAM.** Precisamos testar em placas com menos memória, inclusive a RTX 5070, e em outros visores. O suporte à Radeon é experimental. Placas Intel ainda não têm suporte.
 
@@ -68,9 +77,11 @@ O perfil começa em **Leve** (até 1280 × 1440 por olho), escala de **80%**, **
 
 ### Como ajustar a imagem
 
-1. Abra **Avançado · gráficos do jogo em VR**. Use **Nível geral** para colocar os oito grupos em **Baixo**, **Médio** ou **Alto**.
-2. Experimente subir primeiro **Texturas e filtragem** para **Médio**. Você também pode ajustar nuvens e luz volumétrica, terreno, sombras, nível de detalhe, reflexos, oclusão de ambiente e translucência. Se os níveis forem diferentes, aparece **Personalizado**. O ray tracing fica desligado em todos os níveis.
-3. Clique em **Salvar ajustes**, reabra o jogo e repita o mesmo percurso. Mude um grupo por vez. **Restaurar Ultra Performance** repõe os gráficos e os ajustes de VR iniciais desse perfil. Salve de novo para manter a mudança.
+1. Abra **Avançado · gráficos do jogo em VR** e selecione **Nível geral → Baixo** para os oito grupos. Clique em **Salvar ajustes** e jogue um trecho conhecido. Observe a imagem ao caminhar e virar a cabeça.
+2. Se estiver fluido, feche o jogo e suba **só Texturas e filtragem** para **Médio**. O nível geral passa a **Personalizado**. Salve, reabra o jogo e repita o mesmo trecho.
+3. Se a imagem melhorar e continuar confortável, experimente subir **mais um grupo por vez**. Repita o teste após cada mudança. Se aparecerem engasgos ou falhas visuais, desfaça a última mudança, salve e teste de novo.
+
+Você também pode ajustar nuvens e luz volumétrica, terreno, sombras, nível de detalhe, reflexos, oclusão de ambiente e translucência. **Nível geral** muda todos os grupos para **Baixo**, **Médio** ou **Alto** de uma vez. O ray tracing fica desligado em todos os níveis. Para voltar ao início, clique em **Restaurar Ultra Performance** e depois em **Salvar ajustes**.
 
 **Sombras** também controla a resolução das sombras e as sombras em espaço de tela. **Translucência** usa meia resolução em Baixo e Médio e resolução inteira em Alto. Ao desligar o Ultra Performance, você mantém os oito ajustes salvos para a próxima vez.
 

@@ -18,7 +18,9 @@ A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Win
 > - **10 GB to under 12 GB** — Experimental only. Try the same settings.
 > - **Under 10 GB** — Untested and currently discouraged.
 >
-> VRAM alone can’t predict how well the game will run. [Share your results](#share-a-test-result) even if everything worked. Reports from 10 GB and 12 GB cards are especially helpful.
+> With **everything on Low** at 72 Hz, VRAM use across the entire RTX 4080 SUPER 16 GB **averaged 8.07 GiB** and **peaked at 8.31 GiB**. That doesn’t establish that an 8 GB card can run the game. If play feels smooth, [raise one setting at a time](#fine-tune-the-picture).
+>
+> [Share your results](#share-a-test-result) even if everything worked. Reports from 10 GB and 12 GB cards are especially helpful.
 
 ## Get the Player
 
@@ -45,7 +47,14 @@ The alpha executable and DLL are unsigned. If the hash differs or Windows blocks
 
 **Alpha 2 at 72 Hz.** In two short runs on the RTX 4080 SUPER 16 GB, we used **Ultra Performance**, **Light** output and **80%** scale. We also selected the experimental **Performance** image mode manually. The GeForce default is **Balanced**.
 
-Peak VRAM use across the entire GPU was **8.31 GiB** with all eight groups on **Low** and **8.93 GiB** with four groups on **Medium** (textures and filtering, clouds and volumetric lighting, terrain and level of detail). The other four stayed on Low.
+These figures include all samples taken during VR gameplay and cover the **entire GPU**.
+
+| VR graphics | Average VRAM | Peak VRAM |
+| --- | ---: | ---: |
+| All eight groups on Low | 8.07 GiB | 8.31 GiB |
+| Four on Medium, four on Low | 8.71 GiB | 8.93 GiB |
+
+In the second run, we raised only textures and filtering, clouds and volumetric lighting, terrain and level of detail to **Medium**. More demanding scenes may use more VRAM.
 
 **No minimum GPU or VRAM has been established.** We still need tests on cards with less memory, including the RTX 5070, and on other headsets. Radeon support is experimental. Intel graphics are unsupported in this alpha.
 
@@ -68,9 +77,11 @@ The starting settings are **Light** (up to 1280 × 1440 per eye), **80%** scale,
 
 ### Fine-tune the picture
 
-1. Open **Advanced · in-game VR graphics**. **Overall quality** sets all eight groups to **Low**, **Medium** or **High**.
-2. Try raising **Textures and filtering** to **Medium** first. You can also adjust clouds and volumetric lighting, terrain, shadows, level of detail, reflections, ambient occlusion and translucency. Mixed levels show **Custom**. Ray tracing stays off at every level.
-3. Click **Save settings**, reopen the game and try the same route. Change one group at a time. **Restore Ultra Performance** resets the graphics and VR settings to this profile’s defaults. Save again to keep them.
+1. Open **Advanced · in-game VR graphics** and set **Overall quality → Low** for all eight groups. Click **Save settings** and try a familiar route. Check the picture as you walk and turn your head.
+2. If play feels smooth, close the game and raise **only Textures and filtering** to **Medium**. Overall quality now shows **Custom**. Save, restart the game and repeat the same route.
+3. If the picture looks better and play still feels comfortable, raise **one more group at a time**. Repeat the test after each change. If you notice stuttering or visual glitches, undo the last change, save and test again.
+
+You can also adjust clouds and volumetric lighting, terrain, shadows, level of detail, reflections, ambient occlusion and translucency. **Overall quality** sets all groups to **Low**, **Medium** or **High** at once. Ray tracing stays off at every level. To start over, click **Restore Ultra Performance** and then **Save settings**.
 
 **Shadows** also controls shadow resolution and screen-space shadows. **Translucency** uses half resolution on Low and Medium, full resolution on High. Turning Ultra Performance off keeps the eight saved choices for later.
 

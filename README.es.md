@@ -18,6 +18,10 @@ Mod gratuito y no oficial de realidad virtual para la versión de Steam de *Deat
 > - **De 10 GB a menos de 12 GB.** Solo para pruebas experimentales con **Ultra Performance** en **Low**.
 > - **Menos de 10 GB.** No se ha verificado el funcionamiento y desaconsejamos jugar.
 >
+> En una prueba breve de VR a **72 Hz** con una **RTX 4080 SUPER de 16 GB** y los ocho grupos en **Low**, el uso de VRAM de toda la tarjeta fue de **8,07 GiB de media** y llegó a **8,31 GiB**. Ese pico puede superarse. La prueba no demuestra que una tarjeta de 8 GB sea suficiente.
+>
+> Empieza con todo en **Low** y [sube un solo grupo cada vez](#ajustar-la-imagen), solo si el juego va fluido.
+>
 > [Comparte tus resultados](#compartir-resultados) tanto si funcionó como si tuviste problemas. Nos interesan especialmente las pruebas con 10 y 12 GB.
 
 ## Descargar Player
@@ -45,7 +49,14 @@ El ejecutable y la DLL de esta alfa carecen de firma digital. Si el valor no coi
 
 En dos pruebas breves de la **Alpha 2** con el visor a **72 Hz** y una **RTX 4080 SUPER de 16 GB** usamos **Ultra Performance**, **Light** y una escala del **80%**. Elegimos por separado el perfil de imagen experimental **Performance**. En GeForce, el perfil predeterminado es **Balanced**.
 
-El **consumo máximo de VRAM de toda la tarjeta** fue de **8,31 GiB** con los ocho grupos en **Low** y de **8,93 GiB** al subir a **Medium** las texturas y el filtrado, las nubes y la iluminación volumétrica, el terreno y el nivel de detalle. Los otros cuatro grupos siguieron en **Low**. Estas mediciones no permiten saber cómo funcionará el juego en tarjetas con menos memoria.
+Las cifras corresponden al uso de VRAM de **toda la tarjeta**. Cada media incluye todas las muestras de su prueba en VR.
+
+| Gráficos en VR | VRAM media | VRAM máxima |
+| --- | ---: | ---: |
+| Ocho grupos en **Low** | 8,07 GiB | 8,31 GiB |
+| Cuatro en **Medium** y cuatro en **Low** | 8,71 GiB | 8,93 GiB |
+
+En la segunda prueba subimos a **Medium** las texturas y el filtrado, las nubes y la iluminación volumétrica, el terreno y el nivel de detalle. Estas mediciones no permiten saber cómo funcionará el juego en tarjetas con menos memoria.
 
 Este equipo sirve de referencia. **Aún no hay requisitos mínimos confirmados de GPU ni de VRAM.** Faltan pruebas independientes con la RTX 5070, tarjetas con menos memoria, Radeon y otros visores. La compatibilidad con Radeon es experimental. Esta alfa no admite gráficas Intel.
 
@@ -68,9 +79,13 @@ El perfil empieza con **Light** (hasta 1280 × 1440 por ojo), escala del **80%**
 
 ### Ajustar la imagen
 
-1. Abre **Advanced · in-game VR graphics**. Elige **Low**, **Medium** o **High** en **Overall quality** para aplicar el mismo nivel a los ocho grupos.
-2. Prueba a subir primero **Textures and filtering** a **Medium**. También puedes ajustar las nubes y la iluminación volumétrica, el terreno, las sombras, el nivel de detalle, los reflejos, la oclusión ambiental y la translucidez. Si combinas niveles, aparece **Custom**. El trazado de rayos permanece desactivado en todos los niveles.
-3. Pulsa **Save settings**, vuelve a abrir el juego y repite el mismo recorrido. Cambia un grupo cada vez. **Restore Ultra Performance** restablece los gráficos y los ajustes de VR iniciales del perfil. Vuelve a guardar para conservar los cambios.
+1. Abre **Advanced · in-game VR graphics** y elige **Low** en **Overall quality** para los ocho grupos. Pulsa **Save settings**, inicia el juego y prueba un recorrido que conozcas bien.
+2. Si el juego va fluido, ciérralo y sube solo **Textures and filtering** a **Medium**. Pulsa **Save settings**, vuelve a abrir el juego y repite el mismo recorrido.
+3. Si sigues jugando con comodidad, prueba un grupo más cada vez. Si notas tirones o fallos gráficos, deshaz el último cambio, guarda y vuelve a probar.
+
+**Overall quality** permite aplicar **Low**, **Medium** o **High** a los ocho grupos a la vez. También puedes ajustar por separado las nubes y la iluminación volumétrica, el terreno, las sombras, el nivel de detalle, los reflejos, la oclusión ambiental y la translucidez. Si combinas niveles, aparece **Custom**. El trazado de rayos permanece desactivado en todos los niveles.
+
+**Restore Ultra Performance** restablece los gráficos y los ajustes de VR iniciales del perfil. Vuelve a guardar para conservar los cambios.
 
 **Shadows** también controla la resolución de las sombras y las sombras en espacio de pantalla. **Translucency** usa la mitad de la resolución en Low y Medium y la resolución completa en High. Al desactivar Ultra Performance se conservan los ocho ajustes guardados.
 
