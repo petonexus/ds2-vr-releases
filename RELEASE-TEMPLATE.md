@@ -1,28 +1,31 @@
-# Death Stranding 2 VR · [version]
+# Death Stranding 2 VR · [version] · [channel]
 
-[Summarize what changed for players and any important limitation.]
+[Describe what players can try, the most important limitation and the intended audience. Link to the English and Portuguese Player guides.]
 
-## Compatibility
+## Before you download
 
-- PC game build and store
-- Windows version, graphics card and driver
-- Headset, runtime and controllers tested
-- Checks still pending
+- Supported game store, build and operating system
+- Save backup and compatibility warnings
+- Exact setup tested on this revision, including GPU, VRAM, driver, headset, runtime, controllers and Hz
+- Earlier reference sessions, simulator checks and pending hardware tests, clearly separated
 
-## Download
+## Files
 
-- [Named archive and size]
-- SHA-256 `[hash of the final uploaded archive]`
-- [Matching source, licenses and third-party notices]
+| Asset | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [Exact Player filename] | [size] | [hash] |
+| [Exact matching source filename] | [size] | [hash] |
 
-## Installation and first launch
+[Link to the full source commit. Identify the license and notices in the package. Explain how to verify the download, signature status and the role of the automatic archives.]
 
-[List prerequisites, upgrade instructions, steps to launch, recentering and how to exit.]
+## First session
 
-## Changes and known issues
+[Give the shortest safe path through backup, clean install or upgrade, headset setup, first launch, recentering, menu controls and exit.]
 
-[Describe improvements, limitations, workarounds and where to report a problem.]
+## Known issues and feedback
+
+[Describe symptoms, reliable workarounds, unresolved limitations, reporting channels and the information to keep private. Include how to mark an issue and when to save the report.]
 
 ## Removal
 
-[List only the files installed by this build and how to restore prior settings.]
+[Name the files installed, give the SHA-256 of the manual DLL, explain how to remove only this package and verify the regular game and saves.]
