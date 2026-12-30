@@ -4,7 +4,7 @@
 
 [← 快速入门](../README.zh-CN.md)
 
-[版本下载](https://github.com/petonexus/ds2-vr-releases/releases) · [安装与启动](#安装与启动) · [Ultra Performance](#ultra-performance) · [PICO](#pico) · [操作指南](#操作指南) · [帧率显示](#帧率显示) · [已知问题](#已知问题) · [卸载或更新](#卸载或更新)
+[版本下载](https://github.com/petonexus/ds2-vr-releases/releases) · [安装与启动](#安装与启动) · [Ultra Performance](#ultra-performance) · [操作指南](#操作指南) · [帧率显示](#帧率显示) · [已知问题](#已知问题) · [卸载或更新](#卸载或更新)
 
 这是为 Windows 上的 Steam 版《Death Stranding 2: On the Beach》制作的免费非官方 VR 模组。你可以用第一人称视角行走，用支持动作追踪的控制器搬运货物，在 VR 中打开地图。
 
@@ -14,18 +14,13 @@
 
 **传统游戏手柄**的专门支持需要社区成员来实现。如果你愿意参与开发，欢迎先[提出操作方案](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md)，再[通过拉取请求提交代码供审核](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support)。
 
-**[Alpha 3](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3)** · [PICO](#pico) · [Settings → Comfort → Arm reach for balance](#balance) · [Full vehicle visor](#vehicle-visor)
-
-Alpha 3 通过 PICO 提升 VR 分辨率，让你校准手臂伸展范围以保持平衡，并将完整的屏幕导航显示带入载具。
-
-> [!WARNING]
-> 在 [Alpha 2.6](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.6) 中用过自定义按键布局？请留在 Alpha 2.6，才能继续使用这些布局。在 Alpha 3 中保存设置，会把两套自定义布局从你的配置文件中一并清除。 [自定义按键映射](#自定义按键映射)
+**Alpha 2.6** 支持在 Player 中[重新分配按键、扳机、握把键和摇杆](#自定义按键映射)。新映射尚未在实际头显上验证。
 
 **Alpha 2.5** 支持[将 Menu 键与摇杆按键互换](#更改-menu-键)。默认仍使用左手柄的 Menu 键。
 
 **Alpha 2.4** 会复用纹理并逐步释放旧的图像视图，保留你选择的分辨率和特效。帧率计数器变小了，位置也更靠近视野中心。仅仅重复显示同一帧不会再触发或延长对话选项的自动取景。我们仍在排查靠近 BT 群和经过高架路段时出现的卡顿。现在可在 VR 中试用两种新的[梯子放置模式](#放置梯子)。默认仍为 **Immersive**。
 
-Alpha 3 中 **VR Controller Compatibility** 默认开启。如果手柄失去响应，更新后请检查这项设置。
+**Alpha 2.3** 新增了 [VR Controller Compatibility](#操作指南) 选项。如果 VR 控制器有振动，但主菜单没有反应，可以试试这个选项。默认关闭。
 
 **Alpha 2.2** 加入了[装备轮盘互动教程](#装备轮盘与武器切换)。看向左手腕，跟着提示学习选择物品和切换武器。
 
@@ -49,8 +44,8 @@ Alpha 3 中 **VR Controller Compatibility** 默认开启。如果手柄失去响
 
 ## 下载 Player
 
-1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 **Alpha 3**。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
-2. 在 Alpha 3 的 **Assets** 下选择 **`DS2-VR-R48-b1d6d7f.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
+1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.6)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 **Alpha 2.6**。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
+2. 在 Alpha 2.6 的 **Assets** 下选择 **`DS2-VR-R47-9d2d83c.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
 3. 从 **Assets** 下载 `SHA256SUMS.txt`，找到与 Player 压缩包同名的那一行，核对完整的 SHA-256 校验值。在 PowerShell 中，把 `PLAYER.zip` 换成实际下载的文件名。
 
 ```powershell
@@ -60,8 +55,6 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 这个 Alpha 版本的可执行文件和 DLL 均未进行数字签名。如果校验值不一致，或者 Windows 拦截了文件，请停止操作并反馈警告内容。请保持系统防护功能开启。
 
 ## 测试环境
-
-**Alpha 3** · 80% 的测试用的是 RTX 4080 SUPER 和模拟头显。FSR 测试是在这块 GeForce 上模拟选择 Radeon。真实的 Radeon 硬件和真实头显中的新手势仍有待测试。立体画面出现前仍可能有一次停顿。
 
 | 项目 | 首次头显实测 · R47 `aa9eb66` |
 | --- | --- |
@@ -87,9 +80,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 
 ## 安装与启动
 
-> **正在使用 Alpha 2、2.1、2.2、2.3、2.4 或 2.5？** 请先用 Alpha 3 的 Player [卸载旧版](#卸载或更新)，再安装新版。
->
-> Alpha 3 能识别从 Alpha 2 到 Alpha 2.5 的版本，不识别 Alpha 2.6 的 DLL。不要覆盖来源不明的 DLL。 [卸载或更新](#卸载或更新)
+> **正在使用 Alpha 2、2.1、2.2、2.3、2.4 或 2.5？** 请先用 Alpha 2.6 的 Player [卸载旧版](#卸载或更新)，再安装新版。
 
 1. **保护游戏进度。** 关闭游戏，核对 Steam 账号，等待同步完成。把“文档”中的整个 `DEATH STRANDING 2 - ON THE BEACH` 文件夹复制到安全位置。模组使用你平时的存档。Player 会在安装时以及每次通过 **Play now** 启动前备份本地存档。它无法核实 Steam 云存档（Steam Cloud）所用的账号或同步状态。
 2. **把 ZIP 解压到游戏目录之外。** 每个版本使用单独的文件夹，并阅读 `README.txt`。如果使用 Radeon，请先在不加载模组的情况下运行一次游戏，让它创建图形设置。如果其他模组已在使用 `version.dll`，请停止安装。
@@ -105,14 +96,6 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 关闭游戏后，打开 **Picture → Ultra Performance**。所有受支持的显卡都可以手动选择此配置。如果没有已保存的配置，并且 Player 检测到专用显存容量不超过 12 GB，就会自动选中 Ultra Performance。此规则也适用于仍处于实验性支持阶段的 Radeon 显卡。12 GB 显卡的实际游戏体验仍需验证。
 
 初始设置为 **Light**（每眼最高 1280 × 1440）、**80%** 渲染比例和 **Native Framegen**。GeForce 使用 **Balanced**，Radeon 使用 AMD FSR。VR 游戏画质初始为 **Low**。模组会保留普通显示器模式下保存的画质设置。
-
-### PICO
-
-如果 PICO 已经在游戏中给出立体画面，就在游戏菜单里保留该设置。在 Player 中选择你的 VR 缩放比例。当 PICO Quality 处于启用状态，且动态分辨率和游戏内帧生成都已关闭时，模组会在设置 VR 分辨率的同时要求游戏关闭 PICO 上采样。菜单中仍可将 PICO 用于抗锯齿。
-
-在 VR 中，通过 **Settings → Frame stats** 查看当前生效的缩放比例。如果游戏仍在使用更小的贴图，GeForce 搭配 DLSS 可能会临时把缩放比例限制到 60%。你保存的偏好设置不会改变。在 Radeon 上，实验性的 FSR 需要全尺寸输入。如果游戏持续以缩减的分辨率渲染，画面就会停留在 2D。
-
-关闭游戏后，选择 **Picture → Intermediate** 试一下质量设置的折中组合。该预设 GeForce 用 100% 缩放，Radeon 用 80%。把头显设为 90 Hz，目标是每秒 30 组立体画面。
 
 ### 微调画质
 
@@ -160,29 +143,22 @@ Ultra Performance 初始偏好为 72 Hz，同时为 72 Hz 和 80 Hz 开启 **Eco
 
 ### 自定义按键映射
 
-要重新映射 13 个动作, 参见 [Alpha 2.6 · 完整指南](https://github.com/petonexus/ds2-vr-releases/blob/b34d8b80f3d3c953db1e61d324e95224cc5bf5b5/guide/README.zh-CN.md#自定义按键映射)。Alpha 3 只能把 Menu 与 L3 或 R3 互换。 [卸载或更新](#卸载或更新)
+1. 退出游戏，在 Player 中打开 **Controls**。使用 Touch 手柄或模拟 Touch 手柄时，请选择 **Meta Quest**（默认）。如果使用 Index 手柄，即使头显是 Pimax，也可以试用 **Valve Index**（实验性配置）。用力按下左侧触控板即可打开面板。
+2. 找到要修改的操作，选择同类型的输入。配置会显示为 **Custom**。如果所选输入已绑定其他操作，两项操作的绑定会互换。例如，在 Quest 默认配置下，将 **Confirm / pick up** 设为 **Right B** 后，**Back / cancel** 就会改为 **Right A**。摇杆的按下和拨动可以分别设置。确认变更后点击 **Save settings**，再重启游戏。每个配置都会单独保存映射。
+
+保存前可以用 **Undo** 撤销更改。要恢复默认设置，请在电脑上依次点击 **Reset profile** 和 **Save settings**。使用 **Export JSON** 和 **Import JSON** 可以分享 DS2 VR 手柄配置，每次一个。
+
+如果按键没有反应，请退出游戏并打开 **Controls**。Player 会列出上次同时使用两只手柄时 OpenXR 报告为不可用的输入，还可能为 Menu、Confirm 或 Back 推荐其他按键。系统仍可能占用某些按键。目前没有 PS VR2 Sense 专用配置。
 
 ### 更改 Menu 键
+
+以下快捷设置适用于 Quest 默认配置。如果已自定义映射，请在 [Controls](#自定义按键映射) 中更改 Menu 键。自定义映射优先于 `menu_button`。
 
 在 Player 中打开 **Home → Headset and controllers → Menu button**。可以保留 **Left Menu**，也可以改为按下左摇杆（**L3**）或右摇杆（**R3**）。点击 **Save settings**，然后重启游戏。指南和按键图标会随设置更新。
 
 选择 L3 后，按原来的 Menu 键即可冲刺。选择 R3 后，按原来的 Menu 键即可跳跃。要拆解载具，请同时按住原来的 Menu 键和另一侧摇杆。如果头显占用了原来的 Menu 键，就无法使用这个组合键。你仍可摆动双臂冲刺，举起双臂跳跃。
 
 Player 会在 `%LOCALAPPDATA%\ds2vr\fit.json` 中保存 `menu_button`（`0` 为 Menu，`1` 为 L3，`2` 为 R3）。如果 OpenXR 无法识别所选的摇杆按键，请在 Player 中改回 **Left Menu**。
-
-<a name="balance"></a>
-
-### Arm reach for balance
-
-在 VR 中打开 **Settings → Comfort → Arm reach for balance**，选择 **Measure**。面朝前方，松开两个 Grip 和扳机，双臂自然舒适地向两侧张开，保持一秒。模组会分别测量左右两侧。
-
-想稳住身体时，张开双臂、摊开手掌，在移动中或出现平衡警告时做这个动作。每条手臂都要达到测量值的 60%（至少 36 cm）。之后可以弯曲手肘，保持在 50%（至少 31 cm）。不做校准时，每条手臂的阈值是 45 cm 和 38 cm。
-
-<a name="vehicle-visor"></a>
-
-### Full vehicle visor
-
-在载具中，把左手控制器举到左耳旁边，按住左手 Grip 键。瞄准目标，在可以放置标记时点按 X。要下车，松开 Grip 键或放下手，然后松开 X 再重新按一次 X。关闭 **Full vehicle visor** 即可使用紧凑的罗盘。
 
 ### 放置梯子
 
@@ -211,7 +187,7 @@ Player 会在 `%LOCALAPPDATA%\ds2vr\fit.json` 中保存 `menu_button`（`0` 为 
 
 ## 帧率显示
 
-在 Alpha 3 中，打开 Player 的 **Picture → Show FPS in VR**，或在头显中启用 **Settings → Frame stats → Show FPS in VR**。此功能默认关闭。关闭面板并等待约一秒。在第一人称视角下，计数器会跟随头部移动，显示在准星右上方。进入菜单后它会隐藏，返回游戏时重新计数。
+在 Alpha 2.6 中，打开 Player 的 **Picture → Show FPS in VR**，或在头显中启用 **Settings → Frame stats → Show FPS in VR**。此功能默认关闭。关闭面板并等待约一秒。在第一人称视角下，计数器会跟随头部移动，显示在准星右上方。进入菜单后它会隐藏，返回游戏时重新计数。
 
 | 指标 | 每秒统计的内容 |
 | --- | --- |
@@ -220,8 +196,6 @@ Player 会在 `%LOCALAPPDATA%\ds2vr\fit.json` 中保存 `menu_button`（`0` 为 
 | Submitted | 提交给 OpenXR 的立体帧数，包括重复提交的帧。 |
 
 **Hz** 表示 OpenXR 报告的刷新率。请分别读取三列数值。生成帧可能已经使用了最新的原始帧，直接相加前两列可能高估帧率。使用 OFXR 时，**Generated** 显示 `--`。按 **F6** 查看外部帧生成的数据。无法获取读数时请记为 `--`，实测为零时记为 `0`。
-
-**Peak** 显示 OpenXR 在最近五次读数中预测到的相邻立体帧之间最长的间隔。单次 125 ms 的间隔就能暴露一次短暂卡顿，即使平均值已经恢复。
 
 ## 已知问题
 
@@ -239,12 +213,9 @@ Player 会在 `%LOCALAPPDATA%\ds2vr\fit.json` 中保存 `menu_button`（`0` 为 
 
 从游戏菜单退出，等待游戏和 VR 都关闭。把新 ZIP 解压到游戏目录之外，打开 `DS2 VR Player.exe`。核对 **Home** 页显示的文件夹和版本。
 
-> [!WARNING]
-> Alpha 3 能识别从 Alpha 2 到 Alpha 2.5 的版本，不识别 Alpha 2.6 的 DLL。不要覆盖来源不明的 DLL。
->
-> 在 [Alpha 2.6](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.6) 中用过自定义按键布局？请留在 Alpha 2.6，才能继续使用这些布局。在 Alpha 3 中保存设置，会把两套自定义布局从你的配置文件中一并清除。
+> Alpha 2.6 的 Player 可以识别 [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)、[Alpha 2.1（`cc4c1e4`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1)、[Alpha 2.2（`28da782`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2)、[Alpha 2.3（`ee74ae8`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3)、[Alpha 2.4（`4ba4ac5`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.4)、[Alpha 2.5（`a565ff7`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.5)、手柄映射预览版（`2a88867`）、Alpha 2 预览版（`35e6e73`）和早期 Alpha 2.4 候选版（`e9c15dd`）。看到 **Previous version** 时，点击 **Remove** 并确认。等状态变为 **Not installed** 后，点击 **Install**。
 
-切换版本前，先关闭游戏、VR 和两个 Player。备份存档。如果文件 `%LOCALAPPDATA%\ds2vr\fit.json` 存在，把它复制到单独的文件夹。打开 Alpha 2.6 的 Player，点击 **Remove** 卸载 Alpha 2.6 模组。要回到 Alpha 2.6，在 Alpha 3 的 Player 中点击 **Remove** 卸载 Alpha 3 模组。关闭两个 Player，再恢复你保存的配置文件。
+更新时会保留已保存的设置，包括你在 Alpha 2.5 中选定的 Menu 键。要[自定义按键映射](#自定义按键映射)，请打开 Player 的 **Controls**。
 
 | Player 显示的状态 | 操作 |
 | --- | --- |
@@ -271,6 +242,6 @@ Player 只会删除经过验证的 `version.dll`。确认卸载时，它会再�
 
 ## 关于项目
 
-[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 b1d6d7f](https://github.com/petonexus/ds2-vr/commit/b1d6d7f6b918b92b676016f6cdbdab09778327ea) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 9d2d83c](https://github.com/petonexus/ds2-vr/commit/9d2d83c10c39bd54f33b03dd00ed28c01899f21c) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
 
 你需要拥有游戏本体。安装包不包含游戏文件。请查看 Player ZIP 内的 `LICENSE.txt`、`THIRD_PARTY.md` 和 `NOTICES.txt`。这是独立的玩家项目，与 Kojima Productions、Sony Interactive Entertainment 或 Nixxes 没有关联。
