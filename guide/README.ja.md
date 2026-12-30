@@ -14,6 +14,8 @@ Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無
 
 **ゲームパッド**向けの操作を追加するには、コミュニティの方による実装が必要です。実装に興味がある方は、[操作方法を提案](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md)し、[プルリクエストでコードをレビューに出してください](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support)。
 
+**Alpha 2.5** では、[Menu ボタンとスティックの押し込みを入れ替えられます](#menu-ボタンの変更)。初期設定は左コントローラーの Menu ボタンのままです。
+
 **Alpha 2.4** では、解像度やエフェクトの設定を維持したまま、テクスチャを再利用し、古い画像ビューを段階的に解放します。FPS カウンターを小さくして視野の中心に近づけました。同じフレームの繰り返しだけで、会話の選択肢を表示するための画面切り替えが起きたり、その表示が長引いたりすることはなくなりました。BT の群れの近くや高架道路で発生するカクつきは引き続き調査中です。 VR で[はしごの設置](#はしごの設置)に 2 つの新モードを使えます。初期設定は **Immersive** です。
 
 **Alpha 2.3** では、[VR Controller Compatibility](#操作方法) を追加しました。VR コントローラーが振動してもメインメニューを操作できないときにお試しください。初期設定はオフです。
@@ -40,8 +42,8 @@ Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無
 
 ## Player のダウンロード
 
-1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは **Alpha 2.4** 用です。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
-2. Alpha 2.4 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R47-4ba4ac5.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
+1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.5) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは **Alpha 2.5** 用です。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
+2. Alpha 2.5 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R47-a565ff7.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
 3. **Assets** から `SHA256SUMS.txt` をダウンロードし、Player の ZIP に対応する行と SHA-256 がすべて一致するか確認します。PowerShell では `PLAYER.zip` を実際のファイル名に置き換えてください。
 
 ```powershell
@@ -76,7 +78,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 
 ## インストールと起動
 
-> **Alpha 2、2.1、2.2、2.3 から更新する場合**は、Alpha 2.4 の Player で[旧バージョンを削除](#削除と更新)してからインストールしてください。
+> **Alpha 2、2.1、2.2、2.3、2.4 から更新する場合**は、Alpha 2.5 の Player で[旧バージョンを削除](#削除と更新)してからインストールしてください。
 
 1. **セーブデータを保護します。** ゲームを終了し、Steam アカウントを確認して同期が終わるまで待ちます。「ドキュメント」内の `DEATH STRANDING 2 - ON THE BEACH` フォルダーを丸ごと安全な場所にコピーしてください。MOD は通常のセーブデータを使います。Player はインストール時と **Play now** から起動するたびにローカルのセーブデータをバックアップします。Steam Cloud のアカウントと同期状況は確認できません。
 2. **ゲームフォルダーの外に ZIP を展開します。** バージョンごとに新しいフォルダーを使い、`README.txt` を読んでください。Radeon の場合は、先に MOD なしでゲームを起動してグラフィック設定を作成します。ほかの MOD が `version.dll` を使っている場合は作業を中止してください。
@@ -130,12 +132,20 @@ Ultra Performance は初期状態で 72 Hz を希望値とし、72 Hz と 80 Hz 
 
 | 操作 | 手順 |
 | --- | --- |
-| 徒歩で移動中に VR パネルを開く | 左コントローラーの Menu を短く押します。長押しするとゲームのメニューが開きます。 |
+| 徒歩で移動中に VR パネルを開く | 選択した Menu ボタンを短く押します。長押しするとゲームのメニューが開きます。 |
 | ゲームのメニューから VR パネルを開く | Menu を 1 秒間押し続けます。カットシーン中はゲーム側が Menu の入力を受け取ります。一時停止できない場面もあります。 |
 | 端末を操作する | 左手を下げたまま左スティックを使います。マップのプレビューは固定です。 |
 | マップの表示範囲を移動する | 左スティックを倒します。方向キーで項目を選ぶ場合は手を耳に近づけます。 |
 | スティックでロープやはしごを登る | **Settings → Comfort** で **Ropes and ladders by hand** をオフにします。**Two hands on ledges** は段差の縁につかまって体を引き上げる動作だけに影響します。 |
 | ジェスチャーを調べる | Player の **How to play** を開き、ボタン名や動作で検索します。 |
+
+### Menu ボタンの変更
+
+Player で **Home → Headset and controllers → Menu button** を開きます。初期設定の **Left Menu (default)** のほか、左スティックの押し込み（**L3**）または右スティックの押し込み（**R3**）を選べます。**Save settings** を押し、ゲームを再起動してください。ガイドとボタンのアイコンも設定に合わせて変わります。
+
+L3 を選ぶと元の Menu ボタンでダッシュし、R3 を選ぶと元の Menu ボタンでジャンプします。車両を解体するには、元の Menu ボタンと、Menu に割り当てていない方のスティックを同時に押し続けます。ヘッドセットが元の Menu ボタンを使用している場合、この組み合わせは使えません。両腕を振ってダッシュしたり、両腕を上げてジャンプしたりすることは引き続きできます。
+
+Player は `%LOCALAPPDATA%\ds2vr\fit.json` の `menu_button` に設定を保存します（`0` は Menu、`1` は L3、`2` は R3）。OpenXR が押し込みを検出しない場合は、Player で **Left Menu (default)** に戻してください。
 
 ### はしごの設置
 
@@ -154,7 +164,7 @@ Ultra Performance は初期状態で 72 Hz を希望値とし、72 Hz と 80 Hz 
 3. スティックを中央に戻します。手首を見たまま、右手でアイテムを指すか、右スティックをアイテムの方向に倒します。アイテムが光ったら、**右の Grip** を握るか **Y** を短く押して決定します。手首を下ろすとキャンセルできます。
 4. ホイールを閉じた状態で、**左の Grip** を握りながら **Y** を短く押すと武器が切り替わります。**Y** だけを短く押すと武器を取り出したり、しまったりできます。
 
-左コントローラーの **Menu** を短く押し、**Guide → Wheel tutorial** を開きます。**Skip** でチュートリアルを飛ばし、**Replay** でもう一度試せます。オフになっている場合は **Settings → Comfort → Tutorial → Until learned** を選びます。Player の **How to play** で `wheel` を検索することもできます。
+選択した **Menu** ボタンを短く押し、**Guide → Wheel tutorial** を開きます。**Skip** でチュートリアルを飛ばし、**Replay** でもう一度試せます。オフになっている場合は **Settings → Comfort → Tutorial → Until learned** を選びます。Player の **How to play** で `wheel` を検索することもできます。
 
 ### 選択肢を読む
 
@@ -164,7 +174,7 @@ Alpha 2 ではリアルタイムシーンで選択肢の見切れを検出する
 
 ## VR での FPS 表示
 
-Alpha 2.4 では、Player の **Picture → Show FPS in VR** またはヘッドセット内の **Settings → Frame stats → Show FPS in VR** をオンにします。初期設定はオフです。パネルを閉じて約 1 秒待ちます。一人称視点ではカウンターが頭の動きに追従し、照準の右上に表示されます。メニューでは非表示になり、プレイに戻ると計測をやり直します。
+Alpha 2.5 では、Player の **Picture → Show FPS in VR** またはヘッドセット内の **Settings → Frame stats → Show FPS in VR** をオンにします。初期設定はオフです。パネルを閉じて約 1 秒待ちます。一人称視点ではカウンターが頭の動きに追従し、照準の右上に表示されます。メニューでは非表示になり、プレイに戻ると計測をやり直します。
 
 | 表示 | 1 秒間に数えるもの |
 | --- | --- |
@@ -190,7 +200,7 @@ Alpha 2.4 では、Player の **Picture → Show FPS in VR** またはヘッド�
 
 ゲームのメニューから終了し、ゲームと VR の両方が閉じるまで待ちます。新しい ZIP をゲームフォルダーの外に展開し、`DS2 VR Player.exe` を開きます。**Home** に表示されたフォルダーとバージョンを確認してください。
 
-> Alpha 2.4 の Player は [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)、[Alpha 2.1（`cc4c1e4`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1)、[Alpha 2.2（`28da782`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2)、[Alpha 2.3（`ee74ae8`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3)、プレビュー版（`35e6e73`）、Alpha 2.4 の初期候補版（`e9c15dd`）を認識します。**Previous version** と表示されたら **Remove** を押して削除を確定します。**Not installed** と表示されてから **Install** を押します。
+> Alpha 2.5 の Player は [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)、[Alpha 2.1（`cc4c1e4`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1)、[Alpha 2.2（`28da782`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2)、[Alpha 2.3（`ee74ae8`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3)、[Alpha 2.4（`4ba4ac5`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.4)、プレビュー版（`35e6e73`）、Alpha 2.4 の初期候補版（`e9c15dd`）を認識します。**Previous version** と表示されたら **Remove** を押して削除を確定します。**Not installed** と表示されてから **Install** を押します。
 
 更新後も保存済みのプロファイルは維持されます。新しい設定を試すには、**Picture → Ultra Performance** を有効にして保存してください。
 
@@ -219,6 +229,6 @@ GPU のテストは 15 分ほどでできます。出力解像度の上限だけ
 
 ## このプロジェクトについて
 
-[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード 4ba4ac5](https://github.com/petonexus/ds2-vr/commit/4ba4ac5c627135d670b128dfd5abf9b48556d2ec) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード a565ff7](https://github.com/petonexus/ds2-vr/commit/a565ff7cc79c8a1cdda7885ddb7c8d505e4c44da) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
 
 プレイにはゲーム本体が別途必要です。パッケージにゲームのファイルは含まれていません。Player の ZIP にある `LICENSE.txt`、`THIRD_PARTY.md`、`NOTICES.txt` をご覧ください。Kojima Productions、Sony Interactive Entertainment、Nixxes とは関係のない、独立したファンプロジェクトです。

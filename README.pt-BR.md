@@ -2,9 +2,9 @@
 
 [English](README.md) · **Português** · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-<a name="death-stranding-2-vr--player"></a>**[Alpha 2.4](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.4)** · Mod gratuito e não oficial para jogar *Death Stranding 2: On the Beach* em primeira pessoa no VR.
+<a name="death-stranding-2-vr--player"></a>**[Alpha 2.5](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.5)** · Mod gratuito e não oficial para jogar *Death Stranding 2: On the Beach* em primeira pessoa no VR.
 
-<a name="baixar-o-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r47-alpha.2.4/DS2-VR-R47-4ba4ac5.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Baixar&nbsp;Player</strong></a>　<a href="guide/README.pt-BR.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Guia</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Trailer</strong></a>
+<a name="baixar-o-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r47-alpha.2.5/DS2-VR-R47-a565ff7.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Baixar&nbsp;Player</strong></a>　<a href="guide/README.pt-BR.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Guia</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Trailer</strong></a>
 
 Steam para Windows · Jogo `1.10.89.0` · OpenXR · Dois controles rastreados
 
@@ -13,7 +13,7 @@ Steam para Windows · Jogo `1.10.89.0` · OpenXR · Dois controles rastreados
 > [!IMPORTANT]
 > Feche o jogo e o VR. Confira a conta do Steam, aguarde a sincronização e **faça backup da pasta inteira de saves**.
 
-1. [Confira o ZIP](guide/README.pt-BR.md#baixar-o-player) ([SHA-256](https://github.com/petonexus/ds2-vr-releases/releases/download/r47-alpha.2.4/SHA256SUMS.txt)). Extraia fora da pasta do jogo e abra `DS2 VR Player.exe`.
+1. [Confira o ZIP](guide/README.pt-BR.md#baixar-o-player) ([SHA-256](https://github.com/petonexus/ds2-vr-releases/releases/download/r47-alpha.2.5/SHA256SUMS.txt)). Extraia fora da pasta do jogo e abra `DS2 VR Player.exe`.
 2. <a name="remover-ou-atualizar"></a>[Vai atualizar?](guide/README.pt-BR.md#remover-ou-atualizar) Em **Versão anterior**, clique em **Remover** e confirme. Se aparecer **Outra DLL**, pare.
 3. Em **Não instalado**, clique em **Instalar**. Conecte o visor e desative a geração externa de quadros. Clique em **Salvar ajustes** se aparecer e depois em **Jogar agora** uma vez.
 
@@ -24,11 +24,12 @@ Steam para Windows · Jogo `1.10.89.0` · OpenXR · Dois controles rastreados
 | Ação | Como fazer |
 | --- | --- |
 | [Menu principal](guide/README.pt-BR.md#controles) | Feche o Guia com <kbd>B</kbd>. Navegue com o analógico esquerdo e confirme com <kbd>A</kbd>. |
+| [Botão Menu](guide/README.pt-BR.md#como-trocar-o-botão-menu) | No Player, abra **Início → Visor e controles → Botão Menu** e escolha <kbd>Menu</kbd>, <kbd>L3</kbd> ou <kbd>R3</kbd>. |
 | <a name="roda-de-equipamentos-e-troca-de-armas"></a>[Roda de equipamentos](guide/README.pt-BR.md#roda-de-equipamentos-e-troca-de-armas) | Solte os dois Grips e os gatilhos. Olhe para o pulso esquerdo. |
-| <a name="como-posicionar-a-escada"></a>[Escada](guide/README.pt-BR.md#como-posicionar-a-escada) | A pé, toque em <kbd>Menu</kbd> no controle esquerdo → **Ajustes → Experimental → Posicionar escada**. |
+| <a name="como-posicionar-a-escada"></a>[Escada](guide/README.pt-BR.md#como-posicionar-a-escada) | A pé, toque no botão <kbd>Menu</kbd> escolhido → **Ajustes → Experimental → Posicionar escada**. |
 
 <a name="fps-em-vr"></a>[Contador de FPS](guide/README.pt-BR.md#fps-em-vr) · <a name="como-ler-uma-escolha"></a>[Opções de diálogo](guide/README.pt-BR.md#como-ler-uma-escolha) · <a name="como-ajustar-a-imagem"></a>[Ajustar a imagem](guide/README.pt-BR.md#como-ajustar-a-imagem) · <a name="frequência-e-geração-de-quadros"></a>[Frequência](guide/README.pt-BR.md#frequência-e-geração-de-quadros) · <a name="problemas-conhecidos"></a>[Problemas conhecidos](guide/README.pt-BR.md#problemas-conhecidos)
 
 ---
 
-[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;Novidades](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.4)　<a name="como-ajudar-no-teste"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;Relatar&nbsp;erro](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="sobre"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;Código](https://github.com/petonexus/ds2-vr)
+[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;Novidades](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.5)　<a name="como-ajudar-no-teste"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;Relatar&nbsp;erro](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="sobre"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;Código](https://github.com/petonexus/ds2-vr/tree/a565ff7cc79c8a1cdda7885ddb7c8d505e4c44da)
