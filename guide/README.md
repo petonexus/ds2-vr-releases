@@ -14,6 +14,8 @@ A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Win
 
 Dedicated **gamepad** support would need to come from the community. To contribute, [propose a control scheme](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) and [submit a pull request for review](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).
 
+**Alpha 2.6** lets you [remap buttons, triggers, grips and sticks](#customize-controls) in Player. The new layouts still need headset testing.
+
 **Alpha 2.5** lets you [swap Menu with a stick click](#change-the-menu-button). The left controller’s Menu button stays the default.
 
 **Alpha 2.4** reuses textures and releases old image views gradually without changing your resolution or effects. The FPS counter is smaller and closer to the center. A repeated frame alone can no longer trigger or prolong automatic framing of dialogue choices. Stutters near BT swarms and on elevated roads are still under investigation. Try two new [ladder placement modes](#placing-a-ladder) in VR. **Immersive** stays on by default.
@@ -40,8 +42,8 @@ Dedicated **gamepad** support would need to come from the community. To contribu
 
 ## Get the Player
 
-1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.5). Check the **Pre-release** notes for your game version. This guide covers **Alpha 2.5**. If you have Alpha 1, follow its `README.txt`. Only download a build when its Player ZIP is listed.
-2. For Alpha 2.5, under **Assets**, choose **`DS2-VR-R47-a565ff7.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
+1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.6). Check the **Pre-release** notes for your game version. This guide covers **Alpha 2.6**. If you have Alpha 1, follow its `README.txt`. Only download a build when its Player ZIP is listed.
+2. For Alpha 2.6, under **Assets**, choose **`DS2-VR-R47-9d2d83c.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
 3. Download `SHA256SUMS.txt` under **Assets** and compare the full SHA-256 on the line for your Player ZIP. In PowerShell, replace `PLAYER.zip` with the exact name of the downloaded file.
 
 ```powershell
@@ -76,7 +78,7 @@ In the second run, we raised only textures and filtering, clouds and volumetric 
 
 ## Install and play
 
-> **Updating from Alpha 2, 2.1, 2.2, 2.3 or 2.4?** [Remove the previous version](#remove-or-update) with the Alpha 2.5 Player before installing.
+> **Updating from Alpha 2, 2.1, 2.2, 2.3, 2.4 or 2.5?** [Remove the previous version](#remove-or-update) with the Alpha 2.6 Player before installing.
 
 1. **Protect your progress.** Close the game. Check the Steam account and wait for sync. Copy the entire `Documents\DEATH STRANDING 2 - ON THE BEACH` folder to a safe location. The Player uses your normal saves. It also backs up local saves on install and before each launch through **Play now**. It cannot verify your Steam Cloud account or sync status.
 2. **Extract outside the game folder.** Read `README.txt`. Use a fresh folder for each build. If you use a Radeon, first run the regular game without the mod to create its graphics settings. If another mod provides `version.dll`, stop before installing.
@@ -135,13 +137,24 @@ Ultra Performance starts with a 72 Hz preference and enables **Economy** for bot
 | Climb a rope or ladder with the stick | Under **Settings → Comfort**, turn off **Ropes and ladders by hand**. **Two hands on ledges** only affects pulling yourself up over an edge. |
 | Find a gesture | Open **How to play** in the Player and search by control or action. |
 
+### Customize controls
+
+1. Close the game. In Player, open **Controls**. Choose **Meta Quest** (default) for Touch or Touch emulation. With Index controllers, even on a Pimax headset, try **Valve Index** (experimental). Press the left trackpad firmly to open the panel.
+2. Find an action and choose an input of the same type. The layout changes to **Custom**. If another action uses that input, the two swap. On a stock Quest layout, assigning **Right B** to **Confirm / pick up** moves **Back / cancel** to **Right A**. Stick clicks and movement are separate. Review the changes, click **Save settings** and restart the game. Each profile keeps its own layout.
+
+Before saving, you can use **Undo** to reverse the last change. To restore the defaults on your PC, choose **Reset profile** and **Save settings**. **Export JSON** and **Import JSON** let you share one DS2 VR layout at a time.
+
+If a button fails, close the game and check **Controls**. Player flags inputs unavailable in the last OpenXR session with both controllers. It may suggest a replacement for Menu, Confirm or Back. The system may still reserve a button. PS VR2 Sense has no dedicated preset.
+
 ### Change the Menu button
 
-In Player, go to **Home → Headset and controllers → Menu button**. Keep **Left Menu (default)** or choose the left stick click (**L3**) or the right stick click (**R3**). Click **Save settings** and restart the game. The guide and button prompts follow your selection.
+Use this shortcut for the standard Quest layout. For a custom layout, change Menu in [Controls](#customize-controls). Custom mappings take priority over `menu_button`.
+
+In Player, go to **Home → Headset and controllers → Menu button**. Keep **Left Menu** or choose the left stick click (**L3**) or the right stick click (**R3**). Click **Save settings** and restart the game. The guide and button prompts follow your selection.
 
 Choosing L3 moves sprint to the original Menu button. Choosing R3 moves jump there. To take a vehicle apart, press and hold the original Menu button and the other stick together. If your headset reserves Menu, that shortcut is unavailable. You can still swing both arms to sprint and raise them to jump.
 
-Player saves `menu_button` in `%LOCALAPPDATA%\ds2vr\fit.json` (`0` for Menu, `1` for L3, `2` for R3). If OpenXR doesn’t report the chosen click, switch back to **Left Menu (default)** in Player.
+Player saves `menu_button` in `%LOCALAPPDATA%\ds2vr\fit.json` (`0` for Menu, `1` for L3, `2` for R3). If OpenXR doesn’t report the chosen click, switch back to **Left Menu** in Player.
 
 ### Placing a ladder
 
@@ -170,7 +183,7 @@ Once the text is readable, move the stick on that side. Let it return to center,
 
 ## FPS in VR
 
-In Alpha 2.5, enable **Picture → Show FPS in VR** in Player or **Settings → Frame stats → Show FPS in VR** in the headset. It starts off. Close the panel and wait about a second. In first person, the counter follows your head and sits above and to the right of the aiming point. It hides in menus and starts a new reading when you return.
+In Alpha 2.6, enable **Picture → Show FPS in VR** in Player or **Settings → Frame stats → Show FPS in VR** in the headset. It starts off. Close the panel and wait about a second. In first person, the counter follows your head and sits above and to the right of the aiming point. It hides in menus and starts a new reading when you return.
 
 | Reading | What it measures each second |
 | --- | --- |
@@ -196,9 +209,9 @@ The **Hz** label shows the refresh rate reported by OpenXR. Read the three colum
 
 Exit through the game menu. Wait for the game and VR to close. Extract the new ZIP outside the game and open `DS2 VR Player.exe`. Check the folder and the build shown on **Home**.
 
-> The Alpha 2.5 Player recognizes [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2), [Alpha 2.1 (`cc4c1e4`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1), [Alpha 2.2 (`28da782`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2), [Alpha 2.3 (`ee74ae8`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3) and [Alpha 2.4 (`4ba4ac5`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.4). It also recognizes the preview (`35e6e73`) and the earlier Alpha 2.4 candidate (`e9c15dd`). When you see **Previous version**, choose **Remove** and confirm. Wait for **Not installed**, then choose **Install**.
+> The Alpha 2.6 Player recognizes [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2), [Alpha 2.1 (`cc4c1e4`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1), [Alpha 2.2 (`28da782`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2), [Alpha 2.3 (`ee74ae8`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3), [Alpha 2.4 (`4ba4ac5`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.4) and [Alpha 2.5 (`a565ff7`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.5). It also recognizes the controls preview (`2a88867`), the Alpha 2 preview (`35e6e73`) and the earlier Alpha 2.4 candidate (`e9c15dd`). When you see **Previous version**, choose **Remove** and confirm. Wait for **Not installed**, then choose **Install**.
 
-Updating preserves your saved profile. To try the new settings after an update, turn on **Picture → Ultra Performance** and save.
+Updating preserves your saved settings, including the Menu button you chose in Alpha 2.5. To [customize controls](#customize-controls), open **Controls** in Player.
 
 | Player status | What to do |
 | --- | --- |
@@ -225,6 +238,6 @@ When available, choose **Settings → Report → Mark problem now**. Save the re
 
 ## About
 
-[**Petonexus**](https://github.com/petonexus) · [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source at a565ff7](https://github.com/petonexus/ds2-vr/commit/a565ff7cc79c8a1cdda7885ddb7c8d505e4c44da) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source at 9d2d83c](https://github.com/petonexus/ds2-vr/commit/9d2d83c10c39bd54f33b03dd00ed28c01899f21c) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
 
 You need your own copy of the game. No game files are included. See `LICENSE.txt`, `THIRD_PARTY.md` and `NOTICES.txt` in the Player ZIP. This independent fan project has no affiliation with Kojima Productions, Sony Interactive Entertainment or Nixxes.
