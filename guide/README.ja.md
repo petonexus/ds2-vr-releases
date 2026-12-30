@@ -14,18 +14,15 @@ Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無
 
 **ゲームパッド**向けの操作を追加するには、コミュニティの方による実装が必要です。実装に興味がある方は、[操作方法を提案](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md)し、[プルリクエストでコードをレビューに出してください](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support)。
 
-**[Alpha 3](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3)** · [PICO](#pico) · [Settings → Comfort → Arm reach for balance](#balance) · [Full vehicle visor](#vehicle-visor)
+**[Alpha 3.1](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3.1)** · [PICO](#pico) · [Settings → Comfort → Arm reach for balance](#balance) · [Full vehicle visor](#vehicle-visor)
 
-Alpha 3 は PICO による VR 解像度の向上、バランス用の腕キャリブレーション、および車両へのフルバイザー対応を追加します。
-
-> [!WARNING]
-> [Alpha 2.6](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.6) でカスタムレイアウトを使っていますか。そのレイアウトに依存しているなら、Alpha 2.6 に留まりましょう。Alpha 3 では保存時に有効なレイアウトがプロファイルに保持されます。Alpha 3 で入れ替えできるのは Menu と L3 または R3 のみです。 [操作のカスタマイズ](#操作のカスタマイズ)
+Alpha 3.1 では、Alpha 2.6 の 13 種類の操作を変更できる機能に、PICO、バランス用の腕キャリブレーション、車両のフルバイザーを組み合わせました。 カスタム設定は実際のヘッドセットでの検証が引き続き必要です。
 
 **Alpha 2.5** では、[Menu ボタンとスティックの押し込みを入れ替えられます](#menu-ボタンの変更)。初期設定は左コントローラーの Menu ボタンのままです。
 
 **Alpha 2.4** では、解像度やエフェクトの設定を維持したまま、テクスチャを再利用し、古い画像ビューを段階的に解放します。FPS カウンターを小さくして視野の中心に近づけました。同じフレームの繰り返しだけで、会話の選択肢を表示するための画面切り替えが起きたり、その表示が長引いたりすることはなくなりました。BT の群れの近くや高架道路で発生するカクつきは引き続き調査中です。 VR で[はしごの設置](#はしごの設置)に 2 つの新モードを使えます。初期設定は **Immersive** です。
 
-Alpha 3 では **VR Controller Compatibility** が既定で有効です。コントローラーの応答が止まった場合は、更新後にこの設定を確認してください。
+Alpha 3.1 では **VR Controller Compatibility** が既定で有効です。コントローラーの応答が止まった場合は、更新後にこの設定を確認してください。2.4、2.5、2.6 では、この設定が有効なときだけ `vr_controller_compatibility` を `fit.json` に記録していました。以前は無効にしていた場合、更新後にもう一度無効にする必要があるかもしれません。
 
 **Alpha 2.2** では、[装備ホイールのチュートリアル](#装備ホイールと武器の切り替え)を追加しました。左手首に目を向け、案内に沿ってアイテムの選び方や武器の切り替え方を試せます。
 
@@ -49,8 +46,8 @@ Alpha 3 では **VR Controller Compatibility** が既定で有効です。コン
 
 ## Player のダウンロード
 
-1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは **Alpha 3** 用です。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
-2. Alpha 3 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R48-e7e9974.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
+1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3.1) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは **Alpha 3.1** 用です。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
+2. Alpha 3.1 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R48-1de5609.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
 3. **Assets** から `SHA256SUMS.txt` をダウンロードし、Player の ZIP に対応する行と SHA-256 がすべて一致するか確認します。PowerShell では `PLAYER.zip` を実際のファイル名に置き換えてください。
 
 ```powershell
@@ -61,7 +58,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 
 ## 動作確認に使用した環境
 
-**Alpha 3** · 80% のテストには RTX 4080 SUPER と疑似ヘッドセットを使用しました。FSR テストはその GeForce で Radeon 選択を再現したものです。実機の Radeon ハードウェアと実ヘッドセットでの新しいジェスチャーは、まだ検証が必要です。ステレオの前に一時停止が起きることがあります。
+**Alpha 3 のテスト（Alpha 3.1 より前）** · 80% のテストには RTX 4080 SUPER と疑似ヘッドセットを使用しました。FSR テストはその GeForce で Radeon 選択を再現したものです。実機の Radeon ハードウェアと実ヘッドセットでの新しいジェスチャーは、まだ検証が必要です。ステレオの前に一時停止が起きることがあります。
 
 | 項目 | 初回の実機プレイ · R47 `aa9eb66` |
 | --- | --- |
@@ -87,9 +84,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 
 ## インストールと起動
 
-> **Alpha 2、2.1、2.2、2.3、2.4、2.5 から更新する場合**は、Alpha 3 の Player で[旧バージョンを削除](#削除と更新)してからインストールしてください。
->
-> Alpha 3 は Alpha 2 から Alpha 2.5 までのバージョンを認識します。Alpha 2.6 の DLL は認識しません。不明な DLL を上書きしないでください。 [削除と更新](#削除と更新)
+> **Alpha 2 から Alpha 3 までのバージョンから更新する場合**は、Alpha 3.1 の Player で[旧バージョンを削除](#削除と更新)してからインストールしてください。Alpha 2.6（`9d2d83c`）と Alpha 3（`e7e9974`）の公開版 DLL を認識します。不明な DLL を上書きしないでください。
 
 1. **セーブデータを保護します。** ゲームを終了し、Steam アカウントを確認して同期が終わるまで待ちます。「ドキュメント」内の `DEATH STRANDING 2 - ON THE BEACH` フォルダーを丸ごと安全な場所にコピーしてください。MOD は通常のセーブデータを使います。Player はインストール時と **Play now** から起動するたびにローカルのセーブデータをバックアップします。Steam Cloud のアカウントと同期状況は確認できません。
 2. **ゲームフォルダーの外に ZIP を展開します。** バージョンごとに新しいフォルダーを使い、`README.txt` を読んでください。Radeon の場合は、先に MOD なしでゲームを起動してグラフィック設定を作成します。ほかの MOD が `version.dll` を使っている場合は作業を中止してください。
@@ -162,11 +157,16 @@ VR パネルでは、コントローラーが切断されるとクリックが�
 
 ### 操作のカスタマイズ
 
-13 件のアクションの割り当て変更は [Alpha 2.6 · ガイド](https://github.com/petonexus/ds2-vr-releases/blob/b34d8b80f3d3c953db1e61d324e95224cc5bf5b5/guide/README.ja.md#操作のカスタマイズ) を参照してください。Alpha 3 で入れ替えできるのは Menu と L3 または R3 のみです。
+1. ゲームを終了し、Player で **Controls** を開きます。Touch コントローラーまたはそのエミュレーションを使う場合は **Meta Quest**（初期設定）を選びます。Index コントローラーなら、Pimax のヘッドセットでも **Valve Index**（試験対応）をお試しください。左のトラックパッドをしっかり押すとパネルが開きます。
+2. 変更したい操作を探し、同じ種類の入力を選びます。**Custom** と表示されます。選んだ入力を別の操作で使っている場合は、2 つの操作が入れ替わります。例えば、Quest の初期設定で **Confirm / pick up** に **Right B** を割り当てると、**Back / cancel** は **Right A** に移ります。スティックの押し込みと傾きは別々に設定できます。変更を確認し、**Save settings** を押してゲームを再起動します。割り当てはプロファイルごとに保存されます。
 
-Player は Alpha 2.6 に戻ったときに使えるよう、保存済みレイアウトを両方保持できます。すでに失くしたレイアウトを復元することはできません。バージョンを切り替える前に、プロファイルをバックアップしておきましょう。 [削除と更新](#削除と更新)
+保存前なら **Undo** で変更を取り消せます。初期設定に戻すには、PC で **Reset profile**、**Save settings** の順に押します。**Export JSON** と **Import JSON** で DS2 VR のプロファイルを 1 つずつ共有できます。
+
+ボタンが反応しない場合は、ゲームを終了して **Controls** を開きます。両方のコントローラーを使った前回の OpenXR セッションで利用できなかった入力が表示されます。Menu、Confirm、Back の代わりのボタンが提案されることもあります。システムが一部のボタンを専用に使っている場合があります。PS VR2 Sense 専用のプロファイルはありません。
 
 ### Menu ボタンの変更
+
+以下の手順は Quest の標準設定で使えます。割り当てを変更済みの場合は、[Controls](#操作のカスタマイズ) で Menu を変更してください。カスタム設定は `menu_button` より優先されます。
 
 Player で **Home → Headset and controllers → Menu button** を開きます。初期設定の **Left Menu** のほか、左スティックの押し込み（**L3**）または右スティックの押し込み（**R3**）を選べます。**Save settings** を押し、ゲームを再起動してください。ガイドとボタンのアイコンも設定に合わせて変わります。
 
@@ -215,7 +215,7 @@ Alpha 2 ではリアルタイムシーンで選択肢の見切れを検出する
 
 ## VR での FPS 表示
 
-Alpha 3 では、Player の **Picture → Show FPS in VR** またはヘッドセット内の **Settings → Frame stats → Show FPS in VR** をオンにします。初期設定はオフです。パネルを閉じて約 1 秒待ちます。一人称視点ではカウンターが頭の動きに追従し、照準の右上に表示されます。メニューでは非表示になり、プレイに戻ると計測をやり直します。
+Alpha 3.1 では、Player の **Picture → Show FPS in VR** またはヘッドセット内の **Settings → Frame stats → Show FPS in VR** をオンにします。初期設定はオフです。パネルを閉じて約 1 秒待ちます。一人称視点ではカウンターが頭の動きに追従し、照準の右上に表示されます。メニューでは非表示になり、プレイに戻ると計測をやり直します。
 
 | 表示 | 1 秒間に数えるもの |
 | --- | --- |
@@ -243,12 +243,10 @@ Alpha 3 では、Player の **Picture → Show FPS in VR** またはヘッドセ
 
 ゲームのメニューから終了し、ゲームと VR の両方が閉じるまで待ちます。新しい ZIP をゲームフォルダーの外に展開し、`DS2 VR Player.exe` を開きます。**Home** に表示されたフォルダーとバージョンを確認してください。
 
-> [!WARNING]
-> Alpha 3 は Alpha 2 から Alpha 2.5 までのバージョンを認識します。Alpha 2.6 の DLL は認識しません。不明な DLL を上書きしないでください。
->
-> [Alpha 2.6](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.6) でカスタムレイアウトを使っていますか。そのレイアウトに依存しているなら、Alpha 2.6 に留まりましょう。Alpha 3 では保存時に有効なレイアウトがプロファイルに保持されます。Alpha 3 で入れ替えできるのは Menu と L3 または R3 のみです。
+> [!IMPORTANT]
+> Alpha 3.1 の Player は、Alpha 2.6（`9d2d83c`）と Alpha 3（`e7e9974`）の公開版 DLL を旧バージョンとして認識します。以前から対応している古いビルドも認識します。**Previous version** と表示されたら **Remove** を押し、**Not installed** を確認してから **Install** を押してください。不明な DLL を上書きしないでください。
 
-バージョンを切り替える前に、ゲームと VR、両方の Player を閉じてください。セーブデータをバックアップしておきます。ファイル `%LOCALAPPDATA%\ds2vr\fit.json` がある場合は、別のフォルダにコピーしておきます。Alpha 2.6 の Player を開き、**Remove** をクリックして Alpha 2.6 MOD をアンインストールします。Alpha 2.6 に戻すときは、Alpha 3 の Player で **Remove** をクリックして Alpha 3 MOD をアンインストールします。両方の Player を閉じ、保存しておいたプロファイルに戻してください。
+更新前にゲーム、VR、すべての Player を終了します。セーブデータをバックアップし、`%LOCALAPPDATA%\ds2vr\fit.json` があれば別のフォルダーにコピーしてください。Alpha 3.1 の Player は、Alpha 2.6 の有効なコントローラー割り当てを保持して適用します。完全で有効なカスタム設定は、簡易的な Menu ボタン設定より優先されます。更新前に失われた設定は復元できません。
 
 | Player の表示 | 手順 |
 | --- | --- |
@@ -275,6 +273,6 @@ GPU のテストは 15 分ほどでできます。出力解像度の上限だけ
 
 ## このプロジェクトについて
 
-[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード e7e9974](https://github.com/petonexus/ds2-vr/commit/e7e99743551ddd48531e88775af17d37ce6b5bd0) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [Alpha 3.1 の MOD ソース](https://github.com/petonexus/ds2-vr/commit/1de5609b467fabaf272b844f8657906be6d14b29) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
 
 プレイにはゲーム本体が別途必要です。パッケージにゲームのファイルは含まれていません。Player の ZIP にある `LICENSE.txt`、`THIRD_PARTY.md`、`NOTICES.txt` をご覧ください。Kojima Productions、Sony Interactive Entertainment、Nixxes とは関係のない、独立したファンプロジェクトです。

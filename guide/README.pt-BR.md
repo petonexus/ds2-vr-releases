@@ -14,18 +14,15 @@ Mod gratuito e não oficial de *Death Stranding 2: On the Beach* para Windows no
 
 O suporte dedicado a **gamepad** depende de uma contribuição da comunidade. Quem quiser implementá-lo pode [propor um esquema de controles](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) e [enviar um pull request para avaliação](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).
 
-**[Alpha 3](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3)** · [PICO](#pico) · [Ajustes → Conforto → Braços e equilíbrio](#balance) · [Visor completo no veículo](#vehicle-visor)
+**[Alpha 3.1](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3.1)** · [PICO](#pico) · [Ajustes → Conforto → Braços e equilíbrio](#balance) · [Visor completo no veículo](#vehicle-visor)
 
-A Alpha 3 melhora a resolução em VR com PICO, adiciona a calibração de braços para o equilíbrio e traz o visor completo para os veículos.
-
-> [!WARNING]
-> Usa controles personalizados na versão [Alpha 2.6](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.6)? Fique na versão Alpha 2.6 se você depende desses layouts. A versão Alpha 3 mantém os layouts válidos no seu perfil ao salvar, mas só permite trocar Menu com L3 ou R3. [Personalizar controles](#personalizar-controles)
+A Alpha 3.1 reúne o remapeamento completo de 13 funções da Alpha 2.6 com PICO, a calibração de braços para o equilíbrio e o visor completo nos veículos. Os layouts personalizados ainda precisam de testes em um headset real.
 
 Na **Alpha 2.5**, você pode [trocar o botão Menu pelo clique de um dos analógicos](#como-trocar-o-botão-menu). O Menu do controle esquerdo continua como padrão.
 
 A **Alpha 2.4** reaproveita texturas e libera aos poucos os recursos de imagem que saíram de uso, mantendo a resolução e os efeitos escolhidos. O contador de FPS ficou menor e mais perto do centro. A repetição de um quadro, por si só, já não ativa nem prolonga o reenquadramento automático das opções de diálogo. As travadas perto dos enxames de EPs e nas estradas suspensas continuam em investigação. Experimente os dois novos modos de [posicionar a escada](#como-posicionar-a-escada) em VR. **Imersivo** continua como padrão.
 
-Na Alpha 3, a **Compatibilidade dos controles VR** fica ativada por padrão. Se seus controles pararem de responder, verifique essa configuração após a atualização.
+Na Alpha 3.1, a **Compatibilidade dos controles VR** fica ativada por padrão. Se seus controles pararem de responder, verifique essa configuração após a atualização. As versões 2.4, 2.5 e 2.6 só gravavam `vr_controller_compatibility` em `fit.json` quando a opção estava ativada. Se você a havia desativado, talvez precise desativá-la novamente após atualizar.
 
 A **Alpha 2.2** introduziu um [tutorial interativo da roda de equipamentos](#roda-de-equipamentos-e-troca-de-armas). Olhe para o pulso esquerdo para aprender a selecionar itens e trocar de arma.
 
@@ -47,8 +44,8 @@ A **Alpha 2** trouxe um [contador de FPS no visor](#fps-em-vr) e uma forma de [v
 
 ## Baixar o Player
 
-1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a **Alpha 3**. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
-2. Para a Alpha 3, em **Assets**, escolha **`DS2-VR-R48-e7e9974.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
+1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3.1). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a **Alpha 3.1**. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
+2. Para a Alpha 3.1, em **Assets**, escolha **`DS2-VR-R48-1de5609.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
 3. Baixe `SHA256SUMS.txt` em **Assets** e compare o SHA-256 completo na linha do ZIP do Player. No PowerShell, substitua `PLAYER.zip` pelo nome exato do arquivo baixado.
 
 ```powershell
@@ -59,7 +56,7 @@ O executável e a DLL da alpha não têm assinatura digital. Se o valor for dife
 
 ## Configuração testada
 
-**Alpha 3** · Os testes a 80% usaram uma RTX 4080 SUPER e um headset simulado. Os testes de FSR simularam a seleção de Radeon nessa GeForce. Hardware físico de Radeon e os novos gestos em um headset real ainda precisam de testes. Uma pausa antes do estéreo ainda pode ocorrer.
+**Testes da Alpha 3 (antes da Alpha 3.1)** · Os testes a 80% usaram uma RTX 4080 SUPER e um headset simulado. Os testes de FSR simularam a seleção de Radeon nessa GeForce. Hardware físico de Radeon e os novos gestos em um headset real ainda precisam de testes. Uma pausa antes do estéreo ainda pode ocorrer.
 
 | Componente | Primeira sessão no visor · R47 `aa9eb66` |
 | --- | --- |
@@ -85,9 +82,7 @@ No segundo teste, subimos para **Médio** apenas texturas e filtragem, nuvens e 
 
 ## Instalar e jogar
 
-> **Vai atualizar da Alpha 2, 2.1, 2.2, 2.3, 2.4 ou 2.5?** No Player da Alpha 3, [remova a versão anterior](#remover-ou-atualizar) antes de instalar a nova.
->
-> A Alpha 3 reconhece as versões da Alpha 2 até a Alpha 2.5. Ela não reconhece a DLL da Alpha 2.6. Nunca sobrescreva uma DLL desconhecida. [Remover ou atualizar](#remover-ou-atualizar)
+> **Vai atualizar da Alpha 2 até a Alpha 3?** No Player da Alpha 3.1, [remova a versão anterior](#remover-ou-atualizar) antes de instalar a nova. Ele reconhece as DLLs públicas da Alpha 2.6 (`9d2d83c`) e da Alpha 3 (`e7e9974`). Nunca sobrescreva uma DLL desconhecida.
 
 1. **Proteja seu progresso.** Feche o jogo, confira a conta no Steam e espere a sincronização. Guarde uma cópia da pasta inteira `Documentos\DEATH STRANDING 2 - ON THE BEACH` em outro local seguro. O Player usa os saves normais. Ele também faz uma cópia local ao instalar e antes de cada **Jogar agora**. Ele não confere a conta nem a sincronização do Steam Cloud.
 2. **Extraia o ZIP fora da pasta do jogo.** Leia `LEIA-ME.txt`. Use uma pasta nova para cada versão. Em uma Radeon, abra primeiro o jogo sem o mod para criar as opções gráficas. Se outro mod já usa `version.dll`, pare antes de instalar.
@@ -158,11 +153,16 @@ O painel de VR cancela um clique se o controle desconectar. Solte o gatilho ante
 
 ### Personalizar controles
 
-Para remapear 13 ações, veja o [Alpha 2.6 · Guia](https://github.com/petonexus/ds2-vr-releases/blob/b34d8b80f3d3c953db1e61d324e95224cc5bf5b5/guide/README.pt-BR.md#personalizar-controles). A Alpha 3 só pode trocar o Menu com L3 ou R3.
+1. Feche o jogo. No Player, abra **Controles**. Escolha **Meta Quest** (padrão) se o sistema usa ou emula controles Touch. Com controles Index, mesmo em um visor Pimax, experimente **Valve Index** (experimental). Pressione o trackpad esquerdo com firmeza para abrir o painel.
+2. Encontre a função e escolha uma entrada do mesmo tipo. O perfil passa a **Personalizado**. Se outra função já usa essa entrada, as duas trocam de lugar. No padrão do Quest, escolher **B direito** para **Confirmar / pegar** move **Voltar / cancelar** para **A direito**. O clique de cada analógico é independente do movimento. Confira as trocas, clique em **Salvar ajustes** e reabra o jogo. Cada perfil guarda suas próprias escolhas.
 
-O Player pode manter os dois layouts salvos para o seu retorno à versão Alpha 2.6. Ele não consegue recuperar layouts que já foram perdidos. Faça um backup do seu perfil antes de trocar de versão. [Remover ou atualizar](#remover-ou-atualizar)
+Antes de salvar, você pode usar **Desfazer** para reverter a última troca. Para recuperar o padrão no PC, clique em **Restaurar perfil** e **Salvar ajustes**. Com **Exportar JSON** e **Importar JSON**, você pode compartilhar um perfil do DS2 VR por vez.
+
+Se um botão falhar, feche o jogo e abra **Controles**. O Player indica as entradas indisponíveis na última sessão do OpenXR com os dois controles e pode sugerir uma alternativa para Menu, Confirmar ou Voltar. O sistema ainda pode reservar um botão. Não há perfil específico para o PS VR2 Sense.
 
 ### Como trocar o botão Menu
+
+Este atalho vale para o perfil padrão do Quest. Se você personalizou o perfil, altere o Menu em [Controles](#personalizar-controles). O mapeamento personalizado tem prioridade sobre `menu_button`.
 
 No Player, abra **Início → Visor e controles → Botão Menu**. Mantenha **Menu esquerdo** ou escolha o clique no analógico esquerdo (**L3**) ou direito (**R3**). Clique em **Salvar ajustes** e reabra o jogo. O Guia e os ícones dos botões acompanham a escolha.
 
@@ -211,7 +211,7 @@ Quando conseguir ler o texto, mova o analógico dessa mão. Solte o analógico e
 
 ## FPS em VR
 
-Na Alpha 3, ative **Imagem → Mostrar FPS em VR** no Player ou **Ajustes → Desempenho → Mostrar FPS em VR** no visor. O contador começa desligado. Feche o painel e aguarde cerca de um segundo. Em primeira pessoa, o contador acompanha a cabeça e fica acima e à direita da mira. Ele fica oculto nos menus e começa uma nova medição quando você volta.
+Na Alpha 3.1, ative **Imagem → Mostrar FPS em VR** no Player ou **Ajustes → Desempenho → Mostrar FPS em VR** no visor. O contador começa desligado. Feche o painel e aguarde cerca de um segundo. Em primeira pessoa, o contador acompanha a cabeça e fica acima e à direita da mira. Ele fica oculto nos menus e começa uma nova medição quando você volta.
 
 | Leitura | O que conta a cada segundo |
 | --- | --- |
@@ -239,12 +239,10 @@ O valor em **Hz** indica a frequência informada pelo OpenXR. Leia as colunas se
 
 Saia pelo menu e espere o jogo e o VR fecharem. Extraia o novo ZIP fora da pasta do jogo e abra `DS2 VR Player.exe`. Confira a pasta e a versão exibidas em **Início**.
 
-> [!WARNING]
-> A Alpha 3 reconhece as versões da Alpha 2 até a Alpha 2.5. Ela não reconhece a DLL da Alpha 2.6. Nunca sobrescreva uma DLL desconhecida.
->
-> Usa controles personalizados na versão [Alpha 2.6](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.6)? Fique na versão Alpha 2.6 se você depende desses layouts. A versão Alpha 3 mantém os layouts válidos no seu perfil ao salvar, mas só permite trocar Menu com L3 ou R3.
+> [!IMPORTANT]
+> O Player da Alpha 3.1 reconhece as DLLs públicas da Alpha 2.6 (`9d2d83c`) e da Alpha 3 (`e7e9974`) como versões anteriores, além das versões mais antigas já reconhecidas. Em **Previous version**, clique em **Remove**, aguarde **Not installed** e depois clique em **Install**. Nunca sobrescreva uma DLL desconhecida.
 
-Antes de trocar de versão, feche o jogo, o VR e os dois Players. Faça backup dos seus saves. Se `%LOCALAPPDATA%\ds2vr\fit.json` existir, copie-o para uma pasta separada. Remova a Alpha 2.6 com o Player próprio. Para voltar à Alpha 2.6, remova a Alpha 3 com o Player próprio e restaure o perfil salvo com os dois Players fechados.
+Antes de atualizar, feche o jogo, o VR e todos os Players. Faça backup dos saves e, se `%LOCALAPPDATA%\ds2vr\fit.json` existir, copie-o para uma pasta separada. O Player da Alpha 3.1 preserva e aplica os mapas de controles válidos da Alpha 2.6. Um mapa personalizado completo e válido tem prioridade sobre a escolha simples do botão Menu. Ele não consegue recuperar um layout perdido antes desta atualização.
 
 | O que aparece no Player | O que fazer |
 | --- | --- |
@@ -271,6 +269,6 @@ Quando possível, use **Ajustes → Relatório → Marcar problema agora**. Salv
 
 ## Sobre
 
-[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod em e7e9974](https://github.com/petonexus/ds2-vr/commit/e7e99743551ddd48531e88775af17d37ce6b5bd0) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod da Alpha 3.1](https://github.com/petonexus/ds2-vr/commit/1de5609b467fabaf272b844f8657906be6d14b29) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
 
 É preciso ter o jogo. O pacote não distribui arquivos do jogo. Consulte `LICENSE.txt`, `THIRD_PARTY.md` e `NOTICES.txt` no ZIP do Player. O projeto é independente de Kojima Productions, Sony Interactive Entertainment e Nixxes.
