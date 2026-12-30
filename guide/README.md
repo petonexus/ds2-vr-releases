@@ -4,7 +4,7 @@
 
 [← Quick start](../README.md)
 
-[Releases](https://github.com/petonexus/ds2-vr-releases/releases) · [Install](#install-and-play) · [Ultra Performance](#ultra-performance) · [Controls](#controls) · [FPS](#fps-in-vr) · [Known issues](#known-issues) · [Remove or update](#remove-or-update)
+[Releases](https://github.com/petonexus/ds2-vr-releases/releases) · [Install](#install-and-play) · [Ultra Performance](#ultra-performance) · [PICO](#pico) · [Controls](#controls) · [FPS](#fps-in-vr) · [Known issues](#known-issues) · [Remove or update](#remove-or-update)
 
 A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Windows. Walk in first person, handle cargo with tracked controllers and open the map in VR.
 
@@ -14,13 +14,18 @@ A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Win
 
 Dedicated **gamepad** support would need to come from the community. To contribute, [propose a control scheme](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) and [submit a pull request for review](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).
 
-**Alpha 2.6** lets you [remap buttons, triggers, grips and sticks](#customize-controls) in Player. The new layouts still need headset testing.
+**[Alpha 3](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3)** · [PICO](#pico) · [Settings → Comfort → Arm reach for balance](#balance) · [Full vehicle visor](#vehicle-visor)
+
+Alpha 3 improves VR resolution with PICO, adds arm calibration for balance and brings the full visor to vehicles.
+
+> [!WARNING]
+> Using custom controls in [Alpha 2.6](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.6)? Stay on Alpha 2.6 to keep using those layouts. Saving settings in Alpha 3 removes both custom layouts from your profile. [Customize controls](#customize-controls)
 
 **Alpha 2.5** lets you [swap Menu with a stick click](#change-the-menu-button). The left controller’s Menu button stays the default.
 
 **Alpha 2.4** reuses textures and releases old image views gradually without changing your resolution or effects. The FPS counter is smaller and closer to the center. A repeated frame alone can no longer trigger or prolong automatic framing of dialogue choices. Stutters near BT swarms and on elevated roads are still under investigation. Try two new [ladder placement modes](#placing-a-ladder) in VR. **Immersive** stays on by default.
 
-**Alpha 2.3** introduced [VR Controller Compatibility](#controls). Try it if the main menu ignores your VR controllers even when they vibrate. It’s off by default.
+In Alpha 3, **VR Controller Compatibility** is on by default. If your controllers stop responding, check this setting after updating.
 
 **Alpha 2.2** introduced an interactive [equipment wheel tutorial](#equipment-wheel-and-weapons). Look at your left wrist to learn how to choose an item and switch weapons.
 
@@ -42,8 +47,8 @@ Dedicated **gamepad** support would need to come from the community. To contribu
 
 ## Get the Player
 
-1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.6). Check the **Pre-release** notes for your game version. This guide covers **Alpha 2.6**. If you have Alpha 1, follow its `README.txt`. Only download a build when its Player ZIP is listed.
-2. For Alpha 2.6, under **Assets**, choose **`DS2-VR-R47-9d2d83c.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
+1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3). Check the **Pre-release** notes for your game version. This guide covers **Alpha 3**. If you have Alpha 1, follow its `README.txt`. Only download a build when its Player ZIP is listed.
+2. For Alpha 3, under **Assets**, choose **`DS2-VR-R48-b1d6d7f.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
 3. Download `SHA256SUMS.txt` under **Assets** and compare the full SHA-256 on the line for your Player ZIP. In PowerShell, replace `PLAYER.zip` with the exact name of the downloaded file.
 
 ```powershell
@@ -53,6 +58,8 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 The alpha executable and DLL are unsigned. If the hash differs or Windows blocks a file, stop and report the warning. Keep your system protections enabled.
 
 ## Tested setup
+
+**Alpha 3** · Tests at 80% used an RTX 4080 SUPER and a simulated headset. The FSR tests simulated Radeon selection on that GeForce. Physical Radeon hardware and the new gestures in a real headset still need testing. A pause before stereo can still occur.
 
 | Component | First headset session · R47 `aa9eb66` |
 | --- | --- |
@@ -78,7 +85,9 @@ In the second run, we raised only textures and filtering, clouds and volumetric 
 
 ## Install and play
 
-> **Updating from Alpha 2, 2.1, 2.2, 2.3, 2.4 or 2.5?** [Remove the previous version](#remove-or-update) with the Alpha 2.6 Player before installing.
+> **Updating from Alpha 2, 2.1, 2.2, 2.3, 2.4 or 2.5?** [Remove the previous version](#remove-or-update) with the Alpha 3 Player before installing.
+>
+> Alpha 3 recognizes versions from Alpha 2 through Alpha 2.5. It does not recognize the Alpha 2.6 DLL. Never overwrite an unknown DLL. [Remove or update](#remove-or-update)
 
 1. **Protect your progress.** Close the game. Check the Steam account and wait for sync. Copy the entire `Documents\DEATH STRANDING 2 - ON THE BEACH` folder to a safe location. The Player uses your normal saves. It also backs up local saves on install and before each launch through **Play now**. It cannot verify your Steam Cloud account or sync status.
 2. **Extract outside the game folder.** Read `README.txt`. Use a fresh folder for each build. If you use a Radeon, first run the regular game without the mod to create its graphics settings. If another mod provides `version.dll`, stop before installing.
@@ -94,6 +103,14 @@ On first launch, the Player uses Brazilian Portuguese if the Windows display lan
 With the game closed, open **Picture → Ultra Performance**. Any supported card can use this profile. If you have no saved profile and the Player detects up to 12 GB of dedicated VRAM, it selects Ultra Performance automatically. This includes experimental Radeon support. Playability on a 12 GB card still needs testing.
 
 The starting settings are **Light** (up to 1280 × 1440 per eye), **80%** scale, **Native Framegen** and **Balanced** on GeForce or AMD FSR on Radeon. Game graphics start at **Low** for VR. The mod leaves your regular game's saved graphics unchanged.
+
+### PICO
+
+If PICO already gives you stereo, keep it in the game menu. Choose the VR scale in Player. With PICO Quality active, dynamic resolution off and the game's frame generation off, the mod asks the game to disable PICO upscaling when setting the VR resolution. The menu may still list PICO for antialiasing.
+
+Check the active scale under **Settings → Frame stats** in VR. If the game keeps smaller textures, GeForce with DLSS may temporarily limit the scale to 60%. Your saved choice stays the same. On Radeon, experimental FSR needs full-size input. If the game keeps rendering at a reduced resolution, the picture stays flat.
+
+With the game closed, choose **Picture → Intermediate** to try a mix of quality settings. This preset uses 100% scale on GeForce and 80% on Radeon. Set your headset to 90 Hz for a target of 30 stereo pairs per second.
 
 ### Fine-tune the picture
 
@@ -139,22 +156,29 @@ Ultra Performance starts with a 72 Hz preference and enables **Economy** for bot
 
 ### Customize controls
 
-1. Close the game. In Player, open **Controls**. Choose **Meta Quest** (default) for Touch or Touch emulation. With Index controllers, even on a Pimax headset, try **Valve Index** (experimental). Press the left trackpad firmly to open the panel.
-2. Find an action and choose an input of the same type. The layout changes to **Custom**. If another action uses that input, the two swap. On a stock Quest layout, assigning **Right B** to **Confirm / pick up** moves **Back / cancel** to **Right A**. Stick clicks and movement are separate. Review the changes, click **Save settings** and restart the game. Each profile keeps its own layout.
-
-Before saving, you can use **Undo** to reverse the last change. To restore the defaults on your PC, choose **Reset profile** and **Save settings**. **Export JSON** and **Import JSON** let you share one DS2 VR layout at a time.
-
-If a button fails, close the game and check **Controls**. Player flags inputs unavailable in the last OpenXR session with both controllers. It may suggest a replacement for Menu, Confirm or Back. The system may still reserve a button. PS VR2 Sense has no dedicated preset.
+To remap 13 actions, see the [Alpha 2.6 · Guide](https://github.com/petonexus/ds2-vr-releases/blob/b34d8b80f3d3c953db1e61d324e95224cc5bf5b5/guide/README.md#customize-controls). Alpha 3 can only swap Menu with L3 or R3. [Remove or update](#remove-or-update)
 
 ### Change the Menu button
-
-Use this shortcut for the standard Quest layout. For a custom layout, change Menu in [Controls](#customize-controls). Custom mappings take priority over `menu_button`.
 
 In Player, go to **Home → Headset and controllers → Menu button**. Keep **Left Menu** or choose the left stick click (**L3**) or the right stick click (**R3**). Click **Save settings** and restart the game. The guide and button prompts follow your selection.
 
 Choosing L3 moves sprint to the original Menu button. Choosing R3 moves jump there. To take a vehicle apart, press and hold the original Menu button and the other stick together. If your headset reserves Menu, that shortcut is unavailable. You can still swing both arms to sprint and raise them to jump.
 
 Player saves `menu_button` in `%LOCALAPPDATA%\ds2vr\fit.json` (`0` for Menu, `1` for L3, `2` for R3). If OpenXR doesn’t report the chosen click, switch back to **Left Menu** in Player.
+
+<a name="balance"></a>
+
+### Arm reach for balance
+
+In VR, open **Settings → Comfort → Arm reach for balance** and select **Measure**. Face forward, release both grips and triggers, and spread your arms comfortably to the sides for one second. The mod measures each side separately.
+
+To steady yourself, spread both arms with your hands open while moving or when the balance warning appears. Each arm needs to reach 60% of its measurement (at least 36 cm). You can then bend your elbows and hold at 50% (at least 31 cm). Without calibration the thresholds are 45 cm and 38 cm per arm.
+
+<a name="vehicle-visor"></a>
+
+### Full vehicle visor
+
+In a vehicle, hold the left Grip next to your left ear. Look at a target and tap X when you can place a marker. To get off, release the Grip or lower your hand, then release X and press it again. Turn off **Full vehicle visor** for the compact compass.
 
 ### Placing a ladder
 
@@ -183,7 +207,7 @@ Once the text is readable, move the stick on that side. Let it return to center,
 
 ## FPS in VR
 
-In Alpha 2.6, enable **Picture → Show FPS in VR** in Player or **Settings → Frame stats → Show FPS in VR** in the headset. It starts off. Close the panel and wait about a second. In first person, the counter follows your head and sits above and to the right of the aiming point. It hides in menus and starts a new reading when you return.
+In Alpha 3, enable **Picture → Show FPS in VR** in Player or **Settings → Frame stats → Show FPS in VR** in the headset. It starts off. Close the panel and wait about a second. In first person, the counter follows your head and sits above and to the right of the aiming point. It hides in menus and starts a new reading when you return.
 
 | Reading | What it measures each second |
 | --- | --- |
@@ -192,6 +216,8 @@ In Alpha 2.6, enable **Picture → Show FPS in VR** in Player or **Settings → 
 | Submitted | Stereo frames sent to OpenXR, including repeats. |
 
 The **Hz** label shows the refresh rate reported by OpenXR. Read the three columns separately. A generated frame can already use the latest original, so adding the first two counts can overstate the rate. With OFXR, **Generated** shows `--`. Press **F6** to check the external layer. Record an unavailable reading as `--` and a measured zero as `0`.
+
+**Peak** shows the longest gap OpenXR predicted between new stereo pairs over the last five readings. A single 125 ms gap can reveal a brief hitch even after the average recovers.
 
 ## Known issues
 
@@ -209,9 +235,12 @@ The **Hz** label shows the refresh rate reported by OpenXR. Read the three colum
 
 Exit through the game menu. Wait for the game and VR to close. Extract the new ZIP outside the game and open `DS2 VR Player.exe`. Check the folder and the build shown on **Home**.
 
-> The Alpha 2.6 Player recognizes [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2), [Alpha 2.1 (`cc4c1e4`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1), [Alpha 2.2 (`28da782`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2), [Alpha 2.3 (`ee74ae8`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3), [Alpha 2.4 (`4ba4ac5`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.4) and [Alpha 2.5 (`a565ff7`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.5). It also recognizes the controls preview (`2a88867`), the Alpha 2 preview (`35e6e73`) and the earlier Alpha 2.4 candidate (`e9c15dd`). When you see **Previous version**, choose **Remove** and confirm. Wait for **Not installed**, then choose **Install**.
+> [!WARNING]
+> Alpha 3 recognizes versions from Alpha 2 through Alpha 2.5. It does not recognize the Alpha 2.6 DLL. Never overwrite an unknown DLL.
+>
+> Using custom controls in [Alpha 2.6](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.6)? Stay on Alpha 2.6 to keep using those layouts. Saving settings in Alpha 3 removes both custom layouts from your profile.
 
-Updating preserves your saved settings, including the Menu button you chose in Alpha 2.5. To [customize controls](#customize-controls), open **Controls** in Player.
+Before switching versions, close the game, VR and both Players. Back up your saves. If `%LOCALAPPDATA%\ds2vr\fit.json` exists, copy it to a separate folder. Remove Alpha 2.6 with its own Player. To return to Alpha 2.6, remove Alpha 3 with its own Player and restore the saved profile with both Players closed.
 
 | Player status | What to do |
 | --- | --- |
@@ -238,6 +267,6 @@ When available, choose **Settings → Report → Mark problem now**. Save the re
 
 ## About
 
-[**Petonexus**](https://github.com/petonexus) · [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source at 9d2d83c](https://github.com/petonexus/ds2-vr/commit/9d2d83c10c39bd54f33b03dd00ed28c01899f21c) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source at b1d6d7f](https://github.com/petonexus/ds2-vr/commit/b1d6d7f6b918b92b676016f6cdbdab09778327ea) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
 
 You need your own copy of the game. No game files are included. See `LICENSE.txt`, `THIRD_PARTY.md` and `NOTICES.txt` in the Player ZIP. This independent fan project has no affiliation with Kojima Productions, Sony Interactive Entertainment or Nixxes.
