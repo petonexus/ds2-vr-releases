@@ -39,7 +39,7 @@
 ## 下载 Player
 
 1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 **Alpha 2.4**。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
-2. 在 Alpha 2.4 的 **Assets** 下选择 **`DS2-VR-R47-2bde015.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
+2. 在 Alpha 2.4 的 **Assets** 下选择 **`DS2-VR-R47-4ba4ac5.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
 3. 从 **Assets** 下载 `SHA256SUMS.txt`，找到与 Player 压缩包同名的那一行，核对完整的 SHA-256 校验值。在 PowerShell 中，把 `PLAYER.zip` 换成实际下载的文件名。
 
 ```powershell
@@ -217,6 +217,6 @@ Player 只会删除经过验证的 `version.dll`。确认卸载时，它会再�
 
 ## 关于项目
 
-[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 2bde015](https://github.com/petonexus/ds2-vr/commit/2bde015f7455ae8d07ec52375b0ae4023107b5f3) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 4ba4ac5](https://github.com/petonexus/ds2-vr/commit/4ba4ac5c627135d670b128dfd5abf9b48556d2ec) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
 
 你需要拥有游戏本体。安装包不包含游戏文件。请查看 Player ZIP 内的 `LICENSE.txt`、`THIRD_PARTY.md` 和 `NOTICES.txt`。这是独立的玩家项目，与 Kojima Productions、Sony Interactive Entertainment 或 Nixxes 没有关联。

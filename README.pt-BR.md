@@ -37,7 +37,7 @@ A **Alpha 2** trouxe um [contador de FPS no visor](#fps-em-vr) e uma forma de [v
 ## Baixar o Player
 
 1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a **Alpha 2.4**. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
-2. Para a Alpha 2.4, em **Assets**, escolha **`DS2-VR-R47-2bde015.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
+2. Para a Alpha 2.4, em **Assets**, escolha **`DS2-VR-R47-4ba4ac5.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
 3. Baixe `SHA256SUMS.txt` em **Assets** e compare o SHA-256 completo na linha do ZIP do Player. No PowerShell, substitua `PLAYER.zip` pelo nome exato do arquivo baixado.
 
 ```powershell
@@ -213,6 +213,6 @@ Quando possível, use **Ajustes → Relatório → Marcar problema agora**. Salv
 
 ## Sobre
 
-[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod em 2bde015](https://github.com/petonexus/ds2-vr/commit/2bde015f7455ae8d07ec52375b0ae4023107b5f3) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod em 4ba4ac5](https://github.com/petonexus/ds2-vr/commit/4ba4ac5c627135d670b128dfd5abf9b48556d2ec) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
 
 É preciso ter o jogo. O pacote não distribui arquivos do jogo. Consulte `LICENSE.txt`, `THIRD_PARTY.md` e `NOTICES.txt` no ZIP do Player. O projeto é independente de Kojima Productions, Sony Interactive Entertainment e Nixxes.

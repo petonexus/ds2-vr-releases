@@ -39,7 +39,7 @@ La **Alpha 2.2** introdujo un [tutorial interactivo de la rueda de equipo](#rued
 ## Descargar Player
 
 1. Abre [Releases](https://github.com/petonexus/ds2-vr-releases/releases) y comprueba en las notas de la **Pre-release** que tu versión del juego sea compatible. Esta guía corresponde a la **Alpha 2.4**. Para la Alpha 1, sigue el `README.txt` de ese paquete. Descarga la versión solo cuando aparezca el ZIP de Player.
-2. Para la Alpha 2.4, busca **`DS2-VR-R47-2bde015.zip`** en **Assets**. Contiene `DS2 VR Player.exe`. El ZIP que termina en `-Source.zip` incluye el código del mod. Los archivos **Source code** que GitHub genera aquí solo contienen la documentación de las versiones.
+2. Para la Alpha 2.4, busca **`DS2-VR-R47-4ba4ac5.zip`** en **Assets**. Contiene `DS2 VR Player.exe`. El ZIP que termina en `-Source.zip` incluye el código del mod. Los archivos **Source code** que GitHub genera aquí solo contienen la documentación de las versiones.
 3. Descarga `SHA256SUMS.txt` de **Assets**. Compara el SHA-256 completo con la línea correspondiente al ZIP de Player. En PowerShell, sustituye `PLAYER.zip` por el nombre exacto del archivo descargado.
 
 ```powershell
@@ -217,6 +217,6 @@ Si está disponible, usa **Settings → Report → Mark problem now**. Guarda el
 
 ## Acerca del proyecto
 
-[**Petonexus**](https://github.com/petonexus) · [Descripción del proyecto](https://github.com/petonexus/ds2-vr/blob/main/README.es.md) · [Código del mod en 2bde015](https://github.com/petonexus/ds2-vr/commit/2bde015f7455ae8d07ec52375b0ae4023107b5f3) · [Licencia del juego](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Descripción del proyecto](https://github.com/petonexus/ds2-vr/blob/main/README.es.md) · [Código del mod en 4ba4ac5](https://github.com/petonexus/ds2-vr/commit/4ba4ac5c627135d670b128dfd5abf9b48556d2ec) · [Licencia del juego](https://store.steampowered.com/eula/3280350_eula_0)
 
 Necesitas tu propia copia del juego. El paquete no incluye archivos del juego. Consulta `LICENSE.txt`, `THIRD_PARTY.md` y `NOTICES.txt` en el ZIP de Player. Es un proyecto independiente de aficionados sin afiliación con Kojima Productions, Sony Interactive Entertainment ni Nixxes.
