@@ -12,6 +12,8 @@
 
 **传统游戏手柄**的专门支持需要社区成员来实现。如果你愿意参与开发，欢迎先[提出操作方案](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md)，再[通过拉取请求提交代码供审核](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support)。
 
+**Alpha 2.4** 会复用纹理并逐步释放旧的图像视图，保留你选择的分辨率和特效。帧率计数器变小了，位置也更靠近视野中心。仅仅重复显示同一帧不会再触发或延长对话选项的自动取景。我们仍在排查靠近 BT 群和经过高架路段时出现的卡顿。
+
 **Alpha 2.3** 新增了 [VR Controller Compatibility](#操作指南) 选项。如果 VR 控制器有振动，但主菜单没有反应，可以试试这个选项。默认关闭。
 
 **Alpha 2.2** 加入了[装备轮盘互动教程](#装备轮盘与武器切换)。看向左手腕，跟着提示学习选择物品和切换武器。
@@ -36,8 +38,8 @@
 
 ## 下载 Player
 
-1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 **Alpha 2.3**。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
-2. 在 Alpha 2.3 的 **Assets** 下选择 **`DS2-VR-R47-ee74ae8.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
+1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 **Alpha 2.4**。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
+2. 在 Alpha 2.4 的 **Assets** 下选择 **`DS2-VR-R47-e9c15dd.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
 3. 从 **Assets** 下载 `SHA256SUMS.txt`，找到与 Player 压缩包同名的那一行，核对完整的 SHA-256 校验值。在 PowerShell 中，把 `PLAYER.zip` 换成实际下载的文件名。
 
 ```powershell
@@ -72,7 +74,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 
 ## 安装与启动
 
-> **正在使用 Alpha 2、2.1 或 2.2？** 请先用 Alpha 2.3 的 Player [卸载旧版](#卸载或更新)，再安装新版。
+> **正在使用 Alpha 2、2.1、2.2 或 2.3？** 请先用 Alpha 2.4 的 Player [卸载旧版](#卸载或更新)，再安装新版。
 
 1. **保护游戏进度。** 关闭游戏，核对 Steam 账号，等待同步完成。把“文档”中的整个 `DEATH STRANDING 2 - ON THE BEACH` 文件夹复制到安全位置。模组使用你平时的存档。Player 会在安装时以及每次通过 **Play now** 启动前备份本地存档。它无法核实 Steam 云存档（Steam Cloud）所用的账号或同步状态。
 2. **把 ZIP 解压到游戏目录之外。** 每个版本使用单独的文件夹，并阅读 `README.txt`。如果使用 Radeon，请先在不加载模组的情况下运行一次游戏，让它创建图形设置。如果其他模组已在使用 `version.dll`，请停止安装。
@@ -152,7 +154,7 @@ Ultra Performance 初始偏好为 72 Hz，同时为 72 Hz 和 80 Hz 开启 **Eco
 
 ## 帧率显示
 
-在 Alpha 2 中，打开 Player 的 **Picture → Show FPS in VR**，或在头显中启用 **Settings → Frame stats → Show FPS in VR**。此功能默认关闭。关闭面板并等待约一秒。在第一人称视角下，计数器会跟随头部移动，保持在视野右上角。进入菜单后它会隐藏，返回游戏时重新计数。
+在 Alpha 2.4 中，打开 Player 的 **Picture → Show FPS in VR**，或在头显中启用 **Settings → Frame stats → Show FPS in VR**。此功能默认关闭。关闭面板并等待约一秒。在第一人称视角下，计数器会跟随头部移动，显示在准星右上方。进入菜单后它会隐藏，返回游戏时重新计数。
 
 | 指标 | 每秒统计的内容 |
 | --- | --- |
@@ -178,7 +180,7 @@ Ultra Performance 初始偏好为 72 Hz，同时为 72 Hz 和 80 Hz 开启 **Eco
 
 从游戏菜单退出，等待游戏和 VR 都关闭。把新 ZIP 解压到游戏目录之外，打开 `DS2 VR Player.exe`。核对 **Home** 页显示的文件夹和版本。
 
-> Alpha 2.3 的 Player 可以识别 [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)、[Alpha 2.1（`cc4c1e4`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1) 和 [Alpha 2.2（`28da782`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2)。看到 **Previous version** 时，点击 **Remove** 并确认。等状态变为 **Not installed** 后，点击 **Install**。
+> Alpha 2.4 的 Player 可以识别 [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)、[Alpha 2.1（`cc4c1e4`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1)、[Alpha 2.2（`28da782`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2)、[Alpha 2.3（`ee74ae8`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3) 和预览版（`35e6e73`）。看到 **Previous version** 时，点击 **Remove** 并确认。等状态变为 **Not installed** 后，点击 **Install**。
 
 更新时会保留已有配置。更新后要试用新设置，请启用 **Picture → Ultra Performance** 并保存。
 
@@ -207,6 +209,6 @@ Player 只会删除经过验证的 `version.dll`。确认卸载时，它会再�
 
 ## 关于项目
 
-[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 ee74ae8](https://github.com/petonexus/ds2-vr/commit/ee74ae82969d7eba35d8bb3b863730734564a957) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [模组源代码 e9c15dd](https://github.com/petonexus/ds2-vr/commit/e9c15dd66f9c89d291f646a46601470445d3aed9) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
 
 你需要拥有游戏本体。安装包不包含游戏文件。请查看 Player ZIP 内的 `LICENSE.txt`、`THIRD_PARTY.md` 和 `NOTICES.txt`。这是独立的玩家项目，与 Kojima Productions、Sony Interactive Entertainment 或 Nixxes 没有关联。
