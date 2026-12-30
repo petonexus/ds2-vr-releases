@@ -12,7 +12,7 @@ Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無
 
 **ゲームパッド**向けの操作を追加するには、コミュニティの方による実装が必要です。実装に興味がある方は、[操作方法を提案](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md)し、[プルリクエストでコードをレビューに出してください](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support)。
 
-**Alpha 2.4** では、解像度やエフェクトの設定を維持したまま、テクスチャを再利用し、古い画像ビューを段階的に解放します。FPS カウンターを小さくして視野の中心に近づけました。同じフレームの繰り返しだけで、会話の選択肢を表示するための画面切り替えが起きたり、その表示が長引いたりすることはなくなりました。BT の群れの近くや高架道路で発生するカクつきは引き続き調査中です。
+**Alpha 2.4** では、解像度やエフェクトの設定を維持したまま、テクスチャを再利用し、古い画像ビューを段階的に解放します。FPS カウンターを小さくして視野の中心に近づけました。同じフレームの繰り返しだけで、会話の選択肢を表示するための画面切り替えが起きたり、その表示が長引いたりすることはなくなりました。BT の群れの近くや高架道路で発生するカクつきは引き続き調査中です。 VR で[はしごの設置](#はしごの設置)に 2 つの新モードを使えます。初期設定は **Immersive** です。
 
 **Alpha 2.3** では、[VR Controller Compatibility](#操作方法) を追加しました。VR コントローラーが振動してもメインメニューを操作できないときにお試しください。初期設定はオフです。
 
@@ -39,7 +39,7 @@ Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無
 ## Player のダウンロード
 
 1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは **Alpha 2.4** 用です。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
-2. Alpha 2.4 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R47-e9c15dd.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
+2. Alpha 2.4 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R47-2bde015.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
 3. **Assets** から `SHA256SUMS.txt` をダウンロードし、Player の ZIP に対応する行と SHA-256 がすべて一致するか確認します。PowerShell では `PLAYER.zip` を実際のファイル名に置き換えてください。
 
 ```powershell
@@ -135,6 +135,14 @@ Ultra Performance は初期状態で 72 Hz を希望値とし、72 Hz と 80 Hz 
 | スティックでロープやはしごを登る | **Settings → Comfort** で **Ropes and ladders by hand** をオフにします。**Two hands on ledges** は段差の縁につかまって体を引き上げる動作だけに影響します。 |
 | ジェスチャーを調べる | Player の **How to play** を開き、ボタン名や動作で検索します。 |
 
+### はしごの設置
+
+**Settings → Experimental → Ladder placement**
+
+**Immersive** では、従来のジェスチャーとトリガーを使えます。**Stabilized** では右コントローラーで狙い、手首をひねってもはしごが傾きません。**Head aiming** では視野の中央の点で狙います。
+
+追加の 2 モードでは左トリガーを押し続けるとプレビューが表示され、右トリガーを引くと設置できます。左トリガーを離すとキャンセルします。長さを変更できる場合は、プレビュー中に **X** を押します。モードは VR 内で切り替えられ、設定は保存されます。登り方やアンカーの設置には影響しません。
+
 ### 装備ホイールと武器の切り替え
 
 徒歩で移動中に VR の **Guide** が開いていたら、**B** で閉じます。周囲が落ち着くとチュートリアルが始まります。耳に手を近づけると方向パッドの操作になります。ホイールを開くには**左手首**を見てください。
@@ -180,7 +188,7 @@ Alpha 2.4 では、Player の **Picture → Show FPS in VR** またはヘッド�
 
 ゲームのメニューから終了し、ゲームと VR の両方が閉じるまで待ちます。新しい ZIP をゲームフォルダーの外に展開し、`DS2 VR Player.exe` を開きます。**Home** に表示されたフォルダーとバージョンを確認してください。
 
-> Alpha 2.4 の Player は [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)、[Alpha 2.1（`cc4c1e4`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1)、[Alpha 2.2（`28da782`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2)、[Alpha 2.3（`ee74ae8`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3)、プレビュー版（`35e6e73`） を認識します。**Previous version** と表示されたら **Remove** を押して削除を確定します。**Not installed** と表示されてから **Install** を押します。
+> Alpha 2.4 の Player は [Alpha 2（`dbcf53d`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2)、[Alpha 2.1（`cc4c1e4`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1)、[Alpha 2.2（`28da782`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2)、[Alpha 2.3（`ee74ae8`）](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3)、プレビュー版（`35e6e73`）、Alpha 2.4 の初期候補版（`e9c15dd`）を認識します。**Previous version** と表示されたら **Remove** を押して削除を確定します。**Not installed** と表示されてから **Install** を押します。
 
 更新後も保存済みのプロファイルは維持されます。新しい設定を試すには、**Picture → Ultra Performance** を有効にして保存してください。
 
@@ -209,6 +217,6 @@ GPU のテストは 15 分ほどでできます。出力解像度の上限だけ
 
 ## このプロジェクトについて
 
-[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード e9c15dd](https://github.com/petonexus/ds2-vr/commit/e9c15dd66f9c89d291f646a46601470445d3aed9) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [MOD のソースコード 2bde015](https://github.com/petonexus/ds2-vr/commit/2bde015f7455ae8d07ec52375b0ae4023107b5f3) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
 
 プレイにはゲーム本体が別途必要です。パッケージにゲームのファイルは含まれていません。Player の ZIP にある `LICENSE.txt`、`THIRD_PARTY.md`、`NOTICES.txt` をご覧ください。Kojima Productions、Sony Interactive Entertainment、Nixxes とは関係のない、独立したファンプロジェクトです。

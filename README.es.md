@@ -12,7 +12,7 @@ Mod gratuito y no oficial de realidad virtual para la versión de Steam de *Deat
 
 El soporte específico para **mandos convencionales (gamepads)** depende de que alguien de la comunidad lo implemente. Si te interesa, puedes [proponer un esquema de control](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) y [enviar el código en un pull request para su revisión](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).
 
-La **Alpha 2.4** reutiliza texturas y libera poco a poco los recursos de imagen que ya no se usan sin cambiar la resolución ni los efectos que elegiste. El contador de FPS es más pequeño y está más cerca del centro. La repetición de un fotograma por sí sola ya no activa ni prolonga el reencuadre automático de las opciones de diálogo. Seguimos investigando los tirones cerca de grupos de EV y en las carreteras elevadas.
+La **Alpha 2.4** reutiliza texturas y libera poco a poco los recursos de imagen que ya no se usan sin cambiar la resolución ni los efectos que elegiste. El contador de FPS es más pequeño y está más cerca del centro. La repetición de un fotograma por sí sola ya no activa ni prolonga el reencuadre automático de las opciones de diálogo. Seguimos investigando los tirones cerca de grupos de EV y en las carreteras elevadas. Prueba dos nuevos modos para [colocar escaleras](#colocar-una-escalera) en VR. **Immersive** sigue siendo el modo predeterminado.
 
 La **Alpha 2.3** añadió la opción [VR Controller Compatibility](#controles). Pruébala si los mandos de VR vibran pero el menú principal no responde. Está desactivada de forma predeterminada.
 
@@ -39,7 +39,7 @@ La **Alpha 2.2** introdujo un [tutorial interactivo de la rueda de equipo](#rued
 ## Descargar Player
 
 1. Abre [Releases](https://github.com/petonexus/ds2-vr-releases/releases) y comprueba en las notas de la **Pre-release** que tu versión del juego sea compatible. Esta guía corresponde a la **Alpha 2.4**. Para la Alpha 1, sigue el `README.txt` de ese paquete. Descarga la versión solo cuando aparezca el ZIP de Player.
-2. Para la Alpha 2.4, busca **`DS2-VR-R47-e9c15dd.zip`** en **Assets**. Contiene `DS2 VR Player.exe`. El ZIP que termina en `-Source.zip` incluye el código del mod. Los archivos **Source code** que GitHub genera aquí solo contienen la documentación de las versiones.
+2. Para la Alpha 2.4, busca **`DS2-VR-R47-2bde015.zip`** en **Assets**. Contiene `DS2 VR Player.exe`. El ZIP que termina en `-Source.zip` incluye el código del mod. Los archivos **Source code** que GitHub genera aquí solo contienen la documentación de las versiones.
 3. Descarga `SHA256SUMS.txt` de **Assets**. Compara el SHA-256 completo con la línea correspondiente al ZIP de Player. En PowerShell, sustituye `PLAYER.zip` por el nombre exacto del archivo descargado.
 
 ```powershell
@@ -135,6 +135,14 @@ Ultra Performance empieza con una preferencia de 72 Hz y activa **Economy** para
 | Subir por una cuerda o escalera con la palanca | En **Settings → Comfort**, desactiva **Ropes and ladders by hand**. **Two hands on ledges** solo afecta al impulso para subir a un saliente. |
 | Buscar un gesto | Abre **How to play** en Player y busca el control o la acción. |
 
+### Colocar una escalera
+
+**Settings → Experimental → Ladder placement**
+
+**Immersive** conserva los gestos y gatillos habituales. Elige **Stabilized** para apuntar con el mando derecho sin inclinar la escalera al girar la muñeca, o **Head aiming** para apuntar con el punto del centro de la vista.
+
+En ambos modos alternativos, mantén pulsado el gatillo izquierdo para ver la vista previa y pulsa el derecho para colocar la escalera. Suelta el izquierdo para cancelar. Pulsa **X** durante la vista previa para cambiar la longitud cuando esté disponible. Puedes cambiar de modo en VR. La elección se guarda sin afectar a la escalada ni a las anclas.
+
 ### Rueda de equipo y cambio de arma
 
 Cuando estés a pie, cierra el panel **Guide** con **B** si sigue abierto. El tutorial comienza en un momento tranquilo. Acercar la mano a la oreja activa la cruceta. Para la rueda, usa la **muñeca izquierda**.
@@ -180,7 +188,7 @@ En la Alpha 2.4, activa **Picture → Show FPS in VR** en Player o **Settings �
 
 Sal desde el menú y espera a que se cierren el juego y la sesión de VR. Extrae el nuevo ZIP fuera de la carpeta del juego y abre `DS2 VR Player.exe`. Comprueba la carpeta y la versión en **Home**.
 
-> El Player de la Alpha 2.4 reconoce la [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2), la [Alpha 2.1 (`cc4c1e4`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1), la [Alpha 2.2 (`28da782`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2) y la [Alpha 2.3 (`ee74ae8`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3). También reconoce la versión preliminar (`35e6e73`). Cuando aparezca **Previous version**, pulsa **Remove** y confirma. Espera a que aparezca **Not installed** y pulsa **Install**.
+> El Player de la Alpha 2.4 reconoce la [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2), la [Alpha 2.1 (`cc4c1e4`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1), la [Alpha 2.2 (`28da782`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2) y la [Alpha 2.3 (`ee74ae8`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3). También reconoce la versión preliminar (`35e6e73`) y la primera candidata de la Alpha 2.4 (`e9c15dd`). Cuando aparezca **Previous version**, pulsa **Remove** y confirma. Espera a que aparezca **Not installed** y pulsa **Install**.
 
 La actualización conserva el perfil guardado. Para probar los nuevos ajustes después de actualizar, activa **Picture → Ultra Performance** y guarda los cambios.
 
@@ -209,6 +217,6 @@ Si está disponible, usa **Settings → Report → Mark problem now**. Guarda el
 
 ## Acerca del proyecto
 
-[**Petonexus**](https://github.com/petonexus) · [Descripción del proyecto](https://github.com/petonexus/ds2-vr/blob/main/README.es.md) · [Código del mod en e9c15dd](https://github.com/petonexus/ds2-vr/commit/e9c15dd66f9c89d291f646a46601470445d3aed9) · [Licencia del juego](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Descripción del proyecto](https://github.com/petonexus/ds2-vr/blob/main/README.es.md) · [Código del mod en 2bde015](https://github.com/petonexus/ds2-vr/commit/2bde015f7455ae8d07ec52375b0ae4023107b5f3) · [Licencia del juego](https://store.steampowered.com/eula/3280350_eula_0)
 
 Necesitas tu propia copia del juego. El paquete no incluye archivos del juego. Consulta `LICENSE.txt`, `THIRD_PARTY.md` y `NOTICES.txt` en el ZIP de Player. Es un proyecto independiente de aficionados sin afiliación con Kojima Productions, Sony Interactive Entertainment ni Nixxes.

@@ -12,7 +12,7 @@ A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Win
 
 Dedicated **gamepad** support would need to come from the community. To contribute, [propose a control scheme](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) and [submit a pull request for review](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).
 
-**Alpha 2.4** reuses textures and releases old image views gradually without changing your resolution or effects. The FPS counter is smaller and closer to the center. A repeated frame alone can no longer trigger or prolong automatic framing of dialogue choices. Stutters near BT swarms and on elevated roads are still under investigation.
+**Alpha 2.4** reuses textures and releases old image views gradually without changing your resolution or effects. The FPS counter is smaller and closer to the center. A repeated frame alone can no longer trigger or prolong automatic framing of dialogue choices. Stutters near BT swarms and on elevated roads are still under investigation. Try two new [ladder placement modes](#placing-a-ladder) in VR. **Immersive** stays on by default.
 
 **Alpha 2.3** introduced [VR Controller Compatibility](#controls). Try it if the main menu ignores your VR controllers even when they vibrate. It’s off by default.
 
@@ -37,7 +37,7 @@ Dedicated **gamepad** support would need to come from the community. To contribu
 ## Get the Player
 
 1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases). Check the **Pre-release** notes for your game version. This guide covers **Alpha 2.4**. If you have Alpha 1, follow its `README.txt`. Only download a build when its Player ZIP is listed.
-2. For Alpha 2.4, under **Assets**, choose **`DS2-VR-R47-e9c15dd.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
+2. For Alpha 2.4, under **Assets**, choose **`DS2-VR-R47-2bde015.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
 3. Download `SHA256SUMS.txt` under **Assets** and compare the full SHA-256 on the line for your Player ZIP. In PowerShell, replace `PLAYER.zip` with the exact name of the downloaded file.
 
 ```powershell
@@ -131,6 +131,14 @@ Ultra Performance starts with a 72 Hz preference and enables **Economy** for bot
 | Climb a rope or ladder with the stick | Under **Settings → Comfort**, turn off **Ropes and ladders by hand**. **Two hands on ledges** only affects pulling yourself up over an edge. |
 | Find a gesture | Open **How to play** in the Player and search by control or action. |
 
+### Placing a ladder
+
+**Settings → Experimental → Ladder placement**
+
+**Immersive** keeps the original hand gestures and triggers. Choose **Stabilized** to aim with your right controller without tilting the ladder as you roll your wrist, or **Head aiming** to aim with the dot in the center of your view.
+
+In either alternative, hold the left trigger to preview and pull the right trigger to place. Release the left trigger to cancel. Press **X** during the preview to change length when available. You can switch modes in VR. Your choice is saved and leaves climbing and anchors unchanged.
+
 ### Equipment wheel and weapons
 
 On foot, close the VR Guide with **B** if it’s still open. The tutorial starts during a quiet moment. Raising your hand to your ear activates the D-pad. For the wheel, use your **left wrist**.
@@ -176,7 +184,7 @@ The **Hz** label shows the refresh rate reported by OpenXR. Read the three colum
 
 Exit through the game menu. Wait for the game and VR to close. Extract the new ZIP outside the game and open `DS2 VR Player.exe`. Check the folder and the build shown on **Home**.
 
-> The Alpha 2.4 Player recognizes [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2), [Alpha 2.1 (`cc4c1e4`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1), [Alpha 2.2 (`28da782`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2) and [Alpha 2.3 (`ee74ae8`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3). It also recognizes the preview build (`35e6e73`). When you see **Previous version**, choose **Remove** and confirm. Wait for **Not installed**, then choose **Install**.
+> The Alpha 2.4 Player recognizes [Alpha 2 (`dbcf53d`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2), [Alpha 2.1 (`cc4c1e4`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.1), [Alpha 2.2 (`28da782`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.2) and [Alpha 2.3 (`ee74ae8`)](https://github.com/petonexus/ds2-vr-releases/releases/tag/r47-alpha.2.3). It also recognizes the preview (`35e6e73`) and the earlier Alpha 2.4 candidate (`e9c15dd`). When you see **Previous version**, choose **Remove** and confirm. Wait for **Not installed**, then choose **Install**.
 
 Updating preserves your saved profile. To try the new settings after an update, turn on **Picture → Ultra Performance** and save.
 
@@ -205,6 +213,6 @@ When available, choose **Settings → Report → Mark problem now**. Save the re
 
 ## About
 
-[**Petonexus**](https://github.com/petonexus) · [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source at e9c15dd](https://github.com/petonexus/ds2-vr/commit/e9c15dd66f9c89d291f646a46601470445d3aed9) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source at 2bde015](https://github.com/petonexus/ds2-vr/commit/2bde015f7455ae8d07ec52375b0ae4023107b5f3) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
 
 You need your own copy of the game. No game files are included. See `LICENSE.txt`, `THIRD_PARTY.md` and `NOTICES.txt` in the Player ZIP. This independent fan project has no affiliation with Kojima Productions, Sony Interactive Entertainment or Nixxes.
