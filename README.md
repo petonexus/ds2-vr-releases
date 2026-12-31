@@ -2,11 +2,11 @@
 
 **English** · [Português](README.pt-BR.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-<a name="death-stranding-2-vr--player"></a>**[Alpha 3.1](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3.1)** · A free, unofficial first-person VR mod for *Death Stranding 2: On the Beach*.
+<a name="death-stranding-2-vr--player"></a>**[Alpha 4](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)** · A free, unofficial first-person VR mod for *Death Stranding 2: On the Beach*.
 
-Alpha 3.1 brings the full 13-action controller remapper from Alpha 2.6 together with PICO, arm calibration for balance and the full vehicle visor. Custom layouts still need testing in a real headset.
+Alpha 4 adds optional physical magazine insertion and improves the return to stereo. Assisted reloads remain available. This build still needs testing on a physical headset.
 
-<a name="get-the-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.3.1/DS2-VR-R48-1de5609.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Download&nbsp;Player</strong></a>　<a href="guide/README.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Guide</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Trailer</strong></a>
+<a name="get-the-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/DS2-VR-R48-1b2720f.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Download&nbsp;Player</strong></a>　<a href="guide/README.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Guide</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Trailer</strong></a>
 
 Steam for Windows · Game `1.10.89.0` · OpenXR · Two tracked controllers
 
@@ -15,7 +15,7 @@ Steam for Windows · Game `1.10.89.0` · OpenXR · Two tracked controllers
 > [!IMPORTANT]
 > Close the game and VR. Check your Steam account and wait for sync. **Back up your entire save folder.**
 
-1. [Verify the ZIP](guide/README.md#get-the-player) ([SHA-256](https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.3.1/SHA256SUMS.txt)). Extract outside the game folder. Open `DS2 VR Player.exe`.
+1. [Verify the ZIP](guide/README.md#get-the-player) ([SHA-256](https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/SHA256SUMS.txt)). Extract outside the game folder. Open `DS2 VR Player.exe`.
 2. <a name="remove-or-update"></a>[Updating?](guide/README.md#remove-or-update) If you see **Previous version**, click **Remove** and confirm. Stop at **Another DLL**.
 3. At **Not installed**, click **Install**. Connect your headset, disable external frame generation and click **Save settings** if shown. Click **Play now** once.
 
@@ -35,4 +35,4 @@ Steam for Windows · Game `1.10.89.0` · OpenXR · Two tracked controllers
 
 ---
 
-[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;Changelog](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3.1)　<a name="share-a-test-result"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;Report&nbsp;a&nbsp;bug](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="about"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;Source](https://github.com/petonexus/ds2-vr/tree/1de5609b467fabaf272b844f8657906be6d14b29)
+[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;Changelog](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)　<a name="share-a-test-result"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;Report&nbsp;a&nbsp;bug](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="about"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;Source](https://github.com/petonexus/ds2-vr/tree/1b2720f0a320955b8576b0b362d9c9611af3c4ed)

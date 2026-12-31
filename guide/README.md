@@ -14,7 +14,9 @@ A free, unofficial VR mod for *Death Stranding 2: On the Beach* on Steam for Win
 
 Dedicated **gamepad** support would need to come from the community. To contribute, [propose a control scheme](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) and [submit a pull request for review](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).
 
-**[Alpha 3.1](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3.1)** · [PICO](#pico) · [Settings → Comfort → Arm reach for balance](#balance) · [Full vehicle visor](#vehicle-visor)
+**[Alpha 4](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)** · [Physical magazine insertion](#physical-reload) · [PICO](#pico) · [Settings → Comfort → Arm reach for balance](#balance) · [Full vehicle visor](#vehicle-visor)
+
+Alpha 4 improves manual reloads, the return to stereo after using the room terminal, and recovery when the first stereo request stalls. The Quest 3 report with an RTX 5070 Ti remains open. [#2](https://github.com/petonexus/ds2-vr/issues/2)
 
 Alpha 3.1 brings the full 13-action controller remapper from Alpha 2.6 together with PICO, arm calibration for balance and the full vehicle visor. Custom layouts still need testing in a real headset.
 
@@ -22,7 +24,7 @@ Alpha 3.1 brings the full 13-action controller remapper from Alpha 2.6 together 
 
 **Alpha 2.4** reuses textures and releases old image views gradually without changing your resolution or effects. The FPS counter is smaller and closer to the center. A repeated frame alone can no longer trigger or prolong automatic framing of dialogue choices. Stutters near BT swarms and on elevated roads are still under investigation. Try two new [ladder placement modes](#placing-a-ladder) in VR. **Immersive** stays on by default.
 
-In Alpha 3.1, **VR Controller Compatibility** is on by default. If your controllers stop responding, check this setting after updating. Alpha 2.4, 2.5 and 2.6 wrote `vr_controller_compatibility` to `fit.json` only when it was on. If you had turned it off, you may need to turn it off again after updating.
+In Alpha 4, **VR Controller Compatibility** is on by default. If your controllers stop responding, check this setting after updating. Alpha 2.4, 2.5 and 2.6 wrote `vr_controller_compatibility` to `fit.json` only when it was on. If you had turned it off, you may need to turn it off again after updating.
 
 **Alpha 2.2** introduced an interactive [equipment wheel tutorial](#equipment-wheel-and-weapons). Look at your left wrist to learn how to choose an item and switch weapons.
 
@@ -44,8 +46,8 @@ In Alpha 3.1, **VR Controller Compatibility** is on by default. If your controll
 
 ## Get the Player
 
-1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3.1). Check the **Pre-release** notes for your game version. This guide covers **Alpha 3.1**. If you have Alpha 1, follow its `README.txt`. Only download a build when its Player ZIP is listed.
-2. For Alpha 3.1, under **Assets**, choose **`DS2-VR-R48-1de5609.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
+1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4). Check the **Pre-release** notes for your game version. This guide covers **Alpha 4**. If you have Alpha 1, follow its `README.txt`. Only download a build when its Player ZIP is listed.
+2. For Alpha 4, under **Assets**, choose **`DS2-VR-R48-1b2720f.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
 3. Download `SHA256SUMS.txt` under **Assets** and compare the full SHA-256 on the line for your Player ZIP. In PowerShell, replace `PLAYER.zip` with the exact name of the downloaded file.
 
 ```powershell
@@ -82,7 +84,7 @@ In the second run, we raised only textures and filtering, clouds and volumetric 
 
 ## Install and play
 
-> **Updating from Alpha 2 through Alpha 3?** [Remove the previous version](#remove-or-update) with the Alpha 3.1 Player before installing. It recognizes the public Alpha 2.6 (`9d2d83c`) and Alpha 3 (`e7e9974`) DLLs. Never overwrite an unknown DLL.
+> **Updating from Alpha 2 through Alpha 3.1?** [Remove the previous version](#remove-or-update) with the Alpha 4 Player before installing.
 
 1. **Protect your progress.** Close the game. Check the Steam account and wait for sync. Copy the entire `Documents\DEATH STRANDING 2 - ON THE BEACH` folder to a safe location. The Player uses your normal saves. It also backs up local saves on install and before each launch through **Play now**. It cannot verify your Steam Cloud account or sync status.
 2. **Extract outside the game folder.** Read `README.txt`. Use a fresh folder for each build. If you use a Radeon, first run the regular game without the mod to create its graphics settings. If another mod provides `version.dll`, stop before installing.
@@ -203,6 +205,11 @@ On foot, close the VR Guide with **B** if it’s still open. The tutorial starts
 
 To skip or replay the tutorial, tap your chosen **Menu** button and open **Guide → Wheel tutorial**. Choose **Skip** or **Replay**. If it’s off, select **Settings → Comfort → Tutorial → Until learned**. In the Player, search for `wheel` under **How to play**.
 
+<a name="physical-reload"></a>
+**Combat and reloading → Physical magazine insertion**
+
+Turn off **Automatic reload** and enable **Physical magazine insertion**. Hold the left Grip at your hip. Align the magazine from below, push until you feel the click, then release Grip. On a shotgun the opening is behind the trigger hand. Work the bolt on long guns. A pistol is ready as soon as the magazine is seated. To use assisted insertion, leave the physical option off.
+
 ### Reading a choice
 
 In Alpha 2, a live scene can switch to the full, flat picture when the mod detects cropped options. If only the directional icon is visible, face forward and keep the stick centered. Hold either hand beside the ear on that side without Grip. Wait a moment for the whole picture. Raising the hand alone sends no direction.
@@ -211,7 +218,7 @@ Once the text is readable, move the stick on that side. Let it return to center,
 
 ## FPS in VR
 
-In Alpha 3.1, enable **Picture → Show FPS in VR** in Player or **Settings → Frame stats → Show FPS in VR** in the headset. It starts off. Close the panel and wait about a second. In first person, the counter follows your head and sits above and to the right of the aiming point. It hides in menus and starts a new reading when you return.
+In Alpha 4, enable **Picture → Show FPS in VR** in Player or **Settings → Frame stats → Show FPS in VR** in the headset. It starts off. Close the panel and wait about a second. In first person, the counter follows your head and sits above and to the right of the aiming point. It hides in menus and starts a new reading when you return.
 
 | Reading | What it measures each second |
 | --- | --- |
@@ -240,9 +247,9 @@ The **Hz** label shows the refresh rate reported by OpenXR. Read the three colum
 Exit through the game menu. Wait for the game and VR to close. Extract the new ZIP outside the game and open `DS2 VR Player.exe`. Check the folder and the build shown on **Home**.
 
 > [!IMPORTANT]
-> The Alpha 3.1 Player recognizes the public Alpha 2.6 (`9d2d83c`) and Alpha 3 (`e7e9974`) DLLs as previous versions, along with earlier recognized builds. For **Previous version**, choose **Remove**, wait for **Not installed**, then choose **Install**. Never overwrite an unknown DLL.
+> The Alpha 4 Player recognizes the public Alpha 3.1 (`1de5609`), Alpha 3 (`e7e9974`) and Alpha 2.6 (`9d2d83c`) DLLs, along with earlier recognized builds. For **Previous version**, choose **Remove**, wait for **Not installed**, then choose **Install**. Never overwrite an unknown DLL.
 
-Before updating, close the game, VR and all Players. Back up your saves and copy `%LOCALAPPDATA%\ds2vr\fit.json` to a separate folder if it exists. The Alpha 3.1 Player preserves valid Alpha 2.6 controller maps and applies them. A complete valid custom map takes priority over the simple Menu button choice. It cannot restore a layout already lost before this update.
+Before updating, close the game, VR and all Players. Back up your saves and copy `%LOCALAPPDATA%\ds2vr\fit.json` to a separate folder if it exists. The Alpha 4 Player preserves valid Alpha 2.6 controller maps and applies them. A complete valid custom map takes priority over the simple Menu button choice. It cannot restore a layout already lost before this update.
 
 | Player status | What to do |
 | --- | --- |
@@ -269,6 +276,6 @@ When available, choose **Settings → Report → Mark problem now**. Save the re
 
 ## About
 
-[**Petonexus**](https://github.com/petonexus) · [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source for Alpha 3.1](https://github.com/petonexus/ds2-vr/commit/1de5609b467fabaf272b844f8657906be6d14b29) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source for Alpha 4](https://github.com/petonexus/ds2-vr/commit/1b2720f0a320955b8576b0b362d9c9611af3c4ed) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
 
 You need your own copy of the game. No game files are included. See `LICENSE.txt`, `THIRD_PARTY.md` and `NOTICES.txt` in the Player ZIP. This independent fan project has no affiliation with Kojima Productions, Sony Interactive Entertainment or Nixxes.

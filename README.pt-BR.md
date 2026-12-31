@@ -2,11 +2,11 @@
 
 [English](README.md) · **Português** · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-<a name="death-stranding-2-vr--player"></a>**[Alpha 3.1](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3.1)** · Mod gratuito e não oficial para jogar *Death Stranding 2: On the Beach* em primeira pessoa no VR.
+<a name="death-stranding-2-vr--player"></a>**[Alpha 4](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)** · Mod gratuito e não oficial para jogar *Death Stranding 2: On the Beach* em primeira pessoa no VR.
 
-A Alpha 3.1 reúne o remapeamento completo de 13 funções da Alpha 2.6 com PICO, a calibração de braços para o equilíbrio e o visor completo nos veículos. Os layouts personalizados ainda precisam de testes em um headset real.
+A Alpha 4 adiciona a inserção física opcional do carregador e melhora o retorno ao modo estéreo. A recarga assistida continua disponível. Esta versão ainda precisa ser testada em um headset físico.
 
-<a name="baixar-o-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.3.1/DS2-VR-R48-1de5609.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Baixar&nbsp;Player</strong></a>　<a href="guide/README.pt-BR.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Guia</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Trailer</strong></a>
+<a name="baixar-o-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/DS2-VR-R48-1b2720f.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Baixar&nbsp;Player</strong></a>　<a href="guide/README.pt-BR.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Guia</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Trailer</strong></a>
 
 Steam para Windows · Jogo `1.10.89.0` · OpenXR · Dois controles rastreados
 
@@ -15,7 +15,7 @@ Steam para Windows · Jogo `1.10.89.0` · OpenXR · Dois controles rastreados
 > [!IMPORTANT]
 > Feche o jogo e o VR. Confira a conta do Steam, aguarde a sincronização e **faça backup da pasta inteira de saves**.
 
-1. [Confira o ZIP](guide/README.pt-BR.md#baixar-o-player) ([SHA-256](https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.3.1/SHA256SUMS.txt)). Extraia fora da pasta do jogo e abra `DS2 VR Player.exe`.
+1. [Confira o ZIP](guide/README.pt-BR.md#baixar-o-player) ([SHA-256](https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/SHA256SUMS.txt)). Extraia fora da pasta do jogo e abra `DS2 VR Player.exe`.
 2. <a name="remover-ou-atualizar"></a>[Vai atualizar?](guide/README.pt-BR.md#remover-ou-atualizar) Em **Versão anterior**, clique em **Remover** e confirme. Se aparecer **Outra DLL**, pare.
 3. Em **Não instalado**, clique em **Instalar**. Conecte o visor e desative a geração externa de quadros. Clique em **Salvar ajustes** se aparecer e depois em **Jogar agora** uma vez.
 
@@ -35,4 +35,4 @@ Steam para Windows · Jogo `1.10.89.0` · OpenXR · Dois controles rastreados
 
 ---
 
-[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;Novidades](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3.1)　<a name="como-ajudar-no-teste"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;Relatar&nbsp;erro](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="sobre"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;Código](https://github.com/petonexus/ds2-vr/tree/1de5609b467fabaf272b844f8657906be6d14b29)
+[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;Novidades](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)　<a name="como-ajudar-no-teste"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;Relatar&nbsp;erro](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="sobre"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;Código](https://github.com/petonexus/ds2-vr/tree/1b2720f0a320955b8576b0b362d9c9611af3c4ed)

@@ -14,7 +14,9 @@ Mod gratuito e não oficial de *Death Stranding 2: On the Beach* para Windows no
 
 O suporte dedicado a **gamepad** depende de uma contribuição da comunidade. Quem quiser implementá-lo pode [propor um esquema de controles](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) e [enviar um pull request para avaliação](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).
 
-**[Alpha 3.1](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3.1)** · [PICO](#pico) · [Ajustes → Conforto → Braços e equilíbrio](#balance) · [Visor completo no veículo](#vehicle-visor)
+**[Alpha 4](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)** · [Inserção física do carregador](#physical-reload) · [PICO](#pico) · [Ajustes → Conforto → Braços e equilíbrio](#balance) · [Visor completo no veículo](#vehicle-visor)
+
+A Alpha 4 melhora a recarga manual, o retorno ao modo estéreo após o uso do terminal da sala e o tratamento de uma solicitação inicial de estéreo que fica travada. O relato sobre o Quest 3 com uma RTX 5070 Ti permanece em aberto. [#2](https://github.com/petonexus/ds2-vr/issues/2)
 
 A Alpha 3.1 reúne o remapeamento completo de 13 funções da Alpha 2.6 com PICO, a calibração de braços para o equilíbrio e o visor completo nos veículos. Os layouts personalizados ainda precisam de testes em um headset real.
 
@@ -22,7 +24,7 @@ Na **Alpha 2.5**, você pode [trocar o botão Menu pelo clique de um dos analóg
 
 A **Alpha 2.4** reaproveita texturas e libera aos poucos os recursos de imagem que saíram de uso, mantendo a resolução e os efeitos escolhidos. O contador de FPS ficou menor e mais perto do centro. A repetição de um quadro, por si só, já não ativa nem prolonga o reenquadramento automático das opções de diálogo. As travadas perto dos enxames de EPs e nas estradas suspensas continuam em investigação. Experimente os dois novos modos de [posicionar a escada](#como-posicionar-a-escada) em VR. **Imersivo** continua como padrão.
 
-Na Alpha 3.1, a **Compatibilidade dos controles VR** fica ativada por padrão. Se seus controles pararem de responder, verifique essa configuração após a atualização. As versões 2.4, 2.5 e 2.6 só gravavam `vr_controller_compatibility` em `fit.json` quando a opção estava ativada. Se você a havia desativado, talvez precise desativá-la novamente após atualizar.
+Na Alpha 4, a **Compatibilidade dos controles VR** fica ativada por padrão. Se seus controles pararem de responder, verifique essa configuração após a atualização. As versões 2.4, 2.5 e 2.6 só gravavam `vr_controller_compatibility` em `fit.json` quando a opção estava ativada. Se você a havia desativado, talvez precise desativá-la novamente após atualizar.
 
 A **Alpha 2.2** introduziu um [tutorial interativo da roda de equipamentos](#roda-de-equipamentos-e-troca-de-armas). Olhe para o pulso esquerdo para aprender a selecionar itens e trocar de arma.
 
@@ -44,8 +46,8 @@ A **Alpha 2** trouxe um [contador de FPS no visor](#fps-em-vr) e uma forma de [v
 
 ## Baixar o Player
 
-1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.3.1). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a **Alpha 3.1**. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
-2. Para a Alpha 3.1, em **Assets**, escolha **`DS2-VR-R48-1de5609.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
+1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a **Alpha 4**. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
+2. Para a Alpha 4, em **Assets**, escolha **`DS2-VR-R48-1b2720f.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
 3. Baixe `SHA256SUMS.txt` em **Assets** e compare o SHA-256 completo na linha do ZIP do Player. No PowerShell, substitua `PLAYER.zip` pelo nome exato do arquivo baixado.
 
 ```powershell
@@ -82,7 +84,7 @@ No segundo teste, subimos para **Médio** apenas texturas e filtragem, nuvens e 
 
 ## Instalar e jogar
 
-> **Vai atualizar da Alpha 2 até a Alpha 3?** No Player da Alpha 3.1, [remova a versão anterior](#remover-ou-atualizar) antes de instalar a nova. Ele reconhece as DLLs públicas da Alpha 2.6 (`9d2d83c`) e da Alpha 3 (`e7e9974`). Nunca sobrescreva uma DLL desconhecida.
+> **Vai atualizar da Alpha 2 até a Alpha 3.1?** No Player da Alpha 4, [remova a versão anterior](#remover-ou-atualizar) antes de instalar a nova.
 
 1. **Proteja seu progresso.** Feche o jogo, confira a conta no Steam e espere a sincronização. Guarde uma cópia da pasta inteira `Documentos\DEATH STRANDING 2 - ON THE BEACH` em outro local seguro. O Player usa os saves normais. Ele também faz uma cópia local ao instalar e antes de cada **Jogar agora**. Ele não confere a conta nem a sincronização do Steam Cloud.
 2. **Extraia o ZIP fora da pasta do jogo.** Leia `LEIA-ME.txt`. Use uma pasta nova para cada versão. Em uma Radeon, abra primeiro o jogo sem o mod para criar as opções gráficas. Se outro mod já usa `version.dll`, pare antes de instalar.
@@ -203,6 +205,11 @@ A pé, feche o Guia do VR com **B** se ainda estiver aberto. O tutorial começa 
 
 Para pular ou repetir o tutorial, toque no botão **Menu** escolhido e abra **Guia → Tutorial da roda**. Escolha **Pular** ou **Repetir**. Se estiver desligado, selecione **Ajustes → Conforto → Tutorial → Até aprender**. No Player, busque `roda` em **Como jogar**.
 
+<a name="physical-reload"></a>
+**Combate e recarga → Inserção física do carregador**
+
+Desative **Recarga automática** e ative **Inserção física do carregador**. Segure o Grip esquerdo junto ao quadril. Alinhe o carregador por baixo, empurre até sentir o clique e solte o Grip. Na escopeta, a abertura fica atrás da mão que aciona o gatilho. Acione o ferrolho nas armas longas. A pistola fica pronta assim que o carregador encaixa. Para usar a inserção assistida, deixe a opção física desativada.
+
 ### Como ler uma escolha
 
 Na Alpha 2, o mod pode mostrar a imagem plana inteira ao detectar opções cortadas em cenas em tempo real. Se aparecer só o direcional, olhe para a frente e mantenha o analógico centralizado. Leve uma das mãos à orelha do mesmo lado, sem apertar o Grip. Aguarde um instante pela imagem inteira. Levantar a mão por si só não envia uma direção.
@@ -211,7 +218,7 @@ Quando conseguir ler o texto, mova o analógico dessa mão. Solte o analógico e
 
 ## FPS em VR
 
-Na Alpha 3.1, ative **Imagem → Mostrar FPS em VR** no Player ou **Ajustes → Desempenho → Mostrar FPS em VR** no visor. O contador começa desligado. Feche o painel e aguarde cerca de um segundo. Em primeira pessoa, o contador acompanha a cabeça e fica acima e à direita da mira. Ele fica oculto nos menus e começa uma nova medição quando você volta.
+Na Alpha 4, ative **Imagem → Mostrar FPS em VR** no Player ou **Ajustes → Desempenho → Mostrar FPS em VR** no visor. O contador começa desligado. Feche o painel e aguarde cerca de um segundo. Em primeira pessoa, o contador acompanha a cabeça e fica acima e à direita da mira. Ele fica oculto nos menus e começa uma nova medição quando você volta.
 
 | Leitura | O que conta a cada segundo |
 | --- | --- |
@@ -240,9 +247,9 @@ O valor em **Hz** indica a frequência informada pelo OpenXR. Leia as colunas se
 Saia pelo menu e espere o jogo e o VR fecharem. Extraia o novo ZIP fora da pasta do jogo e abra `DS2 VR Player.exe`. Confira a pasta e a versão exibidas em **Início**.
 
 > [!IMPORTANT]
-> O Player da Alpha 3.1 reconhece as DLLs públicas da Alpha 2.6 (`9d2d83c`) e da Alpha 3 (`e7e9974`) como versões anteriores, além das versões mais antigas já reconhecidas. Em **Previous version**, clique em **Remove**, aguarde **Not installed** e depois clique em **Install**. Nunca sobrescreva uma DLL desconhecida.
+> O Player da Alpha 4 reconhece as DLLs públicas da Alpha 3.1 (`1de5609`), Alpha 3 (`e7e9974`) e Alpha 2.6 (`9d2d83c`), além de versões anteriores já reconhecidas. Em **Versão anterior**, escolha **Remover**, aguarde aparecer **Não instalado** e então escolha **Instalar**. Nunca sobrescreva uma DLL desconhecida.
 
-Antes de atualizar, feche o jogo, o VR e todos os Players. Faça backup dos saves e, se `%LOCALAPPDATA%\ds2vr\fit.json` existir, copie-o para uma pasta separada. O Player da Alpha 3.1 preserva e aplica os mapas de controles válidos da Alpha 2.6. Um mapa personalizado completo e válido tem prioridade sobre a escolha simples do botão Menu. Ele não consegue recuperar um layout perdido antes desta atualização.
+Antes de atualizar, feche o jogo, o VR e todos os Players. Faça backup dos saves e, se `%LOCALAPPDATA%\ds2vr\fit.json` existir, copie-o para uma pasta separada. O Player da Alpha 4 preserva e aplica os mapas de controles válidos da Alpha 2.6. Um mapa personalizado completo e válido tem prioridade sobre a escolha simples do botão Menu. Ele não consegue recuperar um layout perdido antes desta atualização.
 
 | O que aparece no Player | O que fazer |
 | --- | --- |
@@ -269,6 +276,6 @@ Quando possível, use **Ajustes → Relatório → Marcar problema agora**. Salv
 
 ## Sobre
 
-[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod da Alpha 3.1](https://github.com/petonexus/ds2-vr/commit/1de5609b467fabaf272b844f8657906be6d14b29) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod da Alpha 4](https://github.com/petonexus/ds2-vr/commit/1b2720f0a320955b8576b0b362d9c9611af3c4ed) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
 
 É preciso ter o jogo. O pacote não distribui arquivos do jogo. Consulte `LICENSE.txt`, `THIRD_PARTY.md` e `NOTICES.txt` no ZIP do Player. O projeto é independente de Kojima Productions, Sony Interactive Entertainment e Nixxes.
