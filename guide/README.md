@@ -47,7 +47,7 @@ In Alpha 4, **VR Controller Compatibility** is on by default. If your controller
 ## Get the Player
 
 1. Open [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4). Check the **Pre-release** notes for your game version. This guide covers **Alpha 4**. If you have Alpha 1, follow its `README.txt`. Only download a build when its Player ZIP is listed.
-2. For Alpha 4, under **Assets**, choose **`DS2-VR-R48-1b2720f.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
+2. For Alpha 4, under **Assets**, choose **`DS2-VR-R48-013277d.zip`**, the Player ZIP containing `DS2 VR Player.exe`. The ZIP ending in `-Source.zip` contains matching mod source. GitHub’s automatic **Source code** downloads here contain only release documentation.
 3. Download `SHA256SUMS.txt` under **Assets** and compare the full SHA-256 on the line for your Player ZIP. In PowerShell, replace `PLAYER.zip` with the exact name of the downloaded file.
 
 ```powershell
@@ -276,6 +276,6 @@ When available, choose **Settings → Report → Mark problem now**. Save the re
 
 ## About
 
-[**Petonexus**](https://github.com/petonexus) · [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source for Alpha 4](https://github.com/petonexus/ds2-vr/commit/1b2720f0a320955b8576b0b362d9c9611af3c4ed) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Project overview](https://github.com/petonexus/ds2-vr) · [Mod source for Alpha 4](https://github.com/petonexus/ds2-vr/commit/013277dca3713bcf017d6f4014138d6fa7c25068) · [Game license agreement](https://store.steampowered.com/eula/3280350_eula_0)
 
 You need your own copy of the game. No game files are included. See `LICENSE.txt`, `THIRD_PARTY.md` and `NOTICES.txt` in the Player ZIP. This independent fan project has no affiliation with Kojima Productions, Sony Interactive Entertainment or Nixxes.

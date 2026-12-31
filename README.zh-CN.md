@@ -6,7 +6,7 @@
 
 Alpha 4 新增了可选的实体弹匣插入操作，并改进了立体显示模式的恢复。辅助装弹仍可使用。此版本仍需在实体头显上测试。
 
-<a name="下载-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/DS2-VR-R48-1b2720f.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>下载&nbsp;Player</strong></a>　<a href="guide/README.zh-CN.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>完整指南</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>预告片</strong></a>
+<a name="下载-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/DS2-VR-R48-013277d.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>下载&nbsp;Player</strong></a>　<a href="guide/README.zh-CN.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>完整指南</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>预告片</strong></a>
 
 Windows 版 Steam · 游戏版本 `1.10.89.0` · OpenXR · 两只支持定位追踪的手柄
 
@@ -35,4 +35,4 @@ Windows 版 Steam · 游戏版本 `1.10.89.0` · OpenXR · 两只支持定位追
 
 ---
 
-[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;更新内容](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)　<a name="分享测试结果"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;报告问题](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="关于项目"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;源代码](https://github.com/petonexus/ds2-vr/tree/1b2720f0a320955b8576b0b362d9c9611af3c4ed)
+[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;更新内容](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)　<a name="分享测试结果"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;报告问题](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="关于项目"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;源代码](https://github.com/petonexus/ds2-vr/tree/013277dca3713bcf017d6f4014138d6fa7c25068)

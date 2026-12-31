@@ -6,7 +6,7 @@
 
 Alpha 4 では、任意で使えるマガジンの物理的な挿入操作を追加し、ステレオ表示への復帰を改善しました。補助付きのリロードも引き続き利用できます。このビルドは実機のヘッドセットでのテストがまだ必要です。
 
-<a name="player-のダウンロード"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/DS2-VR-R48-1b2720f.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Player&nbsp;を入手</strong></a>　<a href="guide/README.ja.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>ガイド</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>予告編</strong></a>
+<a name="player-のダウンロード"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/DS2-VR-R48-013277d.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Player&nbsp;を入手</strong></a>　<a href="guide/README.ja.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>ガイド</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>予告編</strong></a>
 
 Windows 版 Steam · ゲーム `1.10.89.0` · OpenXR · トラッキング対応コントローラー 2 本
 
@@ -35,4 +35,4 @@ Windows 版 Steam · ゲーム `1.10.89.0` · OpenXR · トラッキング対応
 
 ---
 
-[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;更新内容](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)　<a name="テスト結果の共有"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;不具合を報告](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="このプロジェクトについて"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;ソースコード](https://github.com/petonexus/ds2-vr/tree/1b2720f0a320955b8576b0b362d9c9611af3c4ed)
+[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;更新内容](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)　<a name="テスト結果の共有"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;不具合を報告](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="このプロジェクトについて"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;ソースコード](https://github.com/petonexus/ds2-vr/tree/013277dca3713bcf017d6f4014138d6fa7c25068)

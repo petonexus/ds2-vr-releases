@@ -6,7 +6,7 @@
 
 Alpha 4 adds optional physical magazine insertion and improves the return to stereo. Assisted reloads remain available. This build still needs testing on a physical headset.
 
-<a name="get-the-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/DS2-VR-R48-1b2720f.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Download&nbsp;Player</strong></a>　<a href="guide/README.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Guide</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Trailer</strong></a>
+<a name="get-the-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/DS2-VR-R48-013277d.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Download&nbsp;Player</strong></a>　<a href="guide/README.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Guide</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Trailer</strong></a>
 
 Steam for Windows · Game `1.10.89.0` · OpenXR · Two tracked controllers
 
@@ -35,4 +35,4 @@ Steam for Windows · Game `1.10.89.0` · OpenXR · Two tracked controllers
 
 ---
 
-[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;Changelog](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)　<a name="share-a-test-result"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;Report&nbsp;a&nbsp;bug](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="about"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;Source](https://github.com/petonexus/ds2-vr/tree/1b2720f0a320955b8576b0b362d9c9611af3c4ed)
+[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;Changelog](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)　<a name="share-a-test-result"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;Report&nbsp;a&nbsp;bug](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="about"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;Source](https://github.com/petonexus/ds2-vr/tree/013277dca3713bcf017d6f4014138d6fa7c25068)

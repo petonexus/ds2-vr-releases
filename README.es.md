@@ -6,7 +6,7 @@
 
 Alpha 4 añade la inserción física opcional del cargador y mejora el regreso al modo estéreo. La recarga asistida sigue disponible. Esta versión aún necesita pruebas con un visor físico.
 
-<a name="descargar-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/DS2-VR-R48-1b2720f.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Descargar&nbsp;Player</strong></a>　<a href="guide/README.es.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Guía</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Tráiler</strong></a>
+<a name="descargar-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/DS2-VR-R48-013277d.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Descargar&nbsp;Player</strong></a>　<a href="guide/README.es.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Guía</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>Tráiler</strong></a>
 
 Steam para Windows · Juego `1.10.89.0` · OpenXR · Dos mandos con seguimiento
 
@@ -35,4 +35,4 @@ Steam para Windows · Juego `1.10.89.0` · OpenXR · Dos mandos con seguimiento
 
 ---
 
-[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;Novedades](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)　<a name="compartir-resultados"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;Informar&nbsp;de&nbsp;fallos](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="acerca-del-proyecto"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;Código](https://github.com/petonexus/ds2-vr/tree/1b2720f0a320955b8576b0b362d9c9611af3c4ed)
+[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;Novedades](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)　<a name="compartir-resultados"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;Informar&nbsp;de&nbsp;fallos](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="acerca-del-proyecto"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;Código](https://github.com/petonexus/ds2-vr/tree/013277dca3713bcf017d6f4014138d6fa7c25068)
