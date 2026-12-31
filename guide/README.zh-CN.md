@@ -14,9 +14,11 @@
 
 **传统游戏手柄**的专门支持需要社区成员来实现。如果你愿意参与开发，欢迎先[提出操作方案](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md)，再[通过拉取请求提交代码供审核](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support)。
 
-**[Alpha 4](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)** · [Physical magazine insertion](#physical-reload) · [PICO](#pico) · [Settings → Comfort → Arm reach for balance](#balance) · [Full vehicle visor](#vehicle-visor)
+**[Alpha 5](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.5)** · [Reload](#physical-reload) · [PICO](#pico) · [Settings → Comfort → Arm reach for balance](#balance) · [Full vehicle visor](#vehicle-visor)
 
-Alpha 4 改进了手动装弹、使用房间终端后恢复立体显示，以及首次立体显示请求卡住时的处理。关于 Quest 3 搭配 RTX 5070 Ti 的问题报告仍未结案。 [#2](https://github.com/petonexus/ds2-vr/issues/2)
+Alpha 5 在 **How to play** 中加入了图解步骤。在 **Comfort** 中，你可以预览配置方案，只应用想要的更改。仍需在实体头显上测试。
+
+在 Alpha 5 中，**Problems** 会显示上次记录的启动步骤。关于 Quest 3 搭配 RTX 5070 Ti 的问题报告仍未结案。 [#2](https://github.com/petonexus/ds2-vr/issues/2)
 
 Alpha 3.1 将 Alpha 2.6 的 13 项操作完整按键映射与 PICO、平衡用手臂校准和载具完整显示结合在一起。 自定义按键映射仍需在真实头显中测试。
 
@@ -24,7 +26,7 @@ Alpha 3.1 将 Alpha 2.6 的 13 项操作完整按键映射与 PICO、平衡用�
 
 **Alpha 2.4** 会复用纹理并逐步释放旧的图像视图，保留你选择的分辨率和特效。帧率计数器变小了，位置也更靠近视野中心。仅仅重复显示同一帧不会再触发或延长对话选项的自动取景。我们仍在排查靠近 BT 群和经过高架路段时出现的卡顿。现在可在 VR 中试用两种新的[梯子放置模式](#放置梯子)。默认仍为 **Immersive**。
 
-Alpha 4 中 **VR Controller Compatibility** 默认开启。如果手柄失去响应，更新后请检查这项设置。2.4、2.5 和 2.6 版只有在开启该选项时才会将 `vr_controller_compatibility` 写入 `fit.json`。如果之前关闭了它，更新后可能需要再次关闭。
+模组现在会自动处理 VR 控制器兼容性。如果只想更改菜单按钮，请打开 **Controls → Menu button**。
 
 **Alpha 2.2** 加入了[装备轮盘互动教程](#装备轮盘与武器切换)。看向左手腕，跟着提示学习选择物品和切换武器。
 
@@ -48,8 +50,8 @@ Alpha 4 中 **VR Controller Compatibility** 默认开启。如果手柄失去响
 
 ## 下载 Player
 
-1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 **Alpha 4**。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
-2. 在 Alpha 4 的 **Assets** 下选择 **`DS2-VR-R48-013277d.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
+1. 打开 [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.5)，在标有 **Pre-release** 的版本说明中核对支持的游戏版本。本指南适用于 **Alpha 5**。Alpha 1 用户请按对应安装包里的 `README.txt` 操作。请先确认列表中有对应版本的 Player 压缩包再下载。
+2. 在 Alpha 5 的 **Assets** 下选择 **`DS2-VR-R48-e0a9a9e.zip`**，其中包含 `DS2 VR Player.exe`。以 `-Source.zip` 结尾的文件是对应的模组源代码。GitHub 在本仓库自动生成的 **Source code** 压缩包只包含发布文档。
 3. 从 **Assets** 下载 `SHA256SUMS.txt`，找到与 Player 压缩包同名的那一行，核对完整的 SHA-256 校验值。在 PowerShell 中，把 `PLAYER.zip` 换成实际下载的文件名。
 
 ```powershell
@@ -86,7 +88,9 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 
 ## 安装与启动
 
-> **正在从 Alpha 2 至 Alpha 3.1 的某个版本更新？** 请先用 Alpha 4 的 Player [卸载旧版](#卸载或更新)，再安装新版。
+> **正在从 Alpha 2 至 Alpha 4 的某个版本更新？** 请先用 Alpha 5 的 Player [卸载旧版](#卸载或更新)，再安装新版。
+
+> 成功安装或启动后，Player 会保留最新的三份完整备份。如果某份较旧的备份是包含某个配置档案存档的最后一份，也会保留。其他较旧的完整备份会由 Player 永久删除。要永久保存某份备份，请将其移到其他位置。 (`%LOCALAPPDATA%\ds2vr\backups`)
 
 1. **保护游戏进度。** 关闭游戏，核对 Steam 账号，等待同步完成。把“文档”中的整个 `DEATH STRANDING 2 - ON THE BEACH` 文件夹复制到安全位置。模组使用你平时的存档。Player 会在安装时以及每次通过 **Play now** 启动前备份本地存档。它无法核实 Steam 云存档（Steam Cloud）所用的账号或同步状态。
 2. **把 ZIP 解压到游戏目录之外。** 每个版本使用单独的文件夹，并阅读 `README.txt`。如果使用 Radeon，请先在不加载模组的情况下运行一次游戏，让它创建图形设置。如果其他模组已在使用 `version.dll`，请停止安装。
@@ -96,6 +100,8 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 6. **先短时间试玩。** 用 **Continue** 载入一个位于开阔地带的存档。面向正前方，用右扳机选择 **Settings → Recenter**。等待确认后按 B。走几步，缓慢转头，分别检查两眼的画面。如果感到不适，请停止。
 
 界面支持 **English** 和 **Português (BR)**。首次启动时，如果 Windows 显示语言为葡萄牙语，Player 会使用巴西葡萄牙语。其他语言或检测失败时均使用英语。可在 Player 顶部或 VR 中的 **Settings → Comfort → Language** 切换语言。已保存的选择优先。本指南中的按钮名称与英文界面一致。
+
+在 **Comfort** 中，将 **Immersive** 和 **Comfort** 配置方案与你当前的修改进行比较。选好要应用的更改，然后选择 **Apply selection** 和 **Save settings**。游戏运行时也可以预览配置方案。
 
 ## Ultra Performance
 
@@ -140,9 +146,7 @@ Ultra Performance 初始偏好为 72 Hz，同时为 72 Hz 和 80 Hz 开启 **Eco
 
 > 在**主菜单**中，如果 VR 的 **Guide** 面板还开着，先按 **B** 关闭。左手自然放下，上下拨动左摇杆选择选项，按右手控制器上的 **A** 确认。
 
-> **关闭 Guide 后，菜单还是没有反应？** 请先退出游戏。在 Player 中打开 **Home → Headset and controllers**，开启 **VR Controller Compatibility**。点击 **Save settings**，然后点击 **Play now**。
->
-> 你仍可以使用 Xbox 手柄，但模组不提供仅用手柄游玩的模式。如果其他外设失去响应，请退出游戏，关闭此选项，保存设置后重新启动游戏。
+> 关闭 Guide 后，如果菜单没有响应，请在 **Controls** 中检查配置方案并重启游戏。你仍然可以使用 Xbox 手柄。没有仅限游戏手柄的模式。
 
 > **如果菜单需要方向键**，先松开左摇杆让它回中。把左手放在左耳旁，无需按住 Grip。再次拨动同一个摇杆即可模拟方向键（D-pad，↑ ↓ ← →）。在菜单中，也可以把右手放在右耳旁使用右摇杆。放下手之前，先让摇杆回中。
 
@@ -170,7 +174,7 @@ Ultra Performance 初始偏好为 72 Hz，同时为 72 Hz 和 80 Hz 开启 **Eco
 
 以下快捷设置适用于 Quest 默认配置。如果已自定义映射，请在 [Controls](#自定义按键映射) 中更改 Menu 键。自定义映射优先于 `menu_button`。
 
-在 Player 中打开 **Home → Headset and controllers → Menu button**。可以保留 **Left Menu**，也可以改为按下左摇杆（**L3**）或右摇杆（**R3**）。点击 **Save settings**，然后重启游戏。指南和按键图标会随设置更新。
+在 Player 中打开 **Controls → Menu button**。可以保留 **Left Menu**，也可以改为按下左摇杆（**L3**）或右摇杆（**R3**）。点击 **Save settings**，然后重启游戏。指南和按键图标会随设置更新。
 
 选择 L3 后，按原来的 Menu 键即可冲刺。选择 R3 后，按原来的 Menu 键即可跳跃。要拆解载具，请同时按住原来的 Menu 键和另一侧摇杆。如果头显占用了原来的 Menu 键，就无法使用这个组合键。你仍可摆动双臂冲刺，举起双臂跳跃。
 
@@ -189,6 +193,8 @@ Player 会在 `%LOCALAPPDATA%\ds2vr\fit.json` 中保存 `menu_button`（`0` 为 
 ### Full vehicle visor
 
 在载具中，把左手控制器举到左耳旁边，按住左手 Grip 键。瞄准目标，在可以放置标记时点按 X。要下车，松开 Grip 键或放下手，然后松开 X 再重新按一次 X。关闭 **Full vehicle visor** 即可使用紧凑的罗盘。
+
+要用身体控制滑板转向，请启用 **Comfort → Advanced → Board and vehicles → Lean to steer the board**。此选项默认关闭。头部和躯干一起倾斜即可缓缓转弯。左摇杆输入优先。再次倾斜前，请让摇杆和身体都回到正中。
 
 ### 放置梯子
 
@@ -210,9 +216,13 @@ Player 会在 `%LOCALAPPDATA%\ds2vr\fit.json` 中保存 `menu_button`（`0` 为 
 轻按选定的 **Menu** 键，打开 **Guide → Wheel tutorial**，选择 **Skip** 跳过或 **Replay** 重看教程。如果教程已关闭，请选择 **Settings → Comfort → Tutorial → Until learned**。也可以在 Player 的 **How to play** 中搜索 `wheel`。
 
 <a name="physical-reload"></a>
-**Combat and reloading → Physical magazine insertion**
+**Reload**
 
-关闭 **Automatic reload**，启用 **Physical magazine insertion**。在腰侧按住左侧 Grip。从下方对准弹匣，推入直到感觉到卡入，然后松开 Grip。霰弹枪的装填口位于扣扳机的那只手后方。使用长枪时，还需操作枪机。手枪的弹匣一旦装到位即可使用。要使用辅助插入，请关闭实体插入选项。
+在 **Comfort → Advanced → Combat and reloading → Reload** 中，选择 **Automatic**、**Assisted manual** 或 **Physical manual**。
+
+在任一手动模式下，按 **B** 可提前弹出可拆卸弹匣。在腰侧按住左侧 Grip，拿取新弹匣。使用辅助插入时，将弹匣靠近枪身。使用实体插入时，将弹匣向上推到卡入到位，然后松开 Grip。使用霰弹枪时，将弹匣对准扣扳机的那只手后方。使用长枪时，还需操作枪机。
+
+如果弹匣没有卡入到位，请将它放低后重试，或切换到 **Assisted manual**。
 
 ### 查看选项
 
@@ -222,7 +232,7 @@ Player 会在 `%LOCALAPPDATA%\ds2vr\fit.json` 中保存 `menu_button`（`0` 为 
 
 ## 帧率显示
 
-在 Alpha 4 中，打开 Player 的 **Picture → Show FPS in VR**，或在头显中启用 **Settings → Frame stats → Show FPS in VR**。此功能默认关闭。关闭面板并等待约一秒。在第一人称视角下，计数器会跟随头部移动，显示在准星右上方。进入菜单后它会隐藏，返回游戏时重新计数。
+在 Alpha 5 中，打开 Player 的 **Picture → Show FPS in VR**，或在头显中启用 **Settings → Frame stats → Show FPS in VR**。此功能默认关闭。关闭面板并等待约一秒。在第一人称视角下，计数器会跟随头部移动，显示在准星右上方。进入菜单后它会隐藏，返回游戏时重新计数。
 
 | 指标 | 每秒统计的内容 |
 | --- | --- |
@@ -251,9 +261,9 @@ Player 会在 `%LOCALAPPDATA%\ds2vr\fit.json` 中保存 `menu_button`（`0` 为 
 从游戏菜单退出，等待游戏和 VR 都关闭。把新 ZIP 解压到游戏目录之外，打开 `DS2 VR Player.exe`。核对 **Home** 页显示的文件夹和版本。
 
 > [!IMPORTANT]
-> Alpha 4 的 Player 可识别公开发布的 Alpha 3.1 (`1de5609`)、Alpha 3 (`e7e9974`) 和 Alpha 2.6 (`9d2d83c`) DLL，以及此前已识别的版本。在 **Previous version** 中选择 **Remove**，等到显示 **Not installed** 后再选择 **Install**。切勿覆盖未知的 DLL。
+> Alpha 5 的 Player 可识别公开发布的 Alpha 4 DLL (`013277d`)。在 **Previous version** 中选择 **Remove**，等到显示 **Not installed** 后再选择 **Install**。切勿覆盖未知的 DLL。
 
-更新前，请关闭游戏、VR 和所有 Player。备份存档。如果 `%LOCALAPPDATA%\ds2vr\fit.json` 存在，请另存一份。Alpha 4 的 Player 会保留并应用 Alpha 2.6 的有效手柄映射。完整且有效的自定义映射优先于简单的 Menu 键设置。更新前已经丢失的配置无法恢复。
+更新前，请关闭游戏、VR 和所有 Player。备份存档。如果 `%LOCALAPPDATA%\ds2vr\fit.json` 存在，请另存一份。Alpha 5 的 Player 会保留并应用 Alpha 2.6 的有效手柄映射。完整且有效的自定义映射优先于简单的 Menu 键设置。更新前已经丢失的配置无法恢复。
 
 | Player 显示的状态 | 操作 |
 | --- | --- |
@@ -276,10 +286,12 @@ Player 只会删除经过验证的 `version.dll`。确认卸载时，它会再�
 - 在 **Settings → Frame stats** 中查看当前模式、画质配置和渲染比例。关闭面板，记录每次的 [Original、Generated 和 Submitted](#帧率显示)，并描述转头时的感受。使用 OFXR 时，请分别记录 **F6** 显示的输入和输出数据。
 - 说明安装、读取存档、游玩、退出和卸载是否顺利。遇到问题时，请提供最简短的复现步骤。
 
+在 **Problems → Startup details** 中，选择 **Copy diagnosis** 前先检查文本。最后记录的步骤无法确认头显中的画面是否有深度感。
+
 如果可以，请使用 **Settings → Report → Mark problem now**。再次启动游戏前保存报告，并在本地检查内容。详细记录功能可选，可能包含手部运动数据。请勿公开发布剧透、个人路径、账号、存档、截图或录像、日志以及支持用的 ZIP 文件。参阅[隐私和敏感问题报告指南](../SECURITY.md#简体中文)。
 
 ## 关于项目
 
-[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [Alpha 4 模组源代码](https://github.com/petonexus/ds2-vr/commit/013277dca3713bcf017d6f4014138d6fa7c25068) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [项目介绍](https://github.com/petonexus/ds2-vr/blob/main/README.zh-CN.md) · [Alpha 5 模组源代码](https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.5/DS2-VR-R48-e0a9a9e-Source.zip) (`e0a9a9eb999abd03856b8e8d72f4e0e53c32e72d`) · [游戏许可协议](https://store.steampowered.com/eula/3280350_eula_0)
 
 你需要拥有游戏本体。安装包不包含游戏文件。请查看 Player ZIP 内的 `LICENSE.txt`、`THIRD_PARTY.md` 和 `NOTICES.txt`。这是独立的玩家项目，与 Kojima Productions、Sony Interactive Entertainment 或 Nixxes 没有关联。

@@ -14,9 +14,11 @@ Mod gratuito e não oficial de *Death Stranding 2: On the Beach* para Windows no
 
 O suporte dedicado a **gamepad** depende de uma contribuição da comunidade. Quem quiser implementá-lo pode [propor um esquema de controles](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md) e [enviar um pull request para avaliação](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support).
 
-**[Alpha 4](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)** · [Inserção física do carregador](#physical-reload) · [PICO](#pico) · [Ajustes → Conforto → Braços e equilíbrio](#balance) · [Visor completo no veículo](#vehicle-visor)
+**[Alpha 5](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.5)** · [Recarga](#physical-reload) · [PICO](#pico) · [Ajustes → Conforto → Braços e equilíbrio](#balance) · [Visor completo no veículo](#vehicle-visor)
 
-A Alpha 4 melhora a recarga manual, o retorno ao modo estéreo após o uso do terminal da sala e o tratamento de uma solicitação inicial de estéreo que fica travada. O relato sobre o Quest 3 com uma RTX 5070 Ti permanece em aberto. [#2](https://github.com/petonexus/ds2-vr/issues/2)
+A Alpha 5 adiciona etapas ilustradas em **Como jogar**. Em **Conforto**, visualize um perfil e aplique apenas as alterações desejadas. Os testes em um visor físico ainda estão pendentes.
+
+Na Alpha 5, **Problemas** mostra a última etapa de inicialização registrada. O relato sobre o Quest 3 com uma RTX 5070 Ti permanece em aberto. [#2](https://github.com/petonexus/ds2-vr/issues/2)
 
 A Alpha 3.1 reúne o remapeamento completo de 13 funções da Alpha 2.6 com PICO, a calibração de braços para o equilíbrio e o visor completo nos veículos. Os layouts personalizados ainda precisam de testes em um headset real.
 
@@ -24,7 +26,7 @@ Na **Alpha 2.5**, você pode [trocar o botão Menu pelo clique de um dos analóg
 
 A **Alpha 2.4** reaproveita texturas e libera aos poucos os recursos de imagem que saíram de uso, mantendo a resolução e os efeitos escolhidos. O contador de FPS ficou menor e mais perto do centro. A repetição de um quadro, por si só, já não ativa nem prolonga o reenquadramento automático das opções de diálogo. As travadas perto dos enxames de EPs e nas estradas suspensas continuam em investigação. Experimente os dois novos modos de [posicionar a escada](#como-posicionar-a-escada) em VR. **Imersivo** continua como padrão.
 
-Na Alpha 4, a **Compatibilidade dos controles VR** fica ativada por padrão. Se seus controles pararem de responder, verifique essa configuração após a atualização. As versões 2.4, 2.5 e 2.6 só gravavam `vr_controller_compatibility` em `fit.json` quando a opção estava ativada. Se você a havia desativado, talvez precise desativá-la novamente após atualizar.
+O mod agora cuida automaticamente da compatibilidade com controles de VR. Para mudar apenas o Botão Menu, abra **Controles → Botão Menu**.
 
 A **Alpha 2.2** introduziu um [tutorial interativo da roda de equipamentos](#roda-de-equipamentos-e-troca-de-armas). Olhe para o pulso esquerdo para aprender a selecionar itens e trocar de arma.
 
@@ -46,8 +48,8 @@ A **Alpha 2** trouxe um [contador de FPS no visor](#fps-em-vr) e uma forma de [v
 
 ## Baixar o Player
 
-1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a **Alpha 4**. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
-2. Para a Alpha 4, em **Assets**, escolha **`DS2-VR-R48-013277d.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
+1. Abra [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.5). Nas notas da **Pre-release**, confira a versão do jogo. Este guia cobre a **Alpha 5**. Para a Alpha 1, siga o `LEIA-ME.txt` daquele pacote. Só baixe a versão quando o ZIP do Player estiver listado.
+2. Para a Alpha 5, em **Assets**, escolha **`DS2-VR-R48-e0a9a9e.zip`**, o ZIP do Player que contém `DS2 VR Player.exe`. O arquivo com final `-Source.zip` contém o código do mod daquela versão. Os arquivos automáticos **Source code** deste repositório contêm apenas a documentação das versões.
 3. Baixe `SHA256SUMS.txt` em **Assets** e compare o SHA-256 completo na linha do ZIP do Player. No PowerShell, substitua `PLAYER.zip` pelo nome exato do arquivo baixado.
 
 ```powershell
@@ -84,7 +86,9 @@ No segundo teste, subimos para **Médio** apenas texturas e filtragem, nuvens e 
 
 ## Instalar e jogar
 
-> **Vai atualizar da Alpha 2 até a Alpha 3.1?** No Player da Alpha 4, [remova a versão anterior](#remover-ou-atualizar) antes de instalar a nova.
+> **Vai atualizar da Alpha 2 até a Alpha 4?** No Player da Alpha 5, [remova a versão anterior](#remover-ou-atualizar) antes de instalar a nova.
+
+> Após uma instalação ou inicialização bem-sucedida, o Player mantém os três backups completos mais recentes. Ele também mantém uma cópia mais antiga se ela for a última com os dados salvos de um perfil. Os outros backups completos antigos são excluídos permanentemente pelo Player. Mova uma cópia para outro local se quiser guardá-la permanentemente. (`%LOCALAPPDATA%\ds2vr\backups`)
 
 1. **Proteja seu progresso.** Feche o jogo, confira a conta no Steam e espere a sincronização. Guarde uma cópia da pasta inteira `Documentos\DEATH STRANDING 2 - ON THE BEACH` em outro local seguro. O Player usa os saves normais. Ele também faz uma cópia local ao instalar e antes de cada **Jogar agora**. Ele não confere a conta nem a sincronização do Steam Cloud.
 2. **Extraia o ZIP fora da pasta do jogo.** Leia `LEIA-ME.txt`. Use uma pasta nova para cada versão. Em uma Radeon, abra primeiro o jogo sem o mod para criar as opções gráficas. Se outro mod já usa `version.dll`, pare antes de instalar.
@@ -94,6 +98,8 @@ No segundo teste, subimos para **Médio** apenas texturas e filtragem, nuvens e 
 6. **Comece com um teste curto.** Use **Continuar** com um save existente em área aberta. Olhe em frente e escolha **Ajustes → Centralizar** com o gatilho direito. Aguarde a confirmação e feche com B. Caminhe, vire devagar e observe os dois olhos. Pare se sentir desconforto.
 
 Se o idioma de exibição do Windows for português, o Player começa em português do Brasil. Nos demais idiomas ou se a detecção falhar, começa em inglês. Escolha **English** ou **Português (BR)** no topo do Player ou no visor em **Ajustes → Conforto → Idioma**. Se a interface estiver em inglês, procure **Settings → Comfort → Language**. A escolha salva tem prioridade.
+
+Em **Conforto**, compare **Imersivo** e **Conforto** com suas alterações atuais. Escolha o que aplicar e selecione **Aplicar seleção** e **Salvar ajustes**. Você pode visualizar um perfil enquanto o jogo está em execução.
 
 ## Ultra Performance
 
@@ -136,9 +142,7 @@ O Ultra Performance começa com preferência por 72 Hz e ativa **Economia** para
 
 > **Menu principal** · Se o Guia do VR estiver aberto, feche com **B**. Com a mão esquerda abaixada, mova o analógico esquerdo para cima ou para baixo e confirme com **A** no controle direito.
 
-> **O menu continua sem responder depois de fechar o Guia?** Saia do jogo. No Player, abra **Início → Visor e controles** e ative **Compatibilidade dos controles VR**. Clique em **Salvar ajustes** e depois em **Jogar agora**.
->
-> Você ainda pode usar um controle de Xbox, mas o mod não oferece um modo de jogo só com gamepad. Se outro periférico parar de responder, saia do jogo, desative a opção, salve e reabra o jogo.
+> Se o menu não responder após fechar o Guia, confira seu perfil em **Controles** e reinicie o jogo. Você ainda pode usar um controle Xbox. Não existe um modo exclusivo para gamepad.
 
 > **Se o menu pedir o direcional**, solte o analógico esquerdo para ele voltar ao centro. Mantenha a mão esquerda junto à orelha esquerda, sem apertar o Grip. Mova o mesmo analógico como direcional (D-pad, ↑ ↓ ← →). Nos menus, o analógico direito também funciona junto à orelha direita. Solte o analógico antes de baixar a mão.
 
@@ -166,7 +170,7 @@ Se um botão falhar, feche o jogo e abra **Controles**. O Player indica as entra
 
 Este atalho vale para o perfil padrão do Quest. Se você personalizou o perfil, altere o Menu em [Controles](#personalizar-controles). O mapeamento personalizado tem prioridade sobre `menu_button`.
 
-No Player, abra **Início → Visor e controles → Botão Menu**. Mantenha **Menu esquerdo** ou escolha o clique no analógico esquerdo (**L3**) ou direito (**R3**). Clique em **Salvar ajustes** e reabra o jogo. O Guia e os ícones dos botões acompanham a escolha.
+No Player, abra **Controles → Botão Menu**. Mantenha **Menu esquerdo** ou escolha o clique no analógico esquerdo (**L3**) ou direito (**R3**). Clique em **Salvar ajustes** e reabra o jogo. O Guia e os ícones dos botões acompanham a escolha.
 
 Se escolher L3, use o Menu original para correr. Se escolher R3, use-o para pular. Para desmontar um veículo, mantenha o Menu original e o outro analógico pressionados ao mesmo tempo. Se o visor reservar o Menu original, esse atalho fica indisponível. Você ainda pode balançar os dois braços para correr e levantá-los para pular.
 
@@ -185,6 +189,8 @@ Para se equilibrar, abra os dois braços com as mãos abertas enquanto se move o
 ### Visor completo no veículo
 
 Em um veículo, segure o Grip esquerdo junto à sua orelha esquerda. Olhe para um alvo e toque em X quando puder posicionar um marcador. Para descer, solte o Grip ou abaixe a mão, depois solte X e pressione-o novamente. Desligue **Visor completo no veículo** para a bússola compacta.
+
+Para conduzir com o corpo, ative **Conforto → Avançado → Prancha e veículos → Inclinação na prancha**. Essa opção vem desativada. Incline a cabeça e o tronco juntos para fazer uma curva suave. O analógico esquerdo tem prioridade. Centralize o analógico e o corpo antes de se inclinar novamente.
 
 ### Como posicionar a escada
 
@@ -206,9 +212,13 @@ A pé, feche o Guia do VR com **B** se ainda estiver aberto. O tutorial começa 
 Para pular ou repetir o tutorial, toque no botão **Menu** escolhido e abra **Guia → Tutorial da roda**. Escolha **Pular** ou **Repetir**. Se estiver desligado, selecione **Ajustes → Conforto → Tutorial → Até aprender**. No Player, busque `roda` em **Como jogar**.
 
 <a name="physical-reload"></a>
-**Combate e recarga → Inserção física do carregador**
+**Recarga**
 
-Desative **Recarga automática** e ative **Inserção física do carregador**. Segure o Grip esquerdo junto ao quadril. Alinhe o carregador por baixo, empurre até sentir o clique e solte o Grip. Na escopeta, a abertura fica atrás da mão que aciona o gatilho. Acione o ferrolho nas armas longas. A pistola fica pronta assim que o carregador encaixa. Para usar a inserção assistida, deixe a opção física desativada.
+Em **Conforto → Avançado → Combate e recarga → Recarga**, escolha **Automática**, **Manual assistida** ou **Manual física**.
+
+Em qualquer um dos modos manuais, pressione **B** para ejetar antecipadamente um carregador removível. Mantenha o Grip esquerdo pressionado junto ao quadril para pegar um carregador novo. Na inserção assistida, aproxime o carregador da arma. Na inserção física, empurre-o para cima até sentir o clique e solte o Grip. Na escopeta, alinhe o carregador atrás da mão que aciona o gatilho. Acione o ferrolho nas armas longas.
+
+Se o carregador não encaixar com um clique, abaixe-o e tente novamente ou mude para **Manual assistida**.
 
 ### Como ler uma escolha
 
@@ -218,7 +228,7 @@ Quando conseguir ler o texto, mova o analógico dessa mão. Solte o analógico e
 
 ## FPS em VR
 
-Na Alpha 4, ative **Imagem → Mostrar FPS em VR** no Player ou **Ajustes → Desempenho → Mostrar FPS em VR** no visor. O contador começa desligado. Feche o painel e aguarde cerca de um segundo. Em primeira pessoa, o contador acompanha a cabeça e fica acima e à direita da mira. Ele fica oculto nos menus e começa uma nova medição quando você volta.
+Na Alpha 5, ative **Imagem → Mostrar FPS em VR** no Player ou **Ajustes → Desempenho → Mostrar FPS em VR** no visor. O contador começa desligado. Feche o painel e aguarde cerca de um segundo. Em primeira pessoa, o contador acompanha a cabeça e fica acima e à direita da mira. Ele fica oculto nos menus e começa uma nova medição quando você volta.
 
 | Leitura | O que conta a cada segundo |
 | --- | --- |
@@ -247,9 +257,9 @@ O valor em **Hz** indica a frequência informada pelo OpenXR. Leia as colunas se
 Saia pelo menu e espere o jogo e o VR fecharem. Extraia o novo ZIP fora da pasta do jogo e abra `DS2 VR Player.exe`. Confira a pasta e a versão exibidas em **Início**.
 
 > [!IMPORTANT]
-> O Player da Alpha 4 reconhece as DLLs públicas da Alpha 3.1 (`1de5609`), Alpha 3 (`e7e9974`) e Alpha 2.6 (`9d2d83c`), além de versões anteriores já reconhecidas. Em **Versão anterior**, escolha **Remover**, aguarde aparecer **Não instalado** e então escolha **Instalar**. Nunca sobrescreva uma DLL desconhecida.
+> O Player da Alpha 5 reconhece a DLL pública da Alpha 4 (`013277d`). Em **Versão anterior**, escolha **Remover**, aguarde **Não instalado** e depois escolha **Instalar**. Nunca sobrescreva uma DLL desconhecida.
 
-Antes de atualizar, feche o jogo, o VR e todos os Players. Faça backup dos saves e, se `%LOCALAPPDATA%\ds2vr\fit.json` existir, copie-o para uma pasta separada. O Player da Alpha 4 preserva e aplica os mapas de controles válidos da Alpha 2.6. Um mapa personalizado completo e válido tem prioridade sobre a escolha simples do botão Menu. Ele não consegue recuperar um layout perdido antes desta atualização.
+Antes de atualizar, feche o jogo, o VR e todos os Players. Faça backup dos saves e, se `%LOCALAPPDATA%\ds2vr\fit.json` existir, copie-o para uma pasta separada. O Player da Alpha 5 preserva e aplica os mapas de controles válidos da Alpha 2.6. Um mapa personalizado completo e válido tem prioridade sobre a escolha simples do botão Menu. Ele não consegue recuperar um layout perdido antes desta atualização.
 
 | O que aparece no Player | O que fazer |
 | --- | --- |
@@ -272,10 +282,12 @@ Para testar a placa em 15 minutos, compare **Leve** e **Média** no mesmo trecho
 - Confira o modo ativo, o perfil e a escala em **Ajustes → Desempenho**. Feche o painel e anote [Originais, Gerados e Enviados](#fps-em-vr) em cada passagem. Conte como foi virar a cabeça. Com OFXR, anote à parte a entrada e a saída exibidas por **F6**.
 - Diga se conseguiu instalar, carregar o save, jogar, sair e remover. Se algo falhou, descreva os passos para repetir a falha.
 
+Em **Problemas → Detalhes da inicialização**, revise o texto antes de selecionar **Copiar diagnóstico**. A última etapa registrada não confirma a profundidade no visor.
+
 Quando possível, use **Ajustes → Relatório → Marcar problema agora**. Salve o relatório antes de abrir o jogo novamente e revise o conteúdo localmente. A gravação detalhada é opcional e pode incluir movimentos das mãos. Evite publicar spoilers, caminhos pessoais, contas, saves, capturas, logs ou ZIPs de suporte. Consulte as [orientações de privacidade](../SECURITY.md#em-português).
 
 ## Sobre
 
-[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod da Alpha 4](https://github.com/petonexus/ds2-vr/commit/013277dca3713bcf017d6f4014138d6fa7c25068) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [Visão geral do projeto](https://github.com/petonexus/ds2-vr/blob/main/README.pt-BR.md) · [Código do mod da Alpha 5](https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.5/DS2-VR-R48-e0a9a9e-Source.zip) (`e0a9a9eb999abd03856b8e8d72f4e0e53c32e72d`) · [Termos do jogo](https://store.steampowered.com/eula/3280350_eula_0)
 
 É preciso ter o jogo. O pacote não distribui arquivos do jogo. Consulte `LICENSE.txt`, `THIRD_PARTY.md` e `NOTICES.txt` no ZIP do Player. O projeto é independente de Kojima Productions, Sony Interactive Entertainment e Nixxes.

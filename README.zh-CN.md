@@ -2,11 +2,11 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · **简体中文** · [日本語](README.ja.md)
 
-<a name="death-stranding-2-vr--player"></a>**[Alpha 4](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)** · 使用这款免费的非官方 VR 模组，以第一人称视角体验《Death Stranding 2: On the Beach》。
+<a name="death-stranding-2-vr--player"></a>**[Alpha 5](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.5)** · 使用这款免费的非官方 VR 模组，以第一人称视角体验《Death Stranding 2: On the Beach》。
 
-Alpha 4 新增了可选的实体弹匣插入操作，并改进了立体显示模式的恢复。辅助装弹仍可使用。此版本仍需在实体头显上测试。
+Alpha 5 在 **How to play** 中加入了图解步骤。在 **Comfort** 中，你可以预览配置方案，只应用想要的更改。仍需在实体头显上测试。
 
-<a name="下载-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/DS2-VR-R48-013277d.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>下载&nbsp;Player</strong></a>　<a href="guide/README.zh-CN.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>完整指南</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>预告片</strong></a>
+<a name="下载-player"></a><a href="https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.5/DS2-VR-R48-e0a9a9e.zip"><img src="assets/download.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>下载&nbsp;Player</strong></a>　<a href="guide/README.zh-CN.md"><img src="assets/guide.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>完整指南</strong></a>　<a href="https://youtu.be/k7Zs30qusLo"><img src="assets/trailer.svg" alt="" width="26" align="absmiddle">&nbsp;<strong>预告片</strong></a>
 
 Windows 版 Steam · 游戏版本 `1.10.89.0` · OpenXR · 两只支持定位追踪的手柄
 
@@ -15,7 +15,7 @@ Windows 版 Steam · 游戏版本 `1.10.89.0` · OpenXR · 两只支持定位追
 > [!IMPORTANT]
 > 关闭游戏和 VR，确认 Steam 账号并等待同步完成。请先**备份整个存档文件夹**。VR 会使用你平时的游戏存档。
 
-1. [校验 ZIP 文件](guide/README.zh-CN.md#下载-player) ([SHA-256](https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.4/SHA256SUMS.txt))。在游戏目录外新建文件夹，解压后打开 `DS2 VR Player.exe`。
+1. [校验 ZIP 文件](guide/README.zh-CN.md#下载-player) ([SHA-256](https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.5/SHA256SUMS.txt))。在游戏目录外新建文件夹，解压后打开 `DS2 VR Player.exe`。
 2. <a name="卸载或更新"></a>[卸载或更新](guide/README.zh-CN.md#卸载或更新) 如果显示 **Previous version**，点击 **Remove** 并确认。如果显示 **Another DLL**，请保留原文件并停止安装。
 3. 看到 **Not installed** 后点击 **Install**。连接头显，关闭外部帧生成。如果有 **Save settings**，先点击保存，再点一次 **Play now**。
 
@@ -27,7 +27,7 @@ Windows 版 Steam · 游戏版本 `1.10.89.0` · OpenXR · 两只支持定位追
 | --- | --- |
 | [主菜单（Quest 默认配置）](guide/README.zh-CN.md#操作指南) | 按 <kbd>B</kbd> 关闭指南，用左摇杆选择，按 <kbd>A</kbd> 确认。 |
 | [自定义按键映射](guide/README.zh-CN.md#自定义按键映射) | 在 Player 的 **Controls** 中可重新分配 13 项操作。默认使用 **Meta Quest**，**Valve Index** 为实验性配置。 |
-| [Menu 键](guide/README.zh-CN.md#更改-menu-键) | 在 Player 的 **Home → Headset and controllers → Menu button** 中选择 <kbd>Menu</kbd>、<kbd>L3</kbd> 或 <kbd>R3</kbd>。 |
+| [Menu 键](guide/README.zh-CN.md#更改-menu-键) | 在 Player 的 **Controls → Menu button** 中选择 <kbd>Menu</kbd>、<kbd>L3</kbd> 或 <kbd>R3</kbd>。 |
 | <a name="装备轮盘与武器切换"></a>[装备轮盘](guide/README.zh-CN.md#装备轮盘与武器切换) | 松开两侧握把键和扳机，低头看左手腕。 |
 | <a name="放置梯子"></a>[梯子](guide/README.zh-CN.md#放置梯子) | 步行时轻按选定的 <kbd>Menu</kbd> 键，打开 **Settings → Experimental → Ladder placement**。 |
 
@@ -35,4 +35,4 @@ Windows 版 Steam · 游戏版本 `1.10.89.0` · OpenXR · 两只支持定位追
 
 ---
 
-[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;更新内容](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)　<a name="分享测试结果"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;报告问题](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="关于项目"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;源代码](https://github.com/petonexus/ds2-vr/tree/013277dca3713bcf017d6f4014138d6fa7c25068)
+[<img src="assets/play.svg" alt="" width="22" align="absmiddle">&nbsp;更新内容](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.5)　<a name="分享测试结果"></a>[<img src="assets/feedback.svg" alt="" width="22" align="absmiddle">&nbsp;报告问题](https://github.com/petonexus/ds2-vr/issues/new?template=bug_report.md)　<a name="关于项目"></a>[<img src="assets/build.svg" alt="" width="22" align="absmiddle">&nbsp;源代码](https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.5/DS2-VR-R48-e0a9a9e-Source.zip)

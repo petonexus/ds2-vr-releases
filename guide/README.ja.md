@@ -14,9 +14,11 @@ Windows 用 Steam 版『DEATH STRANDING 2: ON THE BEACH』を VR で遊べる無
 
 **ゲームパッド**向けの操作を追加するには、コミュニティの方による実装が必要です。実装に興味がある方は、[操作方法を提案](https://github.com/petonexus/ds2-vr/issues/new?template=proposal.md)し、[プルリクエストでコードをレビューに出してください](https://github.com/petonexus/ds2-vr/blob/main/CONTRIBUTING.md#gamepad-support)。
 
-**[Alpha 4](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4)** · [Physical magazine insertion](#physical-reload) · [PICO](#pico) · [Settings → Comfort → Arm reach for balance](#balance) · [Full vehicle visor](#vehicle-visor)
+**[Alpha 5](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.5)** · [Reload](#physical-reload) · [PICO](#pico) · [Settings → Comfort → Arm reach for balance](#balance) · [Full vehicle visor](#vehicle-visor)
 
-Alpha 4 では、手動リロード、部屋の端末を使用した後のステレオ表示への復帰、最初のステレオ表示要求が止まった場合の処理を改善しました。Quest 3 と RTX 5070 Ti の組み合わせに関する報告は、引き続き調査中です。 [#2](https://github.com/petonexus/ds2-vr/issues/2)
+Alpha 5 では **How to play** に図解付きの手順が追加されました。**Comfort** ではプロファイルをプレビューし、必要な変更だけを適用できます。実機のヘッドセットでのテストはまだ必要です。
+
+Alpha 5 では **Problems** に最後に記録された起動ステップが表示されます。Quest 3 と RTX 5070 Ti の組み合わせに関する報告は、引き続き未解決です。 [#2](https://github.com/petonexus/ds2-vr/issues/2)
 
 Alpha 3.1 では、Alpha 2.6 の 13 種類の操作を変更できる機能に、PICO、バランス用の腕キャリブレーション、車両のフルバイザーを組み合わせました。 カスタム設定は実際のヘッドセットでの検証が引き続き必要です。
 
@@ -24,7 +26,7 @@ Alpha 3.1 では、Alpha 2.6 の 13 種類の操作を変更できる機能に�
 
 **Alpha 2.4** では、解像度やエフェクトの設定を維持したまま、テクスチャを再利用し、古い画像ビューを段階的に解放します。FPS カウンターを小さくして視野の中心に近づけました。同じフレームの繰り返しだけで、会話の選択肢を表示するための画面切り替えが起きたり、その表示が長引いたりすることはなくなりました。BT の群れの近くや高架道路で発生するカクつきは引き続き調査中です。 VR で[はしごの設置](#はしごの設置)に 2 つの新モードを使えます。初期設定は **Immersive** です。
 
-Alpha 4 では **VR Controller Compatibility** が既定で有効です。コントローラーの応答が止まった場合は、更新後にこの設定を確認してください。2.4、2.5、2.6 では、この設定が有効なときだけ `vr_controller_compatibility` を `fit.json` に記録していました。以前は無効にしていた場合、更新後にもう一度無効にする必要があるかもしれません。
+MOD が VR コントローラーへの対応を自動で処理するようになりました。メニューボタンだけを変更するには、**Controls → Menu button** を開いてください。
 
 **Alpha 2.2** では、[装備ホイールのチュートリアル](#装備ホイールと武器の切り替え)を追加しました。左手首に目を向け、案内に沿ってアイテムの選び方や武器の切り替え方を試せます。
 
@@ -48,8 +50,8 @@ Alpha 4 では **VR Controller Compatibility** が既定で有効です。コン
 
 ## Player のダウンロード
 
-1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.4) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは **Alpha 4** 用です。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
-2. Alpha 4 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R48-013277d.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
+1. [Releases](https://github.com/petonexus/ds2-vr-releases/releases/tag/r48-alpha.5) を開き、**Pre-release** の説明で対応するゲームのバージョンを確認します。このガイドは **Alpha 5** 用です。Alpha 1 では同梱の `README.txt` に従ってください。目的のバージョンの Player 用 ZIP が一覧にあることを確認してからダウンロードします。
+2. Alpha 5 の **Assets** から、`DS2 VR Player.exe` が入った **`DS2-VR-R48-e0a9a9e.zip`** を選びます。末尾が `-Source.zip` のファイルは対応する MOD のソースコードです。GitHub が自動生成する **Source code** のアーカイブには、このリポジトリの配布用ドキュメントだけが入っています。
 3. **Assets** から `SHA256SUMS.txt` をダウンロードし、Player の ZIP に対応する行と SHA-256 がすべて一致するか確認します。PowerShell では `PLAYER.zip` を実際のファイル名に置き換えてください。
 
 ```powershell
@@ -86,7 +88,9 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 
 ## インストールと起動
 
-> **Alpha 2 から Alpha 3.1 までのバージョンから更新する場合**は、Alpha 4 の Player で[旧バージョンを削除](#削除と更新)してからインストールしてください。
+> **Alpha 2 から Alpha 4 までのバージョンから更新する場合**は、Alpha 5 の Player で[旧バージョンを削除](#削除と更新)してからインストールしてください。
+
+> インストールまたは起動が正常に完了すると、Player は最新の完全なバックアップを3件保持します。以前のバックアップでも、あるプロファイルのセーブデータを含む最後の1件なら保持します。それ以外の古い完全なバックアップは Player によって完全に削除されます。永久に残したいコピーは別の場所へ移動してください。 (`%LOCALAPPDATA%\ds2vr\backups`)
 
 1. **セーブデータを保護します。** ゲームを終了し、Steam アカウントを確認して同期が終わるまで待ちます。「ドキュメント」内の `DEATH STRANDING 2 - ON THE BEACH` フォルダーを丸ごと安全な場所にコピーしてください。MOD は通常のセーブデータを使います。Player はインストール時と **Play now** から起動するたびにローカルのセーブデータをバックアップします。Steam Cloud のアカウントと同期状況は確認できません。
 2. **ゲームフォルダーの外に ZIP を展開します。** バージョンごとに新しいフォルダーを使い、`README.txt` を読んでください。Radeon の場合は、先に MOD なしでゲームを起動してグラフィック設定を作成します。ほかの MOD が `version.dll` を使っている場合は作業を中止してください。
@@ -96,6 +100,8 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PLAYER.zip'
 6. **短時間のプレイから始めます。** 見通しのよい場所で保存したデータを **Continue** で読み込みます。正面を向き、右トリガーで **Settings → Recenter** を選びます。完了を確認して B を押します。歩いたりゆっくり振り向いたりして両目の映像を確認してください。気分が悪くなったら中止してください。
 
 表示言語は **English** と **Português (BR)** です。初回は Windows の表示言語がポルトガル語ならブラジルポルトガル語、それ以外の言語や判定できない場合は英語で起動します。Player 上部または VR 内の **Settings → Comfort → Language** で変更できます。保存した設定が優先されます。このガイドでは英語表示のボタン名を使います。
+
+**Comfort** で **Immersive** と **Comfort** を現在の編集内容と比較できます。適用したい変更を選び、**Apply selection**、**Save settings** の順に選択してください。ゲームの実行中もプロファイルをプレビューできます。
 
 ## Ultra Performance
 
@@ -140,9 +146,7 @@ Ultra Performance は初期状態で 72 Hz を希望値とし、72 Hz と 80 Hz 
 
 > **メインメニュー**で VR の **Guide** が開いていたら、**B** で閉じます。左手を下げたまま左スティックを上下に倒して項目を選び、右コントローラーの **A** で決定します。
 
-> **Guide を閉じてもメニューが反応しない場合**は、ゲームを終了します。Player の **Home → Headset and controllers** で **VR Controller Compatibility** をオンにし、**Save settings**、**Play now** の順に押します。
->
-> Xbox コントローラーは引き続き使えますが、ゲームパッドだけで遊べるモードはありません。ほかの周辺機器が反応しなくなったら、ゲームを終了し、この設定をオフにして保存してからゲームを再起動してください。
+> Guide を閉じた後もメニューが反応しない場合は、**Controls** でプロファイルを確認し、ゲームを再起動してください。Xbox コントローラーも引き続き使用できます。ゲームパッド専用モードはありません。
 
 > **メニューで方向パッドが必要なとき**は、左スティックをいったん中央に戻します。Grip を押さずに左手を左耳の横に置き、同じスティックを倒すと方向パッド（D-pad、↑ ↓ ← →）として使えます。メニューでは右手を右耳に近づけて右スティックを使うこともできます。手を下ろす前にスティックを中央に戻してください。
 
@@ -170,7 +174,7 @@ VR パネルでは、コントローラーが切断されるとクリックが�
 
 以下の手順は Quest の標準設定で使えます。割り当てを変更済みの場合は、[Controls](#操作のカスタマイズ) で Menu を変更してください。カスタム設定は `menu_button` より優先されます。
 
-Player で **Home → Headset and controllers → Menu button** を開きます。初期設定の **Left Menu** のほか、左スティックの押し込み（**L3**）または右スティックの押し込み（**R3**）を選べます。**Save settings** を押し、ゲームを再起動してください。ガイドとボタンのアイコンも設定に合わせて変わります。
+Player で **Controls → Menu button** を開きます。初期設定の **Left Menu** のほか、左スティックの押し込み（**L3**）または右スティックの押し込み（**R3**）を選べます。**Save settings** を押し、ゲームを再起動してください。ガイドとボタンのアイコンも設定に合わせて変わります。
 
 L3 を選ぶと元の Menu ボタンでダッシュし、R3 を選ぶと元の Menu ボタンでジャンプします。車両を解体するには、元の Menu ボタンと、Menu に割り当てていない方のスティックを同時に押し続けます。ヘッドセットが元の Menu ボタンを使用している場合、この組み合わせは使えません。両腕を振ってダッシュしたり、両腕を上げてジャンプしたりすることは引き続きできます。
 
@@ -189,6 +193,8 @@ VR で **Settings → Comfort → Arm reach for balance** を開き、**Measure*
 ### Full vehicle visor
 
 車両では、左コントローラを左の耳のそばに上げて左の Grip ボタンを押し続けます。目標を指し、マーカーを置ける場所では X をタップします。降りるときは Grip ボタンを離すか手を下ろし、X を離してからもう一度 X を押します。コンパクトなコンパスを使うには **Full vehicle visor** をオフにしてください。
+
+体を使ってボードを操縦するには、**Comfort → Advanced → Board and vehicles → Lean to steer the board** をオンにします。初期状態ではオフです。頭と胴体を一緒に傾けると、緩やかに曲がれます。左スティックの操作が優先されます。再び傾く前に、スティックと体を中央に戻してください。
 
 ### はしごの設置
 
@@ -210,9 +216,13 @@ VR で **Settings → Comfort → Arm reach for balance** を開き、**Measure*
 選択した **Menu** ボタンを短く押し、**Guide → Wheel tutorial** を開きます。**Skip** でチュートリアルを飛ばし、**Replay** でもう一度試せます。オフになっている場合は **Settings → Comfort → Tutorial → Until learned** を選びます。Player の **How to play** で `wheel` を検索することもできます。
 
 <a name="physical-reload"></a>
-**Combat and reloading → Physical magazine insertion**
+**Reload**
 
-**Automatic reload** をオフにし、**Physical magazine insertion** をオンにします。腰の位置で左の Grip を押し続けます。マガジンを下から合わせ、カチッと手応えがあるまで押し込んでから Grip を離します。ショットガンでは、挿入口は引き金を引く手の後ろにあります。長銃ではボルトを操作します。ピストルはマガジンが装着されるとすぐに使用できます。補助付きの挿入を使う場合は、物理挿入の設定をオフにしてください。
+**Comfort → Advanced → Combat and reloading → Reload** で **Automatic**、**Assisted manual**、**Physical manual** から選びます。
+
+どちらの手動モードでも、**B** を押すと着脱式マガジンを早めに排出できます。腰の位置で左の Grip を押し続け、新しいマガジンを取ります。補助付きの挿入では、マガジンを銃に近づけます。物理的な挿入では、カチッとするまで上に押し込み、Grip を離します。ショットガンでは、引き金を引く手の後ろにマガジンを合わせます。長銃ではボルトを操作します。
+
+マガジンがカチッと装着されない場合は、一度下げてやり直すか、**Assisted manual** に切り替えてください。
 
 ### 選択肢を読む
 
@@ -222,7 +232,7 @@ Alpha 2 ではリアルタイムシーンで選択肢の見切れを検出する
 
 ## VR での FPS 表示
 
-Alpha 4 では、Player の **Picture → Show FPS in VR** またはヘッドセット内の **Settings → Frame stats → Show FPS in VR** をオンにします。初期設定はオフです。パネルを閉じて約 1 秒待ちます。一人称視点ではカウンターが頭の動きに追従し、照準の右上に表示されます。メニューでは非表示になり、プレイに戻ると計測をやり直します。
+Alpha 5 では、Player の **Picture → Show FPS in VR** またはヘッドセット内の **Settings → Frame stats → Show FPS in VR** をオンにします。初期設定はオフです。パネルを閉じて約 1 秒待ちます。一人称視点ではカウンターが頭の動きに追従し、照準の右上に表示されます。メニューでは非表示になり、プレイに戻ると計測をやり直します。
 
 | 表示 | 1 秒間に数えるもの |
 | --- | --- |
@@ -251,9 +261,9 @@ Alpha 4 では、Player の **Picture → Show FPS in VR** またはヘッドセ
 ゲームのメニューから終了し、ゲームと VR の両方が閉じるまで待ちます。新しい ZIP をゲームフォルダーの外に展開し、`DS2 VR Player.exe` を開きます。**Home** に表示されたフォルダーとバージョンを確認してください。
 
 > [!IMPORTANT]
-> Alpha 4 の Player は、公開版 Alpha 3.1 (`1de5609`)、Alpha 3 (`e7e9974`)、Alpha 2.6 (`9d2d83c`) の DLL と、以前から認識されていたビルドを認識します。**Previous version** では **Remove** を選び、**Not installed** と表示されるまで待ってから **Install** を選んでください。不明な DLL を上書きしないでください。
+> Alpha 5 の Player は公開版 Alpha 4 の DLL (`013277d`) を認識します。**Previous version** で **Remove** を選び、**Not installed** と表示されるまで待ってから **Install** を選んでください。不明な DLL を上書きしないでください。
 
-更新前にゲーム、VR、すべての Player を終了します。セーブデータをバックアップし、`%LOCALAPPDATA%\ds2vr\fit.json` があれば別のフォルダーにコピーしてください。Alpha 4 の Player は、Alpha 2.6 の有効なコントローラー割り当てを保持して適用します。完全で有効なカスタム設定は、簡易的な Menu ボタン設定より優先されます。更新前に失われた設定は復元できません。
+更新前にゲーム、VR、すべての Player を終了します。セーブデータをバックアップし、`%LOCALAPPDATA%\ds2vr\fit.json` があれば別のフォルダーにコピーしてください。Alpha 5 の Player は、Alpha 2.6 の有効なコントローラー割り当てを保持して適用します。完全で有効なカスタム設定は、簡易的な Menu ボタン設定より優先されます。更新前に失われた設定は復元できません。
 
 | Player の表示 | 手順 |
 | --- | --- |
@@ -276,10 +286,12 @@ GPU のテストは 15 分ほどでできます。出力解像度の上限だけ
 - **Settings → Frame stats** で現在のモード、プロファイル、描画スケールを確認してください。パネルを閉じ、各テストの [Original、Generated、Submitted](#vr-での-fps-表示) と、振り向いたときの感覚を記録します。OFXR の場合は **F6** に表示される入力値と出力値も別に記録してください。
 - インストール、セーブデータの読み込み、プレイ、終了、削除が正常にできたかお知らせください。不具合があれば最短の再現手順も添えてください。
 
+**Problems → Startup details** で、**Copy diagnosis** を選ぶ前に内容を確認してください。最後に記録されたステップからは、ヘッドセット内で奥行きが出ているか確認できません。
+
 可能なら **Settings → Report → Mark problem now** を使ってください。次に起動する前にレポートを保存し、手元で内容を確認してください。詳細記録は任意で、手の動きが含まれることがあります。ネタバレ、個人のファイルパス、アカウント、セーブデータ、録画や画像、ログ、サポート用 ZIP は公開しないでください。[プライバシーと機密情報の報告](../SECURITY.md#日本語)もご覧ください。
 
 ## このプロジェクトについて
 
-[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [Alpha 4 の MOD ソース](https://github.com/petonexus/ds2-vr/commit/013277dca3713bcf017d6f4014138d6fa7c25068) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
+[**Petonexus**](https://github.com/petonexus) · [プロジェクト概要](https://github.com/petonexus/ds2-vr/blob/main/README.ja.md) · [Alpha 5 の MOD ソース](https://github.com/petonexus/ds2-vr-releases/releases/download/r48-alpha.5/DS2-VR-R48-e0a9a9e-Source.zip) (`e0a9a9eb999abd03856b8e8d72f4e0e53c32e72d`) · [ゲームの使用許諾契約](https://store.steampowered.com/eula/3280350_eula_0)
 
 プレイにはゲーム本体が別途必要です。パッケージにゲームのファイルは含まれていません。Player の ZIP にある `LICENSE.txt`、`THIRD_PARTY.md`、`NOTICES.txt` をご覧ください。Kojima Productions、Sony Interactive Entertainment、Nixxes とは関係のない、独立したファンプロジェクトです。
